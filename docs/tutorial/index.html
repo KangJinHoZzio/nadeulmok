@@ -77,6 +77,17 @@ pre,.scroll{overflow-x:auto}
 .card li{margin-bottom:6px}
 .note{font-size:14px;color:var(--sub)}
 
+/* 서비스 컨셉 상자 */
+.concept{background:var(--card2);border:2px solid #1A283C;border-radius:14px;padding:22px;margin-bottom:28px}
+:root[data-theme=dark] .concept{border-color:var(--ln)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .concept{border-color:var(--ln)}}
+.concept h3{font-size:20px;font-weight:800;margin-bottom:4px}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.cgrid div{background:var(--soft);border-radius:12px;padding:14px;font-size:15px}
+.cgrid b{display:block;font-size:14px;color:var(--acc);margin-bottom:4px}
+@media (max-width:860px){.cgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.cgrid{grid-template-columns:1fr}}
+
 /* 대화(프롬프트) */
 .talk{margin:0 0 16px}
 .talk .q{background:#1A283C;color:#fff;border-radius:14px 14px 14px 4px;padding:14px 16px;position:relative}
@@ -218,7 +229,23 @@ footer b{color:#fff}
 <section class="sec w" id="ch1">
   <div class="kick"><i style="background:#FF5A36"></i>1장 · 12월 10~11일</div>
   <h2>조건을 주고, 조사를 맡기고, 자료를 먹여 컨셉을 잡았어요</h2>
-  <p class="lead">처음 손에 있던 건 "취향 커뮤니티"라는 아이디어를 정리한 인수인계 파일 하나였어요. Claude에게 조건을 알려 주고 계획을 세우게 한 뒤, 새 자료가 생길 때마다 올려서 학습시켰어요.</p>
+  <p class="lead">처음 손에 있던 건 "취향 커뮤니티" 아이디어를 정리한 <b>서비스 컨셉 파일</b> 하나였어요. 이 파일을 Claude에게 주고 조건을 알려 계획을 세우게 한 뒤, 새 자료가 생길 때마다 올려서 학습시켰어요.</p>
+
+  <div class="concept">
+    <h3>출발점: 서비스 컨셉 파일에 담긴 내용</h3>
+    <p class="note">파일 이름 <code>취향커뮤니티_프로젝트_인수인계.md</code> (저장소 <code>docs/</code>에 있어요)</p>
+    <div class="cgrid">
+      <div><b>무엇을 중심에 두나</b>사람(화가, 작가, 작곡가, 음악가), 장소(와이너리 등), 브랜드, 제품</div>
+      <div><b>이용자는</b>취향에 맞는 주제를 팔로우하고, 관심 대상을 구독해요.</div>
+      <div><b>운영자는</b>작가·화가·음악가가 자기 주제 페이지를 열고 일정과 사진을 올려요.</div>
+      <div><b>오프라인 경험</b>화가 작업실 방문과 작업 방식 설명, 작가 사인회</div>
+      <div><b>소통</b>댓글, DM 같은 SNS 활동 (DM은 답장 의무가 없게)</div>
+      <div><b>추천 시작점</b>한 분야·한 지역(서울 화가 작업실)에서, 가입 이유는 "작업실 방문 예약"으로</div>
+      <div><b>2일 시연 범위</b>작가 목록·프로필, 팔로우, 게시물·댓글, 방문 신청, 간편 로그인. 결제·DM·추천은 뺌</div>
+      <div><b>완료 기준</b>휴대폰에서 "둘러보기 → 팔로우 → 방문 신청"이 끊김 없이 동작</div>
+    </div>
+    <p class="note" style="margin:12px 0 0">이 밖에 유사 서비스 조사, 4명 업무 분장, 2일 일정, DB 항목, 법적 확인 사항이 들어 있었어요. 아래 대화는 모두 이 파일에서 출발해요.</p>
+  </div>
 
   <div class="grid2">
     <div>
