@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나들목 제작 과정 자습서</title>
-<meta name="claude:search" content="나들목 서비스를 Claude와 대화하며 3일 동안 만든 과정을 팀원이 따라 배울 수 있게 정리한 학습용 자습서입니다. 컨셉과 시장조사, 기획서와 브랜드·BI·전용 폰트·피그마, 시스템 구성과 폴더 구조와 디자인 가이드, 데모 페이지, GitHub 공동작업, Netlify 배포, 월요일 팀원 세팅까지 8개 장으로 나뉩니다. 장마다 실제로 보낸 프롬프트를 복사할 수 있고, 직접 해보기 과제와 체크리스트가 있습니다.">
+<meta name="claude:search" content="나들목 서비스를 Claude와 대화하며 4일 동안 만든 과정을 팀원이 따라 배울 수 있게 정리한 학습용 자습서입니다. 컨셉과 시장조사, 기획서와 브랜드·BI·전용 폰트·피그마, 시스템 구성과 폴더 구조와 디자인 가이드, 데모 페이지, GitHub 공동작업, Netlify 배포, 팀원 세팅까지 8개 장으로 나뉩니다. 장마다 실제로 보낸 프롬프트를 복사할 수 있고, 직접 해보기 과제와 체크리스트가 있습니다.">
 <link rel="icon" href="../../assets/images/logo-mark.svg">
 <!--CSS-->
 <link rel="stylesheet" href="../../assets/css/tokens.css">
@@ -132,7 +132,7 @@ tr:last-child td{border-bottom:0}
 .tree b{color:#FFB31A;font-weight:700}
 
 /* 타임라인 */
-.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
 .days div{background:var(--card2);border-radius:14px;padding:18px}
 .days h3{font-size:16px;margin-bottom:8px}
 .days ul{margin:0;padding-left:18px;font-size:15px}
@@ -175,10 +175,10 @@ footer b{color:#fff}
   <div class="w">
     <div>
       <div class="brand"><img src="../../assets/images/logo-mark.svg" alt="">나들목 팀 자습서</div>
-      <h1>나들목은 Claude와 주고받은 대화로 3일 만에 만들었어요</h1>
+      <h1>나들목은 Claude와 주고받은 대화로 4일 만에 만들었어요</h1>
       <p>기획자 한 명이 Claude와 묻고 답하면서 컨셉, 시장조사, 기획서, BI, 전용 폰트, 디자인 가이드, 16개 화면 데모, 공동작업 저장소, 배포 사이트까지 만들었어요. 이 자습서는 그 과정을 8개 장으로 나눠, 실제로 보낸 말과 직접 해볼 과제를 함께 보여 줘요.</p>
       <div class="facts">
-        <span><b>3일</b>12월 10일~12일</span>
+        <span><b>4일</b>1일차~4일차</span>
         <span><b>8단계</b>컨셉부터 팀 세팅까지</span>
         <span><b>16개</b>PC·모바일 화면</span>
         <span><b>0명</b>개발자</span>
@@ -206,7 +206,7 @@ footer b{color:#fff}
     <div><b>읽기 10분</b><p>장마다 무엇을, 왜, 어떤 순서로 했는지 봐요.</p></div>
     <div><b>프롬프트 복사</b><p>어두운 말풍선은 실제로 보낸 말이에요. 복사 버튼으로 가져가 써요.</p></div>
     <div><b>직접 해보기</b><p>노란 점선 상자의 과제를 내 취향 주제로 바꿔 해 봐요.</p></div>
-    <div><b>월요일 준비</b><p>7장 체크리스트만 끝내면 바로 공동작업을 시작할 수 있어요.</p></div>
+    <div><b>팀원 세팅</b><p>7장 체크리스트를 따라 하면 바로 공동작업을 시작할 수 있어요.</p></div>
   </div>
 
   <h3 style="font-size:20px;margin-top:36px">Claude와 일할 때 지킨 다섯 가지 습관</h3>
@@ -219,15 +219,16 @@ footer b{color:#fff}
   </ol>
 
   <div class="days">
-    <div><h3>12월 10일 (목)</h3><ul><li>조건 정리, 유사 서비스 조사</li><li>가상 서울 화가 25명, 게시물 50개, 방문 일정 75개</li><li>화면 설계·시연 시나리오, 첫 데모 "작업실 산책"</li></ul></div>
-    <div><h3>12월 11일 (금)</h3><ul><li>팬 구독 자료와 기사 학습, 방향 재정리</li><li>이름 "나들목" 확정, 등급 2가지 확정</li><li>기획서, 시안 11장, DB 16개 표, 나들목체, BI 피그마, 로컬 폴더, 팀 가이드</li></ul></div>
-    <div><h3>12월 12일 (토)</h3><ul><li>GitHub 저장소와 팀 규칙</li><li>Netlify 자동 배포</li><li>PC·모바일 디자인 가이드 v1.0, 이 자습서</li></ul></div>
+    <div><h3>1일차</h3><ul><li>조건 정리, 유사 서비스 조사</li><li>가상 서울 화가 25명, 게시물 50개, 방문 일정 75개</li><li>화면 설계·시연 시나리오, 첫 데모 "작업실 산책"</li></ul></div>
+    <div><h3>2일차</h3><ul><li>팬 구독 자료와 기사 학습, 방향 재정리</li><li>이름 "나들목" 확정, 등급 2가지 확정</li><li>기획서, 시안 11장, DB 16개 표, 나들목체, BI 피그마, 로컬 폴더, 팀 가이드</li></ul></div>
+    <div><h3>3일차</h3><ul><li>GitHub 저장소와 팀 규칙</li><li>Netlify 자동 배포</li><li>PC·모바일 디자인 가이드 v1.0, 이 자습서</li></ul></div>
+    <div><h3>4일차</h3><ul><li>팀원 3명 저장소 초대, 공지</li><li>각자 Claude에 GitHub 연결, 시작 프롬프트</li><li>첫 연습 PR과 Merge</li></ul></div>
   </div>
 </section>
 
 <!-- 1장 -->
 <section class="sec w" id="ch1">
-  <div class="kick"><i style="background:#FF5A36"></i>1장 · 12월 10~11일</div>
+  <div class="kick"><i style="background:#FF5A36"></i>1장 · 1~2일차</div>
   <h2>조건을 주고, 조사를 맡기고, 자료를 먹여 컨셉을 잡았어요</h2>
   <p class="lead">처음 손에 있던 건 "취향 커뮤니티" 아이디어를 정리한 <b>서비스 컨셉 파일</b> 하나였어요. 이 파일을 Claude에게 주고 조건을 알려 계획을 세우게 한 뒤, 새 자료가 생길 때마다 올려서 학습시켰어요.</p>
 
@@ -278,7 +279,7 @@ footer b{color:#fff}
         </tbody></table></div>
       </div>
       <div class="card">
-        <h3>기사에서 얻은 근거 (동아일보 12월 6일)</h3>
+        <h3>기사에서 얻은 근거 (동아일보 미술 멤버십 기사)</h3>
         <ul>
           <li>미술 멤버십 회원에게 가장 인기 있는 프로그램은 <b>작가 작업실 방문</b>이에요.</li>
           <li>프리즈 커넥트는 연 120만~242만 원, PB'S는 선발 50명에 2027년 250만 원이에요. 비싸고 인원이 적어요.</li>
@@ -318,7 +319,7 @@ footer b{color:#fff}
 
 <!-- 2장 -->
 <section class="sec w" id="ch2">
-  <div class="kick"><i style="background:#246B4B"></i>2장 · 12월 11일</div>
+  <div class="kick"><i style="background:#246B4B"></i>2장 · 2일차</div>
   <h2>기획서를 쓰고, 이름·등급·BI·전용 폰트·시안·피그마까지 만들었어요</h2>
   <p class="lead">모은 자료로 방향을 다시 잡고, 큰 결정은 Claude가 후보를 내면 Zio가 골랐어요. 결정이 나올 때마다 "모든 문서에 반영"하게 해서 기획서, 시안, DB가 늘 같은 내용을 말하게 했어요.</p>
 
@@ -344,7 +345,7 @@ footer b{color:#fff}
         <li>Zio의 질문: "메이트·콜렉터 등급 가격이 게스트와 구독자 같은 개념인가?"</li>
         <li>Zio의 결정: "게스트/메이트는 무료회원으로 메이트로 통합해줘"</li>
         <li><b>확정</b>: <b>메이트</b>(무료, 로그인 없이도 모두 보기) / <b>콜렉터</b>(공간마다 월 19,000원: 3일 먼저 예약, 분기 1회 무료 방문, 신작·경매 우선권)</li>
-        <li>용어 변경(12월 12일): 화면에 보이는 "방"은 "공간"으로 바꿨어요. 코드와 DB 이름(room)은 그대로예요.</li>
+        <li>용어 변경(3일차): 화면에 보이는 "방"은 "공간"으로 바꿨어요. 코드와 DB 이름(room)은 그대로예요.</li>
       </ol>
       <p class="note">모르는 말이 나오면 바로 물어보세요. 질문 하나가 등급 4단계를 2단계로 줄였어요.</p>
     </div>
@@ -395,7 +396,7 @@ footer b{color:#fff}
 
 <!-- 3장 -->
 <section class="sec w" id="ch3">
-  <div class="kick"><i style="background:#FFB31A"></i>3장 · 12월 11~12일</div>
+  <div class="kick"><i style="background:#FFB31A"></i>3장 · 2~3일차</div>
   <h2>시스템 구성도와 폴더 구조를 설계하고, 디자인 가이드로 규칙을 묶었어요</h2>
   <p class="lead">개발자가 없는 팀이라 지금은 설치 없이 더블클릭으로 열리는 정적 사이트로 만들고, 실제 개발 단계의 구성은 기획서에 따로 적어 뒀어요. 그다음 4명이 같은 모양으로 화면을 만들 수 있게 PC·모바일 디자인 가이드를 만들었어요.</p>
 
@@ -436,8 +437,8 @@ footer b{color:#fff}
   </div>
 
   <div class="card">
-    <h3>PC웹·모바일웹 디자인 가이드 v1.0 (12월 12일)</h3>
-    <p>자습서를 만들기 전에 Zio가 "디자인 가이드부터 만들어야 하는지 검토 의견부터 알려줘"라고 물었어요. Claude는 "월요일부터 3명이 각자 화면을 고치면 버튼, 여백, 배치가 사람마다 달라지니 가이드가 먼저"라고 답했고, Zio가 "1번부터 시작하자"로 정했어요.</p>
+    <h3>PC웹·모바일웹 디자인 가이드 v1.0 (3일차)</h3>
+    <p>자습서를 만들기 전에 Zio가 "디자인 가이드부터 만들어야 하는지 검토 의견부터 알려줘"라고 물었어요. Claude는 "4일차부터 3명이 각자 화면을 고치면 버튼, 여백, 배치가 사람마다 달라지니 가이드가 먼저"라고 답했고, Zio가 "1번부터 시작하자"로 정했어요.</p>
     <div class="grid2" style="gap:16px">
       <ul>
         <li>860px 한 곳에서 PC와 모바일 배치가 바뀌어요.</li>
@@ -471,7 +472,7 @@ footer b{color:#fff}
 
 <!-- 4장 -->
 <section class="sec w" id="ch4">
-  <div class="kick"><i style="background:#4BA294"></i>4장 · 12월 11~12일</div>
+  <div class="kick"><i style="background:#4BA294"></i>4장 · 2~3일차</div>
   <h2>정리된 문서와 가이드대로 16개 화면 데모를 만들었어요</h2>
   <p class="lead">데모는 "현재 정리된 문서 기반으로" 만들어 달라고만 했어요. 기획서와 시안이 이미 맞춰져 있어서, Claude가 그 내용을 그대로 눌러 보는 화면으로 옮겼어요.</p>
 
@@ -516,7 +517,7 @@ footer b{color:#fff}
 
 <!-- 5장 -->
 <section class="sec w" id="ch5">
-  <div class="kick"><i style="background:#FF5A36"></i>5장 · 12월 12일</div>
+  <div class="kick"><i style="background:#FF5A36"></i>5장 · 3일차</div>
   <h2>GitHub 저장소 하나에 모으고, PR로만 합치는 규칙을 세웠어요</h2>
   <p class="lead">Claude 계정끼리는 서로의 대화나 파일을 볼 수 없어요. 그래서 코드와 규칙을 GitHub 저장소 하나에 두고, 4명 모두 거기서 받아 가고 거기에 올리는 구조로 만들었어요.</p>
 
@@ -561,7 +562,7 @@ footer b{color:#fff}
     <li>모르는 말("PR로만 합치기")은 그대로 따옴표로 붙여 "무슨 뜻이야?"라고 물으면 돼요.</li>
   </ul></div>
 
-  <div class="try"><h3>직접 해보기 5. 연습 PR 하나 올리기 (월요일 초대 후)</h3>
+  <div class="try"><h3>직접 해보기 5. 연습 PR 하나 올리기 (초대받은 뒤)</h3>
     <ol><li>claude.ai/code에서 <code>KangJinHoZzio/nadeulmok</code>로 새 세션을 열어요.</li>
     <li>아래 프롬프트를 보내고, Claude가 계획을 말하면 "진행해줘"라고 답해요.</li>
     <li>PR 링크를 슬랙에 올려요. Zio가 확인하고 합치면 끝이에요.</li></ol>
@@ -577,7 +578,7 @@ main 최신본에서 새 브랜치 [영어이름]/hello-pr 을 만들어.
 
 <!-- 6장 -->
 <section class="sec w" id="ch6">
-  <div class="kick"><i style="background:#246B4B"></i>6장 · 12월 12일</div>
+  <div class="kick"><i style="background:#246B4B"></i>6장 · 3일차</div>
   <h2>Netlify에 연결해 주소 하나로 누구나 사이트를 보게 했어요</h2>
   <p class="lead">저장소 안 파일은 내려받아야 볼 수 있어요. Netlify는 GitHub 파일을 인터넷 주소가 있는 웹사이트로 띄워 주는 무료 서비스예요. 이 사이트는 빌드가 필요 없는 HTML이라 연결만 하면 돼요.</p>
 
@@ -625,32 +626,32 @@ main 최신본에서 새 브랜치 [영어이름]/hello-pr 을 만들어.
 
 <!-- 7장 -->
 <section class="sec w" id="ch7">
-  <div class="kick"><i style="background:#FFB31A"></i>7장 · 12월 14일 (월)</div>
-  <h2>월요일에는 공지하고, 팀원 3명의 Claude를 세팅해요</h2>
-  <p class="lead">각자 할 일을 끝내면 그날부터 자기 Claude로 담당 화면을 고치고 PR을 올릴 수 있어요. 처음 준비는 15분쯤 걸려요.</p>
+  <div class="kick"><i style="background:#FFB31A"></i>7장 · 4일차</div>
+  <h2>4일차에는 공지하고, 팀원 3명의 Claude를 세팅했어요</h2>
+  <p class="lead">팀원들은 아래 준비를 마친 그날부터 자기 Claude로 담당 화면을 고치고 PR을 올렸어요. 처음 준비는 15분쯤 걸렸어요. 새로 합류하는 사람도 같은 순서를 따르면 돼요.</p>
 
   <div class="grid2">
     <div class="card">
-      <h3>Zio가 할 일</h3>
+      <h3>Zio가 한 일</h3>
       <ol>
-        <li>팀원 3명의 GitHub 아이디 받기 (슬랙 채널)</li>
-        <li>저장소 Settings → Collaborators → Add people로 동훈·지연·성중 초대</li>
-        <li>역할 분담표를 "제안"에서 "확정"으로 바꾸기 (바꿀 곳이 있으면 먼저)</li>
-        <li>이 자습서, 디자인 가이드 페이지를 팀원 4명에게 Share</li>
-        <li>아래 공지를 슬랙 채널에 올리기</li>
-        <li>첫 연습 PR들을 확인하고 Merge</li>
+        <li>팀원 3명의 GitHub 아이디를 슬랙 채널에서 받았어요.</li>
+        <li>저장소 Settings → Collaborators → Add people로 동훈·지연·성중을 초대했어요.</li>
+        <li>역할 분담표를 확인하고 "제안"을 "확정"으로 바꿨어요.</li>
+        <li>이 자습서와 디자인 가이드 페이지를 팀원 4명에게 Share했어요.</li>
+        <li>아래 공지를 슬랙 채널에 올렸어요.</li>
+        <li>첫 연습 PR들을 확인하고 Merge했어요.</li>
       </ol>
-      <p class="note">임정원 강사님은 진척도를 보시는 분이라 저장소 역할은 없어요. 공지와 자습서 링크만 함께 보면 돼요.</p>
+      <p class="note">임정원 강사님은 진척도를 보시는 분이라 저장소 역할은 없어요. 공지와 자습서 링크만 함께 봤어요.</p>
     </div>
     <div class="card">
-      <h3>팀원이 할 일 (동훈·지연·성중)</h3>
+      <h3>팀원이 한 일 (동훈·지연·성중)</h3>
       <ol>
-        <li>GitHub 계정 만들기 (github.com/signup), 아이디를 슬랙에 알리기</li>
-        <li>메일로 온 초대에서 <b>Accept invitation</b></li>
-        <li><a href="https://claude.ai/code">claude.ai/code</a>에서 Connect GitHub로 내 GitHub 연결 (Claude Code는 Pro 이상 요금제)</li>
-        <li>저장소 목록에서 <code>KangJinHoZzio/nadeulmok</code>을 골라 새 세션 열기. 안 보이면 Zio에게 알리기</li>
-        <li>첫 메시지로 <b>시작 프롬프트</b> 보내기 (아래)</li>
-        <li>5장 연습 PR 올리고 슬랙에 링크 공유</li>
+        <li>GitHub 계정을 만들고(github.com/signup) 아이디를 슬랙에 알렸어요.</li>
+        <li>메일로 온 초대에서 <b>Accept invitation</b>을 눌렀어요.</li>
+        <li><a href="https://claude.ai/code">claude.ai/code</a>에서 Connect GitHub로 내 GitHub를 연결했어요. (Claude Code는 Pro 이상 요금제)</li>
+        <li>저장소 목록에서 <code>KangJinHoZzio/nadeulmok</code>을 골라 새 세션을 열었어요. 안 보이면 Zio에게 알렸어요.</li>
+        <li>첫 메시지로 <b>시작 프롬프트</b>(아래)를 보냈어요.</li>
+        <li>5장 연습 PR을 올리고 슬랙에 링크를 공유했어요.</li>
       </ol>
       <p class="note">PC에서 화면을 바로 보고 싶다면 GitHub Desktop으로 저장소를 받고, Claude 데스크톱 앱 Code 탭에서 그 폴더를 열어도 돼요.</p>
     </div>
@@ -672,7 +673,7 @@ main 최신본에서 새 브랜치 [영어이름/할일, 예: jiyeon/room-feed-t
     <li style="--c:#246B4B"><b>Merge</b><span>Zio가 합치면 끝</span></li>
   </ol>
 
-  <h3 style="font-size:19px;margin:24px 0 10px">월요일 공지 초안 (Zio가 다듬어서 올려요)</h3>
+  <h3 style="font-size:19px;margin:24px 0 10px">4일차에 올린 공지</h3>
 <pre class="notice" id="notice">[나들목 공동작업 시작 안내]
 
 오늘부터 나들목 사이트를 각자 Claude로 고쳐서 GitHub에 모아요.
@@ -708,7 +709,7 @@ main 최신본에서 새 브랜치 [영어이름/할일, 예: jiyeon/room-feed-t
     </tbody></table></div>
   </div>
 
-  <div class="try"><h3>직접 해보기 7. 월요일 체크리스트</h3>
+  <div class="try"><h3>직접 해보기 7. 내 세팅 체크리스트</h3>
     <label class="check"><input type="checkbox" data-k="m1">GitHub 아이디를 슬랙에 남겼어요</label>
     <label class="check"><input type="checkbox" data-k="m2">저장소 초대를 수락했어요</label>
     <label class="check"><input type="checkbox" data-k="m3">claude.ai/code에서 저장소 세션을 열었어요</label>
@@ -766,7 +767,7 @@ main 최신본에서 새 브랜치 [영어이름/할일, 예: jiyeon/room-feed-t
 
 <footer>
   <div class="w">
-    <p><b>나들목 제작 과정 자습서</b> · 2026년 12월 12일 기준. 작가·가격·수치는 모두 시연용 예시이고, 결제는 실제로 일어나지 않아요.</p>
+    <p><b>나들목 제작 과정 자습서</b> · 작가·가격·수치는 모두 시연용 예시이고, 결제는 실제로 일어나지 않아요.</p>
     <p style="margin:0">원본 파일: 저장소 <code style="background:rgba(255,255,255,.12);color:#fff">docs/tutorial/index.html</code>. 내용이 바뀌면 이 파일을 고치고 PR로 올려요.</p>
   </div>
 </footer>
@@ -780,7 +781,7 @@ main 최신본에서 새 브랜치 [영어이름/할일, 예: jiyeon/room-feed-t
     {id:'ch4',t:'데모 화면',c:'#4BA294',x:440,y:272},
     {id:'ch5',t:'GitHub',c:'#FF5A36',x:560,y:220},
     {id:'ch6',t:'Netlify',c:'#246B4B',x:520,y:120},
-    {id:'ch7',t:'월요일 세팅',c:'#FFB31A',x:380,y:100},
+    {id:'ch7',t:'팀원 세팅',c:'#FFB31A',x:380,y:100},
     {id:'ch8',t:'정리',c:'#F9F6F1',x:120,y:60}
   ];
   let saved={};
