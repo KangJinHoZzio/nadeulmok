@@ -57,4 +57,6 @@
 - 팀원 시작 안내: `docs/team-dev/팀원_시작안내.md`
 - 저장소·배포 설정: `docs/team-dev/저장소_설정.md`
 - 디자인 가이드: `docs/design-guide/디자인가이드.md`
+- 나들목 제작 과정 자습서: `docs/tutorial/index.html`
+- 배포 사이트: https://nadeulmok-art.netlify.app (main에 합치면 자동 갱신, PR마다 미리보기 링크)
 - 기획 요약: `docs/00_기획요약.md`, 팀 가이드: `docs/team-guide/`
