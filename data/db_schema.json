@@ -7,7 +7,7 @@
         "id": "uuid PK",
         "nickname": "text",
         "email": "text unique",
-        "role": "text: member|host|admin (member = 메이트. 콜렉터 여부는 방별 subscriptions로 판단)",
+        "role": "text: member|host|admin (member = 메이트. 콜렉터 여부는 공간별 subscriptions로 판단)",
         "adult_verified": "bool (주류 상품용 PASS 인증)",
         "identity_verified": "bool (경매·고액 구매용)",
         "interests": "text[] 관심 분야",
@@ -15,7 +15,7 @@
       }
     },
     "rooms": {
-      "description": "방. 작가·장소·브랜드 하나가 방 하나",
+      "description": "공간. 작가·장소·브랜드 하나가 공간 하나",
       "columns": {
         "id": "text PK",
         "type": "text: artist|place|brand",
@@ -37,7 +37,7 @@
       }
     },
     "tiers": {
-      "description": "방별 유료 등급. 콜렉터 하나 (메이트는 무료 기본 등급이라 행 없음)",
+      "description": "공간별 유료 등급. 콜렉터 하나 (메이트는 무료 기본 등급이라 행 없음)",
       "columns": {
         "id": "text PK",
         "room_id": "-> rooms.id",
@@ -74,12 +74,12 @@
       }
     },
     "posts": {
-      "description": "방 피드 게시물",
+      "description": "공간 피드 게시물",
       "columns": {
         "id": "text PK",
         "room_id": "-> rooms.id",
         "type": "text: photo|schedule|video|note",
-        "min_tier_level": "int 0=누구나(메이트, 비로그인 포함), 1=그 방 콜렉터 전용(선택 기능)",
+        "min_tier_level": "int 0=누구나(메이트, 비로그인 포함), 1=그 공간 콜렉터 전용(선택 기능)",
         "title": "text",
         "content": "text",
         "media": "jsonb [{kind,url,mux_playback_id?}]",
@@ -226,8 +226,8 @@
   "access_rules": [
     "로그인 없이 rooms, posts, experiences, experience_slots, products를 읽을 수 있음 (비로그인도 메이트와 같은 보기 범위)",
     "follows·likes·comments·bookings·subscriptions·orders 쓰기는 로그인 필요. 비로그인이 누르면 로그인 안내 시트 후 원래 행동을 이어서 처리",
-    "콜렉터 혜택(early_open_at 이전 예약, visit_passes 사용, 우선 구매·입찰)은 그 방의 active 구독이 있을 때만",
-    "bookings.phone, experiences.address_private 는 본인과 방 운영자만 조회",
+    "콜렉터 혜택(early_open_at 이전 예약, visit_passes 사용, 우선 구매·입찰)은 그 공간의 active 구독이 있을 때만",
+    "bookings.phone, experiences.address_private 는 본인과 공간 운영자만 조회",
     "체험 예약은 slot.status=open 이고 booked+headcount <= capacity 일 때만 확정 (트랜잭션)",
     "콜렉터 결제 7일 전 billing_notice 알림 필수 (전자상거래법 확인 필요)"
   ],
@@ -238,9 +238,9 @@
   },
   "roles": {
     "mate": "메이트, 무료 회원. 로그인 없이도 모든 글·영상 보기. 로그인하면 팔로우·좋아요·댓글·알림·공개 회차 정가 예약·일반 구매",
-    "collector": "콜렉터, 방별 월 19,000원. 방문권(회차 3일 먼저 예약), 분기 1회 무료 방문, 신작·경매 우선권",
-    "host": "방 운영자. 내 방 글·회차·콜렉터 정원·상품 관리, 예약자·수익 조회",
-    "admin": "방 승인, 신고, 정산, 회원 관리"
+    "collector": "콜렉터, 공간별 월 19,000원. 방문권(회차 3일 먼저 예약), 분기 1회 무료 방문, 신작·경매 우선권",
+    "host": "공간 운영자. 내 공간 글·회차·콜렉터 정원·상품 관리, 예약자·수익 조회",
+    "admin": "공간 승인, 신고, 정산, 회원 관리"
   },
   "tiers_confirmed": {
     "date": "2026-12-11",
