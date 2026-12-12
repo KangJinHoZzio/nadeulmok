@@ -7,6 +7,7 @@
   --amber:#FFB31A;   /* 배지, 알림, 오픈 예정 */
   --navy:#1A283C;    /* 글자, 진한 배경 */
   --ivory:#F9F6F1;   /* 바탕 */
+  --teal:#4BA294;    /* 일러스트 전용 보조색 (버튼·글자에 쓰지 않음) */
   /* 파생 색 */
   --ink:var(--navy);
   --muted:#5E6877;
@@ -15,6 +16,12 @@
   --coral-soft:#FFE7E0;
   --green-soft:#E2F0E8;
   --amber-soft:#FFF1D1;
+  --coral-ink:#C23A1A;   /* 밝은 바탕 위 코랄색 글자 (Coral 원색은 글자 대비 부족) */
+  --amber-ink:#8A5A00;   /* 연한 Amber 위 글자 */
+  --gray-soft:#ECEAE5;   /* 준비 중 배지, 정원 막대 바탕 */
+  --surface-2:#F1EDE6;   /* 표 머리줄 */
+  --placeholder:#E9E4DA; /* 사진 없을 때 자리 */
+  --overlay:rgba(26,40,60,.45);
   /* 글꼴 */
   --font:"Nadeulmok Sans","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   /* 크기 */
@@ -22,4 +29,23 @@
   --radius-sm:8px;
   --shadow:0 2px 10px rgba(26,40,60,.07);
   --maxw:1120px;
+
+  /* ↓ 2026-12-12 디자인 가이드 v1.0 추가 (docs/design-guide/디자인가이드.md) */
+  /* 글자 크기 (모바일 Display 25, H1 23은 base.css @media에서 바꿈) */
+  --fs-display:34px; --fs-h1:28px; --fs-h2:20px; --fs-h3:16px;
+  --fs-body:15px; --fs-sm:13px; --fs-xs:12px; --fs-2xs:11px;
+  /* 간격 (4px 단위) */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:20px; --sp-6:24px; --sp-7:32px; --sp-8:48px;
+  /* 모서리 */
+  --radius-lg:22px;
+  --radius-pill:999px;
+  /* 틀과 누르는 크기 (중단점 860px은 @media에 숫자로 씀) */
+  --gutter:20px;
+  --topbar-h:60px;
+  --tap:44px;
+  --btn-h:44px; --btn-h-lg:48px; --btn-h-sm:36px;
+  /* 포커스·층 */
+  --focus:2px solid var(--navy); /* outline 값 */
+  --z-bar:20; --z-sheet:50; --z-toast:60;
 }
