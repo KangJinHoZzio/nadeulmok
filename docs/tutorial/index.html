@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>나들목 제작 과정 교안</title>
-<meta name="claude:search" content="나들목 서비스를 Claude와 대화하며 3일 동안 만든 과정을 팀원이 따라 배울 수 있게 정리한 학습용 교안입니다. 컨셉과 시장조사, 기획서와 브랜드·BI·전용 폰트·피그마, 시스템 구성과 폴더 구조와 디자인 가이드, 데모 페이지, GitHub 공동작업, Netlify 배포, 월요일 팀원 세팅까지 8개 장으로 나뉩니다. 장마다 실제로 보낸 프롬프트를 복사할 수 있고, 직접 해보기 과제와 체크리스트가 있습니다.">
+<title>나들목 제작 과정 자습서</title>
+<meta name="claude:search" content="나들목 서비스를 Claude와 대화하며 3일 동안 만든 과정을 팀원이 따라 배울 수 있게 정리한 학습용 자습서입니다. 컨셉과 시장조사, 기획서와 브랜드·BI·전용 폰트·피그마, 시스템 구성과 폴더 구조와 디자인 가이드, 데모 페이지, GitHub 공동작업, Netlify 배포, 월요일 팀원 세팅까지 8개 장으로 나뉩니다. 장마다 실제로 보낸 프롬프트를 복사할 수 있고, 직접 해보기 과제와 체크리스트가 있습니다.">
 <link rel="icon" href="../../assets/images/logo-mark.svg">
 <!--CSS-->
 <link rel="stylesheet" href="../../assets/css/tokens.css">
@@ -174,9 +174,9 @@ footer b{color:#fff}
 <header class="hero">
   <div class="w">
     <div>
-      <div class="brand"><img src="../../assets/images/logo-mark.svg" alt="">나들목 팀 교안</div>
+      <div class="brand"><img src="../../assets/images/logo-mark.svg" alt="">나들목 팀 자습서</div>
       <h1>나들목은 Claude와 주고받은 대화로 3일 만에 만들었어요</h1>
-      <p>기획자 한 명이 Claude와 묻고 답하면서 컨셉, 시장조사, 기획서, BI, 전용 폰트, 디자인 가이드, 16개 화면 데모, 공동작업 저장소, 배포 사이트까지 만들었어요. 이 교안은 그 과정을 8개 장으로 나눠, 실제로 보낸 말과 직접 해볼 과제를 함께 보여 줘요.</p>
+      <p>기획자 한 명이 Claude와 묻고 답하면서 컨셉, 시장조사, 기획서, BI, 전용 폰트, 디자인 가이드, 16개 화면 데모, 공동작업 저장소, 배포 사이트까지 만들었어요. 이 자습서는 그 과정을 8개 장으로 나눠, 실제로 보낸 말과 직접 해볼 과제를 함께 보여 줘요.</p>
       <div class="facts">
         <span><b>3일</b>12월 10일~12일</span>
         <span><b>8단계</b>컨셉부터 팀 세팅까지</span>
@@ -184,7 +184,7 @@ footer b{color:#fff}
         <span><b>0명</b>개발자</span>
       </div>
     </div>
-    <svg class="road" viewBox="0 0 640 420" role="img" aria-label="교안 8개 장을 잇는 길 그림">
+    <svg class="road" viewBox="0 0 640 420" role="img" aria-label="자습서 8개 장을 잇는 길 그림">
       <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22344D"/><stop offset="1" stop-color="#1A283C"/></linearGradient></defs>
       <rect width="640" height="420" rx="22" fill="url(#sky)"/>
       <ellipse cx="520" cy="360" rx="190" ry="60" fill="#4BA294" opacity=".18"/>
@@ -200,7 +200,7 @@ footer b{color:#fff}
 
 <main>
 <section class="intro w" id="start">
-  <h2 style="font-size:28px;font-weight:800;margin-bottom:10px">이 교안 쓰는 법</h2>
+  <h2 style="font-size:28px;font-weight:800;margin-bottom:10px">이 자습서 쓰는 법</h2>
   <p class="lead" style="margin-bottom:8px">처음부터 끝까지 한 번 읽고, 장마다 있는 "직접 해보기"를 자기 Claude에서 따라 해 보세요. 끝낸 장은 체크해 두면 이 브라우저에 남아요.</p>
   <div class="how">
     <div><b>읽기 10분</b><p>장마다 무엇을, 왜, 어떤 순서로 했는지 봐요.</p></div>
@@ -221,7 +221,7 @@ footer b{color:#fff}
   <div class="days">
     <div><h3>12월 10일 (목)</h3><ul><li>조건 정리, 유사 서비스 조사</li><li>가상 서울 화가 25명, 게시물 50개, 방문 일정 75개</li><li>화면 설계·시연 시나리오, 첫 데모 "작업실 산책"</li></ul></div>
     <div><h3>12월 11일 (금)</h3><ul><li>팬 구독 자료와 기사 학습, 방향 재정리</li><li>이름 "나들목" 확정, 등급 2가지 확정</li><li>기획서, 시안 11장, DB 16개 표, 나들목체, BI 피그마, 로컬 폴더, 팀 가이드</li></ul></div>
-    <div><h3>12월 12일 (토)</h3><ul><li>GitHub 저장소와 팀 규칙</li><li>Netlify 자동 배포</li><li>PC·모바일 디자인 가이드 v1.0, 이 교안</li></ul></div>
+    <div><h3>12월 12일 (토)</h3><ul><li>GitHub 저장소와 팀 규칙</li><li>Netlify 자동 배포</li><li>PC·모바일 디자인 가이드 v1.0, 이 자습서</li></ul></div>
   </div>
 </section>
 
@@ -428,7 +428,7 @@ footer b{color:#fff}
 ├─ <b>site/</b>            화면 16개 (PC·모바일 한 코드)
 ├─ <b>assets/</b>  css(tokens·base) js(app·data) fonts images
 ├─ <b>data/</b>            db_schema · db_seed · 작가 25명
-├─ <b>docs/</b>            기획 요약, 팀 가이드, 디자인 가이드, 이 교안
+├─ <b>docs/</b>            기획 요약, 팀 가이드, 디자인 가이드, 이 자습서
 ├─ demo/            옛 데모 작업실 산책 (기록용)
 ├─ supabase/        DB 만들기 SQL
 └─ tools/           data.js·SQL 다시 만드는 도구</pre>
@@ -437,7 +437,7 @@ footer b{color:#fff}
 
   <div class="card">
     <h3>PC웹·모바일웹 디자인 가이드 v1.0 (12월 12일)</h3>
-    <p>교안을 만들기 전에 Zio가 "디자인 가이드부터 만들어야 하는지 검토 의견부터 알려줘"라고 물었어요. Claude는 "월요일부터 3명이 각자 화면을 고치면 버튼, 여백, 배치가 사람마다 달라지니 가이드가 먼저"라고 답했고, Zio가 "1번부터 시작하자"로 정했어요.</p>
+    <p>자습서를 만들기 전에 Zio가 "디자인 가이드부터 만들어야 하는지 검토 의견부터 알려줘"라고 물었어요. Claude는 "월요일부터 3명이 각자 화면을 고치면 버튼, 여백, 배치가 사람마다 달라지니 가이드가 먼저"라고 답했고, Zio가 "1번부터 시작하자"로 정했어요.</p>
     <div class="grid2" style="gap:16px">
       <ul>
         <li>860px 한 곳에서 PC와 모바일 배치가 바뀌어요.</li>
@@ -636,11 +636,11 @@ main 최신본에서 새 브랜치 [영어이름]/hello-pr 을 만들어.
         <li>팀원 3명의 GitHub 아이디 받기 (슬랙 채널)</li>
         <li>저장소 Settings → Collaborators → Add people로 동훈·지연·성중 초대</li>
         <li>역할 분담표를 "제안"에서 "확정"으로 바꾸기 (바꿀 곳이 있으면 먼저)</li>
-        <li>이 교안, 디자인 가이드 페이지를 팀원 4명에게 Share</li>
+        <li>이 자습서, 디자인 가이드 페이지를 팀원 4명에게 Share</li>
         <li>아래 공지를 슬랙 채널에 올리기</li>
         <li>첫 연습 PR들을 확인하고 Merge</li>
       </ol>
-      <p class="note">임정원 강사님은 진척도를 보시는 분이라 저장소 역할은 없어요. 공지와 교안 링크만 함께 보면 돼요.</p>
+      <p class="note">임정원 강사님은 진척도를 보시는 분이라 저장소 역할은 없어요. 공지와 자습서 링크만 함께 보면 돼요.</p>
     </div>
     <div class="card">
       <h3>팀원이 할 일 (동훈·지연·성중)</h3>
@@ -680,7 +680,7 @@ main 최신본에서 새 브랜치 [영어이름/할일, 예: jiyeon/room-feed-t
 1. GitHub 아이디를 이 채널에 남겨 주세요. 받는 대로 저장소에 초대할게요.
 2. 초대 메일에서 Accept invitation을 눌러 주세요.
 3. claude.ai/code 에서 GitHub를 연결하고 KangJinHoZzio/nadeulmok 저장소로 새 세션을 열어 주세요.
-4. 교안 7장의 시작 프롬프트를 첫 메시지로 보내고, 5장 연습 PR을 올려 주세요.
+4. 자습서 7장의 시작 프롬프트를 첫 메시지로 보내고, 5장 연습 PR을 올려 주세요.
 
 담당 화면(제안)
 - 이동훈: 홈·탐색, 검색, 서비스 소개, 로그인 안내
@@ -694,7 +694,7 @@ main 최신본에서 새 브랜치 [영어이름/할일, 예: jiyeon/room-feed-t
 - PR 링크와 하루 끝 한 줄 공유는 이 채널에 올려요.
 
 사이트: https://nadeulmok-art.netlify.app
-교안·디자인 가이드 링크는 아래에 붙일게요.</pre>
+자습서·디자인 가이드 링크는 아래에 붙일게요.</pre>
   <div class="row"><button class="btn" type="button" id="copyNotice">공지 복사하기</button><span class="note" id="copied" aria-live="polite"></span></div>
 
   <div class="card">
@@ -766,7 +766,7 @@ main 최신본에서 새 브랜치 [영어이름/할일, 예: jiyeon/room-feed-t
 
 <footer>
   <div class="w">
-    <p><b>나들목 제작 과정 교안</b> · 2026년 12월 12일 기준. 작가·가격·수치는 모두 시연용 예시이고, 결제는 실제로 일어나지 않아요.</p>
+    <p><b>나들목 제작 과정 자습서</b> · 2026년 12월 12일 기준. 작가·가격·수치는 모두 시연용 예시이고, 결제는 실제로 일어나지 않아요.</p>
     <p style="margin:0">원본 파일: 저장소 <code style="background:rgba(255,255,255,.12);color:#fff">docs/tutorial/index.html</code>. 내용이 바뀌면 이 파일을 고치고 PR로 올려요.</p>
   </div>
 </footer>
