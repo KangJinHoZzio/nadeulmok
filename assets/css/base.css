@@ -85,7 +85,7 @@ p{margin:0 0 .8em}
 .hero .roads{position:absolute;right:-20px;top:-10px;width:360px;opacity:.95}
 @media (max-width:860px){.hero{padding:28px 22px}.hero h1{font-size:25px}.hero .roads{width:200px;right:-40px;top:auto;bottom:-30px;opacity:.5}}
 
-/* 방 상세 */
+/* 공간 상세 */
 .cover{height:240px;background:var(--placeholder) center/cover no-repeat;border-radius:0 0 22px 22px}
 .room-head{display:flex;gap:18px;align-items:flex-end;margin-top:-50px;padding:0 8px}
 .avatar{width:104px;height:104px;border-radius:50%;border:4px solid var(--ivory);background:#ddd center/cover;flex:none}

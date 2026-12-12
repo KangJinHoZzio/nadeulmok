@@ -12,7 +12,7 @@
    * 실제 시각으로 보려면 아래 줄을 new Date() 로 바꾸세요. */
   const NOW = new Date("2026-12-28T12:00:00+09:00");
   const COLLECTOR_PRICE = 19000;
-  const DEMO_USER_ID = "u1"; // 로그인하면 시드의 '그림산책'(이하람 방 콜렉터)으로 들어갑니다.
+  const DEMO_USER_ID = "u1"; // 로그인하면 시드의 '그림산책'(이하람의 공간 콜렉터)으로 들어갑니다.
 
   /* ───────── 작은 도구 ───────── */
   const $ = (s, el = document) => el.querySelector(s);
@@ -81,7 +81,7 @@
     bg.className = "sheet-bg";
     bg.innerHTML = `<div class="sheet" role="dialog" aria-label="로그인 안내">
       <h2>${esc(reason || "로그인하고 이어서 할까요?")}</h2>
-      <p class="muted small">로그인 없이도 모든 방과 글을 볼 수 있어요. 팔로우·댓글·예약·구독할 때만 로그인하면 돼요. 간편 로그인 한 번이면 메이트(무료 회원)가 돼요.</p>
+      <p class="muted small">로그인 없이도 모든 공간과 글을 볼 수 있어요. 팔로우·댓글·예약·구독할 때만 로그인하면 돼요. 간편 로그인 한 번이면 메이트(무료 회원)가 돼요.</p>
       <button class="sns kakao" data-p="kakao">카카오로 계속하기</button>
       <button class="sns naver" data-p="naver">네이버로 계속하기</button>
       <button class="sns apple" data-p="apple">Apple로 계속하기</button>
@@ -216,13 +216,13 @@
       <p style="margin:14px 8px 6px">${esc(r.intro)}</p>
       <div class="row between" style="padding:0 8px"><div class="stat"><span><b>${(r.follower_count + (f ? 1 : 0)).toLocaleString()}</b> 팔로워</span><span><b>${r.subscriber_count}</b> 콜렉터</span></div>
       <div class="row"><button class="btn ${f ? "" : "dark"}" id="followBtn">${f ? "팔로잉" : "팔로우"}</button>
-      ${isCollector(r.id) ? `<span class="badge green">내가 콜렉터인 방</span>` : `<a class="btn primary" href="subscribe.html?id=${r.id}">콜렉터 구독</a>`}</div></div>`;
+      ${isCollector(r.id) ? `<span class="badge green">내가 콜렉터인 공간</span>` : `<a class="btn primary" href="subscribe.html?id=${r.id}">콜렉터 구독</a>`}</div></div>`;
   }
   function bindFollow(r) {
     const b = $("#followBtn"); if (!b) return;
-    b.onclick = () => { const was = loggedIn(); requireLogin(`${r.name} 방을 팔로우하려면 로그인해 주세요`, () => {
+    b.onclick = () => { const was = loggedIn(); requireLogin(`${r.name}의 공간을 팔로우하려면 로그인해 주세요`, () => {
       const i = S.follows.indexOf(r.id);
-      if (!was && i >= 0) { toast("이미 팔로우하고 있는 방이에요"); return PAGES[document.body.dataset.page](); }
+      if (!was && i >= 0) { toast("이미 팔로우하고 있는 공간이에요"); return PAGES[document.body.dataset.page](); }
       if (i >= 0) { S.follows.splice(i, 1); toast("팔로우를 취소했어요"); } else { S.follows.push(r.id); toast("팔로우했어요. 새 글과 회차 소식을 알려 드릴게요"); }
       save(); PAGES[document.body.dataset.page]();
     }); };
@@ -244,15 +244,15 @@
       $("main").innerHTML = `<div class="wrap">
         <section class="hero"><svg class="roads" viewBox="0 0 300 220" fill="none" stroke-linecap="round" stroke-width="22"><path d="M0 170 C90 160 170 90 300 40" stroke="#FF5A36"/><path d="M20 20 C110 60 180 140 290 210" stroke="#FFB31A"/><path d="M150 0 V220" stroke="#246B4B"/><path d="M0 100 H300" stroke="#F9F6F1" stroke-width="10"/></svg>
           <span class="badge">서울 화가 작업실 ${openRooms().length}곳</span><h1 style="margin-top:12px">취향으로 들어가는 길목, 나들목</h1>
-          <p>좋아하는 작가의 방을 팔로우하고, 작업실 문이 열리는 날 직접 찾아가 보세요. 로그인 없이 모든 방과 글을 둘러볼 수 있어요.</p>
+          <p>좋아하는 작가의 공간을 팔로우하고, 작업실 문이 열리는 날 직접 찾아가 보세요. 로그인 없이 모든 공간과 글을 둘러볼 수 있어요.</p>
           <div class="row" style="margin-top:16px"><a class="btn primary" href="search.html">작업실 둘러보기</a><a class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" href="about.html">콜렉터가 뭔가요?</a></div></section>
         <section class="section"><div class="row">${cats.map((c) => `<a class="chip" href="search.html?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div></section>
-        ${following.length ? `<section class="section"><div class="section-head"><h2>내가 팔로우한 방</h2><a href="my-rooms.html">모두 보기</a></div><div class="grid rooms">${following.slice(0, 4).map(roomCard).join("")}</div></section>` : ""}
+        ${following.length ? `<section class="section"><div class="section-head"><h2>내가 팔로우한 공간</h2><a href="my-rooms.html">모두 보기</a></div><div class="grid rooms">${following.slice(0, 4).map(roomCard).join("")}</div></section>` : ""}
         <section class="section"><div class="section-head"><h2>곧 열리는 작업실</h2><a href="search.html">더 보기</a></div>
           <div class="grid two">${upcoming.map((s) => `<div class="card pad">${slotRow(s, roomOfSlot(s).id, true)}</div>`).join("")}</div></section>
-        <section class="section"><div class="section-head"><h2>추천 방</h2><a href="search.html">전체 ${openRooms().length}곳</a></div>
+        <section class="section"><div class="section-head"><h2>추천 공간</h2><a href="search.html">전체 ${openRooms().length}곳</a></div>
           <div class="grid rooms">${openRooms().slice(0, 8).map(roomCard).join("")}</div></section>
-        <section class="section"><div class="section-head"><h2>곧 열리는 방</h2><span class="muted small">와이너리·브랜드는 다음 단계에 열어요</span></div>
+        <section class="section"><div class="section-head"><h2>곧 열리는 공간</h2><span class="muted small">와이너리·브랜드는 다음 단계에 열어요</span></div>
           <div class="grid rooms">${D.rooms.filter((r) => r.status === "coming_soon").map(roomCard).join("")}</div></section></div>`;
     },
 
@@ -265,12 +265,12 @@
         <form class="row" style="margin:12px 0" action="search.html"><input class="in" name="q" value="${esc(q)}" placeholder="작가, 동네, 분위기로 찾기 (예: 성수, 수채화, 빛)" style="flex:1"><button class="btn primary">검색</button></form>
         <div class="row"><a class="chip ${cat ? "" : "on"}" href="search.html${q ? "?q=" + encodeURIComponent(q) : ""}">전체</a>${cats.map((c) => `<a class="chip ${c === cat ? "on" : ""}" href="search.html?cat=${encodeURIComponent(c)}${q ? "&q=" + encodeURIComponent(q) : ""}">${esc(c)}</a>`).join("")}</div>
         <p class="muted small" style="margin-top:14px">${res.length}곳</p>
-        ${res.length ? `<div class="grid rooms">${res.map(roomCard).join("")}</div>` : `<div class="empty">찾는 방이 없어요. 다른 말로 찾아보세요.</div>`}</div>`;
+        ${res.length ? `<div class="grid rooms">${res.map(roomCard).join("")}</div>` : `<div class="empty">찾는 공간이 없어요. 다른 말로 찾아보세요.</div>`}</div>`;
     },
 
-    /* 방 상세 · 피드 (M-02 / W-02) */
+    /* 공간 상세 · 피드 (M-02 / W-02) */
     room() {
-      const r = room(qs("id") || "a01"); if (!r) return notFound("방을 찾을 수 없어요");
+      const r = room(qs("id") || "a01"); if (!r) return notFound("공간을 찾을 수 없어요");
       document.title = `${r.name} · 나들목`;
       if (r.status === "coming_soon") {
         $("main").innerHTML = `<div class="wrap">${roomHeader(r)}<div class="empty"><span class="badge gray">준비 중</span><p style="margin-top:10px">${esc(r.story || "곧 열려요.")}</p><p class="small">팔로우해 두면 문이 열릴 때 알려 드려요.</p></div></div>`;
@@ -287,9 +287,9 @@
       bindFollow(r); bindLikes();
     },
 
-    /* 방 · 작업실 방문 회차 */
+    /* 공간 · 작업실 방문 회차 */
     roomExperiences() {
-      const r = room(qs("id") || "a01"); if (!r) return notFound("방을 찾을 수 없어요");
+      const r = room(qs("id") || "a01"); if (!r) return notFound("공간을 찾을 수 없어요");
       const e = expOf(r.id); const sl = slotsOf(r.id);
       const booked = S.bookings.some((b) => b.status !== "canceled" && sl.some((s) => s.id === b.slot_id));
       $("main").innerHTML = `<div class="wrap">${roomHeader(r)}<div class="room-layout"><div>${roomTabs(r, "exp")}
@@ -302,9 +302,9 @@
       bindFollow(r);
     },
 
-    /* 방 · 한정 판매 (2단계 기능 미리보기) */
+    /* 공간 · 한정 판매 (2단계 기능 미리보기) */
     roomStore() {
-      const r = room(qs("id") || "a01"); if (!r) return notFound("방을 찾을 수 없어요");
+      const r = room(qs("id") || "a01"); if (!r) return notFound("공간을 찾을 수 없어요");
       const items = D.products.filter((p) => p.room_id === r.id);
       const state = (p) => {
         const start = d(p.sale_start_at); const pub = new Date(start.getTime() + 3 * 864e5);
@@ -326,7 +326,7 @@
       const p = allPosts().find((x) => x.id === qs("id")); if (!p) return notFound("글을 찾을 수 없어요");
       const list = D.comments.filter((c) => c.post_id === p.id).map((c) => ({ n: userName(c.user_id), c: c.content, h: c.is_host_reply, at: c.created_at }))
         .concat(S.comments.filter((c) => c.post_id === p.id).map((c) => ({ n: c.nickname, c: c.content, h: false, at: c.created_at })));
-      $("main").innerHTML = `<div class="wrap" style="max-width:720px"><p style="margin-top:20px"><a class="muted" href="room.html?id=${p.room_id}">← ${esc(room(p.room_id).name)} 방으로</a></p>${postCard(p, true)}
+      $("main").innerHTML = `<div class="wrap" style="max-width:720px"><p style="margin-top:20px"><a class="muted" href="room.html?id=${p.room_id}">← ${esc(room(p.room_id).name)}의 공간으로</a></p>${postCard(p, true)}
         <div class="card pad" style="margin-top:14px"><h3>댓글 ${list.length}</h3>${list.map((c) => `<div class="comment ${c.h ? "host" : ""}"><b>${esc(c.n)}</b>${c.h ? ` <span class="badge green">작가</span>` : ""} <span class="muted small">${fmt(c.at, false)}</span><br>${esc(c.c)}</div>`).join("")}
         <form id="cf" class="row" style="margin-top:12px"><input class="in" id="ci" maxlength="500" placeholder="${loggedIn() ? "따뜻한 한마디를 남겨 주세요" : "로그인하고 댓글 남기기"}" style="flex:1"><button class="btn primary">등록</button></form></div></div>`;
       bindLikes();
@@ -336,24 +336,24 @@
     /* 서비스 소개 */
     about() {
       $("main").innerHTML = `<div class="wrap" style="max-width:860px"><h1 style="margin-top:28px">나들목은 이런 곳이에요</h1>
-        <p class="muted">작가, 장소, 브랜드마다 "방"을 열고, 무료 팔로우에서 콜렉터 구독, 작업실 방문, 한정 판매까지 한 흐름으로 이어요. 첫 시작은 서울 화가 작업실이에요.</p>
-        <div class="grid two section"><div class="card pad"><span class="badge gray">메이트 · 무료</span><h2 style="margin-top:10px">둘러보고 팔로우</h2><ul class="benefits"><li>로그인 없이 모든 방, 글, 영상 보기</li><li>로그인하면 팔로우·좋아요·댓글·알림</li><li>공개 회차를 정가로 예약</li></ul></div>
-          <div class="card pad collector-card"><span class="badge green">콜렉터 · 월 19,000원</span><h2 style="margin-top:10px">좋아하는 방에 한 걸음 더</h2><ul class="benefits"><li>방문권: 회차가 열리면 3일 먼저 예약</li><li>분기 1회 작업실 무료 방문</li><li>신작·경매 우선권</li></ul><p class="small muted">방마다 따로 구독해요. 정원 30명(제안), 연간 190,000원(제안).</p></div></div>
+        <p class="muted">작가, 장소, 브랜드마다 "공간"을 열고, 무료 팔로우에서 콜렉터 구독, 작업실 방문, 한정 판매까지 한 흐름으로 이어요. 첫 시작은 서울 화가 작업실이에요.</p>
+        <div class="grid two section"><div class="card pad"><span class="badge gray">메이트 · 무료</span><h2 style="margin-top:10px">둘러보고 팔로우</h2><ul class="benefits"><li>로그인 없이 모든 공간, 글, 영상 보기</li><li>로그인하면 팔로우·좋아요·댓글·알림</li><li>공개 회차를 정가로 예약</li></ul></div>
+          <div class="card pad collector-card"><span class="badge green">콜렉터 · 월 19,000원</span><h2 style="margin-top:10px">좋아하는 공간에 한 걸음 더</h2><ul class="benefits"><li>방문권: 회차가 열리면 3일 먼저 예약</li><li>분기 1회 작업실 무료 방문</li><li>신작·경매 우선권</li></ul><p class="small muted">공간마다 따로 구독해요. 정원 30명(제안), 연간 190,000원(제안).</p></div></div>
         <section class="section"><h2>이렇게 이용해요</h2><div class="table-wrap"><table class="t"><tr><th>단계</th><th>하는 일</th></tr>
-          <tr><td>1. 발견</td><td>홈과 탐색에서 동네, 분야, 분위기로 방을 찾아요.</td></tr><tr><td>2. 팔로우</td><td>마음에 드는 방을 팔로우하면 새 글과 회차 소식을 받아요.</td></tr>
-          <tr><td>3. 콜렉터</td><td>더 가까워지고 싶은 방은 콜렉터로 구독해요.</td></tr><tr><td>4. 방문</td><td>작업실 문이 열리는 날 직접 찾아가요. 주소는 예약 확정 후 알려 드려요.</td></tr></table></div></section>
+          <tr><td>1. 발견</td><td>홈과 탐색에서 동네, 분야, 분위기로 공간을 찾아요.</td></tr><tr><td>2. 팔로우</td><td>마음에 드는 공간을 팔로우하면 새 글과 회차 소식을 받아요.</td></tr>
+          <tr><td>3. 콜렉터</td><td>더 가까워지고 싶은 공간은 콜렉터로 구독해요.</td></tr><tr><td>4. 방문</td><td>작업실 문이 열리는 날 직접 찾아가요. 주소는 예약 확정 후 알려 드려요.</td></tr></table></div></section>
         <section class="section"><h2>약속</h2><ul><li>로그인 벽이 없어요. 행동할 때만 로그인해요.</li><li>해지는 결제와 같은 깊이에 있고, 해지해도 다음 결제일까지 혜택이 유지돼요.</li><li>정기결제 7일 전에 미리 알려 드려요.</li><li>작업실 정확한 주소와 연락처는 본인과 작가만 봐요.</li></ul></section></div>`;
     },
 
     /* 콜렉터 구독 · 결제 (M-03 / W-03) */
     subscribe() {
-      const r = room(qs("id") || "a04"); if (!r) return notFound("방을 찾을 수 없어요");
+      const r = room(qs("id") || "a04"); if (!r) return notFound("공간을 찾을 수 없어요");
       const t = tierOf(r.id);
-      if (isCollector(r.id)) { $("main").innerHTML = `<div class="wrap empty"><h2>이미 ${esc(r.name)} 방 콜렉터예요</h2><a class="btn" href="my-subscriptions.html">구독 관리</a></div>`; return; }
+      if (isCollector(r.id)) { $("main").innerHTML = `<div class="wrap empty"><h2>이미 ${esc(r.name)}의 공간 콜렉터예요</h2><a class="btn" href="my-subscriptions.html">구독 관리</a></div>`; return; }
       let cycle = "monthly", pay = "kakaopay";
       const draw = () => {
-        $("main").innerHTML = `<div class="wrap" style="max-width:760px"><p style="margin-top:20px"><a class="muted" href="room.html?id=${r.id}">← ${esc(r.name)} 방으로</a></p>
-          <h1>${esc(r.name)} 방 콜렉터</h1><p class="muted">정원 ${r.subscriber_count}/${t.capacity} · 정원이 차면 대기 신청을 받아요(제안)</p>
+        $("main").innerHTML = `<div class="wrap" style="max-width:760px"><p style="margin-top:20px"><a class="muted" href="room.html?id=${r.id}">← ${esc(r.name)}의 공간으로</a></p>
+          <h1>${esc(r.name)}의 공간 콜렉터</h1><p class="muted">정원 ${r.subscriber_count}/${t.capacity} · 정원이 차면 대기 신청을 받아요(제안)</p>
           <div class="table-wrap" style="margin:16px 0"><table class="t"><tr><th></th><th>메이트 (무료)</th><th>콜렉터 (월 19,000원)</th></tr>
             <tr><td>글·영상 보기</td><td>모두</td><td>모두</td></tr><tr><td>팔로우·댓글·알림</td><td>로그인 후</td><td>가능</td></tr>
             <tr><td>작업실 방문 예약</td><td>공개 회차 정가</td><td><b>3일 먼저 예약</b></td></tr><tr><td>무료 방문</td><td>없음</td><td><b>분기 1회</b></td></tr><tr><td>신작·경매</td><td>일반 판매 후</td><td><b>우선권</b></td></tr></table></div>
@@ -377,7 +377,7 @@
             S.subs.push(sub);
             S.passes.push({ id: "vp-" + Date.now(), subscription_id: sub.id, user_id: S.user.id, room_id: r.id, quarter: quarterOf(NOW.toISOString()), used_booking_id: null });
             if (!S.follows.includes(r.id)) S.follows.push(r.id);
-            save(); toast(`${r.name} 방 콜렉터가 됐어요`); setTimeout(() => (location.href = `room.html?id=${r.id}`), 900);
+            save(); toast(`${r.name}의 공간 콜렉터가 됐어요`); setTimeout(() => (location.href = `room.html?id=${r.id}`), 900);
           });
         };
       };
@@ -430,19 +430,19 @@
       const subs = S.subs.filter((s) => s.status !== "ended");
       const next = S.bookings.filter((b) => b.status === "confirmed").map((b) => ({ b, s: byId(D.experience_slots, b.slot_id) })).filter((x) => x.s).sort((a, b) => d(a.s.start_at) - d(b.s.start_at))[0];
       const notes = D.notifications.filter((n) => n.user_id === S.user.id);
-      $("main").innerHTML = `<div class="wrap"><div class="row between" style="margin-top:28px"><div><h1 style="margin:0">${esc(S.user.nickname)}님</h1><span class="muted small">메이트${subs.length ? ` · ${subs.length}개 방 콜렉터` : ""} · ${esc(S.user.provider)} 로그인</span></div><button class="btn sm" id="lo">로그아웃</button></div>
+      $("main").innerHTML = `<div class="wrap"><div class="row between" style="margin-top:28px"><div><h1 style="margin:0">${esc(S.user.nickname)}님</h1><span class="muted small">메이트${subs.length ? ` · ${subs.length}개 공간 콜렉터` : ""} · ${esc(S.user.provider)} 로그인</span></div><button class="btn sm" id="lo">로그아웃</button></div>
         <div class="grid two section">
           <div class="card pad"><div class="section-head" style="margin:0"><h3>다음 방문</h3><a href="my-bookings.html">예약 내역</a></div>
             ${next ? `<div class="row" style="gap:18px">${qrHtml(next.b.qr_code)}<div><b>${esc(roomOfSlot(next.s).name)} 작업실</b><br>${fmt(next.s.start_at)}<br><span class="small muted">${next.b.headcount}명 · ${next.b.visit_pass_id ? "무료 방문권" : won(next.b.amount)}</span><br><span class="badge green">예약 확정</span></div></div>` : `<p class="muted">예정된 방문이 없어요.</p>`}</div>
           <div class="card pad"><div class="section-head" style="margin:0"><h3>알림</h3></div>${notes.map((n) => `<div class="comment">${n.read ? "" : `<span class="badge coral">새</span> `}${esc(n.title)}<br><span class="small muted">${fmt(n.created_at)}</span></div>`).join("") || `<p class="muted">새 알림이 없어요.</p>`}</div></div>
-        <div class="grid two"><a class="card pad" href="my-subscriptions.html"><h3>구독 관리</h3><p class="muted" style="margin:0">콜렉터 ${subs.length}개 방 · 다음 결제일, 해지</p></a>
-          <a class="card pad" href="my-rooms.html"><h3>내 방</h3><p class="muted" style="margin:0">팔로우 ${S.follows.length}곳</p></a></div></div>`;
+        <div class="grid two"><a class="card pad" href="my-subscriptions.html"><h3>구독 관리</h3><p class="muted" style="margin:0">콜렉터 ${subs.length}개 공간 · 다음 결제일, 해지</p></a>
+          <a class="card pad" href="my-rooms.html"><h3>내 공간</h3><p class="muted" style="margin:0">팔로우 ${S.follows.length}곳</p></a></div></div>`;
       $("#lo").onclick = logout;
     },
     myRooms() {
-      if (!loggedIn()) return needLoginView("내 방");
+      if (!loggedIn()) return needLoginView("내 공간");
       const rs = S.follows.map(room).filter(Boolean);
-      $("main").innerHTML = `<div class="wrap"><h1 style="margin-top:28px">내 방</h1><p class="muted">팔로우한 방 ${rs.length}곳</p>${rs.length ? `<div class="grid rooms">${rs.map(roomCard).join("")}</div>` : `<div class="empty">아직 팔로우한 방이 없어요. <a href="search.html"><b>둘러보기</b></a></div>`}</div>`;
+      $("main").innerHTML = `<div class="wrap"><h1 style="margin-top:28px">내 공간</h1><p class="muted">팔로우한 공간 ${rs.length}곳</p>${rs.length ? `<div class="grid rooms">${rs.map(roomCard).join("")}</div>` : `<div class="empty">아직 팔로우한 공간이 없어요. <a href="search.html"><b>둘러보기</b></a></div>`}</div>`;
     },
     myBookings() {
       if (!loggedIn()) return needLoginView("예약 내역");
@@ -453,7 +453,7 @@
           <p style="margin:6px 0">${fmt(s.start_at)} · ${s.duration_min}분 · ${b.headcount}명</p>
           <p class="small muted" style="margin:0">결제 ${b.visit_pass_id ? "무료 방문권 사용" + (b.amount ? ` + ${won(b.amount)}` : "") : won(b.amount)} · 입장 코드 ${esc(b.qr_code)}</p>
           ${b.status === "confirmed" ? `<p class="small" style="margin:6px 0 0"><b>주소</b> ${esc(e.address_private)}</p><button class="btn sm" style="margin-top:10px" data-cancel="${b.id}">예약 취소</button>` : ""}
-          <a class="small muted" href="room.html?id=${r.id}" style="display:block;margin-top:8px">${esc(r.name)} 방 보기 →</a></div></div></div>`; }).join("") || `<div class="empty">예약 내역이 없어요.</div>`}</div>`;
+          <a class="small muted" href="room.html?id=${r.id}" style="display:block;margin-top:8px">${esc(r.name)}의 공간 보기 →</a></div></div></div>`; }).join("") || `<div class="empty">예약 내역이 없어요.</div>`}</div>`;
       document.querySelectorAll("[data-cancel]").forEach((btn) => (btn.onclick = () => {
         const b = S.bookings.find((x) => x.id === btn.dataset.cancel); b.status = "canceled";
         S.slotDelta[b.slot_id] = (S.slotDelta[b.slot_id] || 0) - b.headcount;
@@ -465,11 +465,11 @@
       if (!loggedIn()) return needLoginView("구독 관리");
       $("main").innerHTML = `<div class="wrap" style="max-width:820px"><h1 style="margin-top:28px">구독 관리</h1>
         ${S.subs.map((s) => { const r = room(s.room_id); const t = tierOf(s.room_id); const pass = S.passes.find((p) => p.subscription_id === s.id); return `<div class="card pad" style="margin-bottom:14px">
-          <div class="row between"><h3 style="margin:0">${esc(r.name)} 방 콜렉터</h3><span class="badge ${s.status === "active" ? "green" : "gray"}">${s.status === "active" ? "구독 중" : "해지 예약"}</span></div>
+          <div class="row between"><h3 style="margin:0">${esc(r.name)}의 공간 콜렉터</h3><span class="badge ${s.status === "active" ? "green" : "gray"}">${s.status === "active" ? "구독 중" : "해지 예약"}</span></div>
           <p style="margin:8px 0">${s.billing_cycle === "monthly" ? `월 ${won(t.price_monthly)}` : `연 ${won(t.price_yearly)}`} · 시작 ${fmt(s.started_at, false)}</p>
           <p class="small muted">${s.status === "active" ? `다음 결제 ${fmt(s.next_billing_at, false)} (7일 전에 알려 드려요)` : `${fmt(s.next_billing_at, false)}까지 콜렉터 혜택이 유지되고, 그 뒤 메이트로 돌아가요`}</p>
           ${pass ? `<p class="small">무료 방문권 ${esc(pass.quarter)}: ${pass.used_booking_id ? "사용함" : "<b>사용 가능</b>"}</p>` : ""}
-          <div class="row">${s.status === "active" ? `<button class="btn sm" data-cancel="${s.id}">해지하기</button>` : `<button class="btn sm green" data-resume="${s.id}">해지 취소</button>`}<a class="btn sm" href="room.html?id=${r.id}">방 보기</a></div></div>`; }).join("") || `<div class="empty">구독 중인 방이 없어요. 좋아하는 방에서 콜렉터를 시작해 보세요.</div>`}</div>`;
+          <div class="row">${s.status === "active" ? `<button class="btn sm" data-cancel="${s.id}">해지하기</button>` : `<button class="btn sm green" data-resume="${s.id}">해지 취소</button>`}<a class="btn sm" href="room.html?id=${r.id}">공간 보기</a></div></div>`; }).join("") || `<div class="empty">구독 중인 공간이 없어요. 좋아하는 공간에서 콜렉터를 시작해 보세요.</div>`}</div>`;
       document.querySelectorAll("[data-cancel]").forEach((b) => (b.onclick = () => { S.subs.find((s) => s.id === b.dataset.cancel).status = "canceled"; save(); toast("해지를 예약했어요. 다음 결제일까지 혜택이 유지돼요"); PAGES.mySubscriptions(); }));
       document.querySelectorAll("[data-resume]").forEach((b) => (b.onclick = () => { S.subs.find((s) => s.id === b.dataset.resume).status = "active"; save(); toast("구독을 이어 가요"); PAGES.mySubscriptions(); }));
     },
@@ -489,12 +489,12 @@
       const revenue = r.subscriber_count * t.price_monthly;
       const fee = Math.round(revenue * 0.12);
       const myPosts = S.posts.filter((p) => p.room_id === rid);
-      $("main").innerHTML = `<div class="wrap"><div class="row between" style="margin-top:28px"><div><span class="badge navy">운영자 스튜디오</span><h1 style="margin-top:8px">${esc(r.name)} 방</h1></div>
+      $("main").innerHTML = `<div class="wrap"><div class="row between" style="margin-top:28px"><div><span class="badge navy">운영자 스튜디오</span><h1 style="margin-top:8px">${esc(r.name)}의 공간</h1></div>
         <select class="in" id="rsel" style="width:auto">${openRooms().map((x) => `<option value="${x.id}" ${x.id === rid ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div>
         <div class="grid rooms section">${[["팔로워", r.follower_count.toLocaleString()], ["콜렉터", `${r.subscriber_count} / ${t.capacity}`], ["이번 달 구독 매출(예상)", won(revenue)], ["정산 예정(수수료 12% 제외)", won(revenue - fee)]].map(([k, v]) => `<div class="card pad"><div class="muted small">${k}</div><div style="font-size:22px;font-weight:800">${v}</div></div>`).join("")}</div>
         <div class="grid two"><div class="card pad"><h3>새 글 쓰기</h3><textarea class="in" id="pc" placeholder="작업 이야기, 방문 일정 안내를 적어 주세요"></textarea>
           <div class="row" style="margin-top:10px"><select class="in" id="pt" style="width:auto"><option value="photo">작업 이야기</option><option value="schedule">방문 일정</option></select><button class="btn primary" id="pp">올리기</button></div>
-          ${myPosts.length ? `<p class="small muted" style="margin-top:10px">이 브라우저에서 올린 글 ${myPosts.length}개 · <a href="room.html?id=${rid}"><b>방에서 보기</b></a></p>` : ""}</div>
+          ${myPosts.length ? `<p class="small muted" style="margin-top:10px">이 브라우저에서 올린 글 ${myPosts.length}개 · <a href="room.html?id=${rid}"><b>공간에서 보기</b></a></p>` : ""}</div>
           <div class="card pad"><h3>콜렉터 설정</h3><p class="small">월 ${won(t.price_monthly)} · 정원 ${t.capacity}명</p><ul class="benefits">${t.benefits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul><p class="small muted">가격은 서비스 공통(월 19,000원), 정원과 혜택 문구는 작가가 조정해요(제안).</p></div></div>
         <section class="section"><h2>방문 회차</h2><div class="table-wrap"><table class="t"><tr><th>일시</th><th>예약</th><th>정가</th><th>콜렉터 오픈</th><th>일반 오픈</th></tr>
           ${sl.map((s) => `<tr><td>${fmt(s.start_at)}</td><td>${bookedCount(s)} / ${s.capacity}</td><td>${won(s.price)}</td><td>${fmt(s.early_open_at)}</td><td>${fmt(s.public_open_at)}</td></tr>`).join("")}</table></div>
@@ -507,8 +507,8 @@
     admin() {
       const subsTotal = D.rooms.reduce((a, r) => a + (r.subscriber_count || 0), 0);
       $("main").innerHTML = `<div class="wrap"><span class="badge navy" style="margin-top:28px">관리자</span><h1 style="margin-top:8px">나들목 관리</h1>
-        <div class="grid rooms section">${[["열린 방", openRooms().length], ["준비 중인 방", D.rooms.filter((r) => r.status === "coming_soon").length], ["전체 콜렉터(예시)", subsTotal], ["방문 회차", D.experience_slots.length]].map(([k, v]) => `<div class="card pad"><div class="muted small">${k}</div><div style="font-size:22px;font-weight:800">${v}</div></div>`).join("")}</div>
-        <section class="section"><h2>방 목록</h2><div class="table-wrap"><table class="t"><tr><th>방</th><th>유형</th><th>분야·지역</th><th>팔로워</th><th>콜렉터</th><th>상태</th></tr>
+        <div class="grid rooms section">${[["열린 공간", openRooms().length], ["준비 중인 공간", D.rooms.filter((r) => r.status === "coming_soon").length], ["전체 콜렉터(예시)", subsTotal], ["방문 회차", D.experience_slots.length]].map(([k, v]) => `<div class="card pad"><div class="muted small">${k}</div><div style="font-size:22px;font-weight:800">${v}</div></div>`).join("")}</div>
+        <section class="section"><h2>공간 목록</h2><div class="table-wrap"><table class="t"><tr><th>공간</th><th>유형</th><th>분야·지역</th><th>팔로워</th><th>콜렉터</th><th>상태</th></tr>
           ${D.rooms.map((r) => `<tr><td><a href="room.html?id=${r.id}"><b>${esc(r.name)}</b></a></td><td>${{ artist: "아티스트", place: "장소", brand: "브랜드" }[r.type]}</td><td>${esc(r.category)} · ${esc(r.region)}</td><td>${r.follower_count}</td><td>${r.subscriber_count}</td><td><span class="badge ${r.status === "open" ? "green" : "gray"}">${r.status === "open" ? "운영 중" : "준비 중"}</span></td></tr>`).join("")}</table></div></section>
         <section class="section"><h2>결제 기록</h2><div class="table-wrap"><table class="t"><tr><th>ID</th><th>회원</th><th>대상</th><th>금액</th><th>결제사</th><th>상태</th></tr>
           ${D.payments.map((p) => `<tr><td>${p.id}</td><td>${esc(userName(p.user_id))}</td><td>${p.target_type}</td><td>${won(p.amount)}</td><td>${p.provider}</td><td>${p.status}</td></tr>`).join("")}</table></div></section>
