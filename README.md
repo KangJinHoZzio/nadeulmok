@@ -1,2 +1,120 @@
-# nadeulmok
-nadeulmok 서비스 사이트를 만드는 작업 공간
+# 나들목 (취향으로 들어가는 길목)
+
+작가·장소·브랜드마다 "방"을 열고, 무료 **메이트** 팔로우 → 월 19,000원 **콜렉터** 구독 → 작업실 방문·한정 판매로 이어지는 팬 구독 서비스의 프로젝트 폴더입니다. 첫 출시는 서울 화가 작업실 방입니다.
+
+> 만든 날: 2026-12-11. 작가·가격·수치는 모두 시연용 예시이고, 결제는 실제로 일어나지 않습니다.
+
+## 팀 공동 개발 (GitHub)
+
+4명이 각자 Claude로 작업해 PR로 합칩니다. 처음이라면 아래 순서로 읽으세요.
+
+1. [`CLAUDE.md`](CLAUDE.md): 모든 Claude가 따르는 규칙
+2. [`docs/team-dev/팀원_시작안내.md`](docs/team-dev/팀원_시작안내.md): 준비와 매일 작업 순서, 시작 프롬프트
+3. [`docs/team-dev/역할분담.md`](docs/team-dev/역할분담.md): 누가 어떤 파일을 고치는지
+4. [`docs/team-dev/저장소_설정.md`](docs/team-dev/저장소_설정.md): 초대, main 보호, 배포 (Zio용)
+
+## 여는 방법
+
+1. 이 폴더의 **`index.html`** 을 더블클릭합니다. (크롬·엣지 권장)
+2. 시작 화면에서 **나들목 웹사이트** 또는 **작업실 산책 시연 데모**를 누릅니다.
+3. 모바일 화면은 창 폭을 좁히거나, 크롬에서 `F12` → 기기 모양 아이콘(`Ctrl+Shift+M`)을 누르면 볼 수 있습니다.
+
+- 설치나 서버가 필요 없습니다. 작가 사진만 인터넷(picsum.photos)에서 불러오므로, 인터넷이 없으면 사진 자리가 빈 칸으로 보입니다.
+- 로그인 버튼은 어느 것을 눌러도 시연 계정 **'그림산책'**(이하람 방 콜렉터)으로 들어갑니다.
+- 팔로우·구독·예약·댓글은 **이 PC 브라우저에만** 저장됩니다. 화면 맨 위 **'시연 초기화'**를 누르면 처음 상태로 돌아갑니다.
+- 회차 상태가 골고루 보이도록 **시연 기준 시각을 2026-12-28 12:00으로 고정**했습니다. 바꾸려면 `assets/js/app.js` 위쪽의 `NOW` 값을 고치세요.
+
+## 폴더 구조
+
+```
+nadeulmok/
+├─ index.html              시작 화면 (화면·폴더 바로가기)
+├─ README.md               이 문서
+├─ site/                   바로 열리는 HTML 화면 (PC웹·모바일웹 한 코드)
+│  ├─ index.html           홈·탐색            (M-01 / W-01)
+│  ├─ search.html          검색
+│  ├─ about.html           서비스 소개
+│  ├─ room.html            방 상세·피드       (M-02 / W-02)   ?id=a01
+│  ├─ room-experiences.html 작업실 방문 회차                   ?id=a01
+│  ├─ room-store.html      한정 판매 (2단계 미리보기)          ?id=a01
+│  ├─ post.html            게시물 상세·댓글                    ?id=p001
+│  ├─ subscribe.html       콜렉터 구독·결제   (M-03 / W-03)   ?id=a01
+│  ├─ book.html            방문 예약          (M-04 / W-04)   ?slot=s001
+│  ├─ my.html              MY                 (M-05)
+│  ├─ my-rooms.html        내 방(팔로우)
+│  ├─ my-bookings.html     예약 내역·QR
+│  ├─ my-subscriptions.html 구독 관리·해지
+│  ├─ login.html           로그인 안내        (M-06)
+│  ├─ studio.html          운영자 스튜디오    (W-05)          ?id=a04
+│  └─ admin.html           관리자
+├─ assets/
+│  ├─ css/tokens.css       색·글꼴 토큰 (BI 확정색)
+│  ├─ css/base.css         공통 스타일, 860px 기준 PC/모바일 배치 전환
+│  ├─ js/app.js            공통 기능과 화면별 그리기 (PAGES.홈 … PAGES.admin)
+│  ├─ js/data.js           data/db_seed.json 을 브라우저용으로 감싼 파일 (자동 생성)
+│  ├─ fonts/               나들목체 woff2·ttf, nadeulmok-sans.css, OFL.txt(라이선스)
+│  └─ images/              logo-mark.svg, bi-reference.png(BI 참고안)
+├─ data/
+│  ├─ db_schema.json       DB 구조 16개 테이블 (Supabase 기준)
+│  ├─ db_seed.json         시연 데이터 (방 27, 회차 75, 글 50 …)
+│  └─ artists_data.json    가상 서울 화가 25명 원본
+├─ demo/index.html         작업실 산책 시연 데모 (한 파일)
+├─ supabase/migrations/0001_init.sql   DB 테이블 SQL 초안 (개발 시작용)
+├─ docs/
+│  ├─ 00_기획요약.md        기획서 핵심과 링크
+│  ├─ 취향커뮤니티_프로젝트_인수인계.md
+│  ├─ team-guide/          팀 인수인계·스타일·작업 가이드, Claude 시작 프롬프트
+│  └─ fan-subscription-handoff/  팬 구독 방향 자료 (트렌드, 화면 기획, 기사 정리)
+└─ tools/
+   ├─ build_data.py        data/db_seed.json → assets/js/data.js
+   └─ schema_to_sql.py     data/db_schema.json → supabase/migrations/0001_init.sql
+```
+
+## 데이터를 고칠 때
+
+1. `data/db_seed.json` 을 고칩니다. (예: 작가 소개, 회차 날짜, 가격)
+2. 이 폴더에서 명령 창을 열고 `python tools/build_data.py` 를 실행합니다.
+3. 브라우저를 새로고침하면 바뀐 내용이 보입니다.
+
+브라우저는 더블클릭으로 연 파일에서 JSON을 직접 읽지 못해서, 같은 내용을 `assets/js/data.js` 로 한 번 감싸 둡니다. 파이썬이 없으면 Claude에게 "data.js 다시 만들어 줘"라고 부탁하세요.
+
+## 디자인 기준
+
+| 항목 | 값 |
+|---|---|
+| Coral (주 버튼·강조) | `#FF5A36` |
+| Green (예약 가능·콜렉터) | `#246B4B` |
+| Amber (배지·오픈 예정) | `#FFB31A` |
+| Navy (글자·진한 바탕) | `#1A283C` |
+| Ivory (바탕) | `#F9F6F1` |
+| 글꼴 | 나들목체 (Nadeulmok Sans, SIL OFL), 없으면 Pretendard → 맑은 고딕 |
+
+- 색과 글꼴은 `assets/css/tokens.css` 한 곳에서 바꾸면 모든 화면에 반영됩니다.
+- 웹사이트, 시연 데모(`demo/`), 기획서, 페이지 시안 모두 BI 확정색과 나들목체로 통일했습니다 (12월 11일).
+
+## 실제 개발로 넘어갈 때
+
+기획서의 Next.js + Supabase + Vercel 구조로 옮길 때 이렇게 대응됩니다.
+
+| 이 폴더 | Next.js (기획서) |
+|---|---|
+| site/index.html | app/(public)/page.tsx |
+| site/room.html?id= | app/(public)/rooms/[slug]/page.tsx |
+| site/room-experiences.html | app/(public)/rooms/[slug]/experiences/page.tsx |
+| site/room-store.html | app/(public)/rooms/[slug]/store/page.tsx |
+| site/post.html | app/(public)/rooms/[slug]/posts/[id]/page.tsx |
+| site/subscribe.html | app/(member)/subscribe/[slug]/page.tsx |
+| site/book.html | app/(member)/book/[slotId]/page.tsx |
+| site/my*.html | app/(member)/my/… |
+| site/studio.html | app/(host)/studio/ |
+| site/admin.html | app/(admin)/admin/ |
+| assets/css/tokens.css | styles/tokens.css |
+| data/*.json | data/ (이후 lib/db/ 에서 Supabase로 교체) |
+| supabase/migrations/ | supabase/migrations/ (그대로) |
+
+## 참고 링크
+
+- 기획서: https://claude.ai/artifact/3Xba5LBhXCiPu3usuKYpvu
+- 페이지 시안 (PC웹·모바일웹): https://claude.ai/artifact/1BzDACuXGupQF9tvTghTsR
+- 팀 가이드: https://claude.ai/artifact/CdFND6zY8KogvQ95TPNJR2
+- BI 피그마: https://www.figma.com/design/ghJnecy08ei62TzEkzWRsr

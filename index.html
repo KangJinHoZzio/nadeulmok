@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나들목 프로젝트 폴더</title>
+<link rel="icon" href="assets/images/logo-mark.svg">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+  body{padding-bottom:40px}
+  .launch a.card{display:block;padding:18px 20px}
+  .launch a.card:hover{outline:2px solid var(--coral)}
+  .launch h3{margin:0 0 4px}
+  .launch p{margin:0;color:var(--muted);font-size:14px}
+  .sw{display:flex;gap:8px;margin-top:10px}.sw i{width:44px;height:44px;border-radius:10px;display:block;box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<main class="wrap" style="max-width:960px">
+  <div class="row" style="margin-top:36px;gap:14px"><img src="assets/images/logo-mark.svg" alt="" width="52" height="52">
+    <div><h1 style="margin:0">나들목</h1><span class="muted">취향으로 들어가는 길목 · 프로젝트 폴더 시작 화면</span></div></div>
+
+  <section class="section"><h2>화면 열기</h2>
+  <div class="grid two launch">
+    <a class="card" href="site/index.html"><h3>나들목 웹사이트 (PC·모바일)</h3><p>기획서 사이트맵 16개 화면. 창 폭을 줄이면 모바일 배치로 바뀌어요.</p></a>
+    <a class="card" href="demo/index.html"><h3>작업실 산책 시연 데모</h3><p>12월 10~11일에 만든 2일 시연용 데모 (한 파일).</p></a>
+  </div></section>
+
+  <section class="section"><h2>화면 바로가기</h2>
+  <div class="table-wrap"><table class="t">
+    <tr><th>흐름</th><th>화면</th><th>시안 번호</th></tr>
+    <tr><td>발견</td><td><a href="site/index.html">홈·탐색</a> · <a href="site/search.html">검색</a> · <a href="site/about.html">소개</a></td><td>M-01 / W-01</td></tr>
+    <tr><td>방</td><td><a href="site/room.html?id=a04">방 상세(이하람)</a> · <a href="site/room-experiences.html?id=a04">작업실 방문</a> · <a href="site/room-store.html?id=a01">한정 판매</a> · <a href="site/post.html?id=p001">게시물</a></td><td>M-02 / W-02</td></tr>
+    <tr><td>구독</td><td><a href="site/subscribe.html?id=a01">콜렉터 구독</a></td><td>M-03 / W-03</td></tr>
+    <tr><td>체험</td><td><a href="site/book.html?slot=s001">방문 예약</a></td><td>M-04 / W-04</td></tr>
+    <tr><td>관리</td><td><a href="site/my.html">MY</a> · <a href="site/my-rooms.html">내 방</a> · <a href="site/my-bookings.html">예약 내역</a> · <a href="site/my-subscriptions.html">구독 관리</a></td><td>M-05</td></tr>
+    <tr><td>로그인</td><td><a href="site/login.html">로그인 안내</a></td><td>M-06</td></tr>
+    <tr><td>운영</td><td><a href="site/studio.html?id=a04">운영자 스튜디오</a> · <a href="site/admin.html">관리자</a></td><td>W-05</td></tr>
+  </table></div></section>
+
+  <section class="section"><h2>폴더 안내</h2>
+  <div class="table-wrap"><table class="t">
+    <tr><th>폴더</th><th>들어 있는 것</th></tr>
+    <tr><td>site/</td><td>바로 열리는 HTML 화면 16개</td></tr>
+    <tr><td>assets/</td><td>css(색·글꼴 토큰, 공통 스타일), js(공통 기능 app.js, 데이터 data.js), fonts(나들목체), images(로고, BI 참고안)</td></tr>
+    <tr><td>data/</td><td>DB 구조(db_schema.json), 시연 데이터(db_seed.json), 가상 작가 25명(artists_data.json)</td></tr>
+    <tr><td>demo/</td><td>작업실 산책 시연 데모</td></tr>
+    <tr><td>supabase/</td><td>개발 시작용 DB 테이블 SQL 초안</td></tr>
+    <tr><td>docs/</td><td>기획 요약, 팀 가이드, 인수인계 자료</td></tr>
+    <tr><td>tools/</td><td>데이터·SQL 다시 만드는 파이썬 스크립트</td></tr>
+  </table></div>
+  <p class="small muted" style="margin-top:10px">자세한 설명은 README.md 를 보세요.</p></section>
+
+  <section class="section"><h2>BI 색</h2>
+  <div class="sw"><i style="background:#FF5A36" title="Coral #FF5A36"></i><i style="background:#246B4B" title="Green #246B4B"></i><i style="background:#FFB31A" title="Amber #FFB31A"></i><i style="background:#1A283C" title="Navy #1A283C"></i><i style="background:#F9F6F1;border:1px solid var(--line)" title="Ivory #F9F6F1"></i></div>
+  <p class="small muted" style="margin-top:8px">Coral #FF5A36 · Green #246B4B · Amber #FFB31A · Navy #1A283C · Ivory #F9F6F1 · 글꼴 나들목체(Nadeulmok Sans)</p></section>
+</main>
+</body>
+</html>

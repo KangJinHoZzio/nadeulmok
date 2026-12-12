@@ -1,0 +1,40 @@
+@font-face {
+  font-family: "Nadeulmok Sans";
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url("woff2/NadeulmokSans-Light.woff2") format("woff2"),
+       url("ttf/NadeulmokSans-Light.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Nadeulmok Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("woff2/NadeulmokSans-Regular.woff2") format("woff2"),
+       url("ttf/NadeulmokSans-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Nadeulmok Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("woff2/NadeulmokSans-Medium.woff2") format("woff2"),
+       url("ttf/NadeulmokSans-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Nadeulmok Sans";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("woff2/NadeulmokSans-Bold.woff2") format("woff2"),
+       url("ttf/NadeulmokSans-Bold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Nadeulmok Sans";
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("woff2/NadeulmokSans-ExtraBold.woff2") format("woff2"),
+       url("ttf/NadeulmokSans-ExtraBold.ttf") format("truetype");
+}

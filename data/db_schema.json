@@ -1,0 +1,250 @@
+{
+  "_note": "나들목 DB 구성 v2 (2026-12-11). Supabase(Postgres) 기준. 데모에서는 이 구조 그대로 JSON 파일로 씁니다. type: uuid/text/int/bool/timestamptz/jsonb/text[]. FK는 '-> 테이블.컬럼'.",
+  "tables": {
+    "users": {
+      "description": "회원. Supabase Auth와 1:1",
+      "columns": {
+        "id": "uuid PK",
+        "nickname": "text",
+        "email": "text unique",
+        "role": "text: member|host|admin (member = 메이트. 콜렉터 여부는 방별 subscriptions로 판단)",
+        "adult_verified": "bool (주류 상품용 PASS 인증)",
+        "identity_verified": "bool (경매·고액 구매용)",
+        "interests": "text[] 관심 분야",
+        "created_at": "timestamptz"
+      }
+    },
+    "rooms": {
+      "description": "방. 작가·장소·브랜드 하나가 방 하나",
+      "columns": {
+        "id": "text PK",
+        "type": "text: artist|place|brand",
+        "host_user_id": "-> users.id",
+        "slug": "text unique (URL용)",
+        "name": "text",
+        "category": "text 분야",
+        "region": "text",
+        "intro": "text 최대 120자",
+        "story": "text 작업 방식·소개",
+        "tags": "text[]",
+        "profile_image_url": "text",
+        "cover_image_url": "text",
+        "follower_count": "int",
+        "subscriber_count": "int",
+        "modules": "text[] 켜진 기능: feed|membership|experience|store|auction|pickup_club",
+        "status": "text: open|coming_soon|paused",
+        "is_example": "bool 시연용 가상 여부"
+      }
+    },
+    "tiers": {
+      "description": "방별 유료 등급. 콜렉터 하나 (메이트는 무료 기본 등급이라 행 없음)",
+      "columns": {
+        "id": "text PK",
+        "room_id": "-> rooms.id",
+        "level": "int 1=콜렉터",
+        "name": "text",
+        "price_monthly": "int 원",
+        "price_yearly": "int 원 (월×10, 제안)",
+        "capacity": "int 정원 (기본 30, 제안)",
+        "benefits": "text[]",
+        "is_recommended": "bool"
+      }
+    },
+    "follows": {
+      "description": "무료 팔로우",
+      "columns": {
+        "user_id": "-> users.id",
+        "room_id": "-> rooms.id",
+        "created_at": "timestamptz",
+        "_pk": "(user_id, room_id)"
+      }
+    },
+    "subscriptions": {
+      "description": "콜렉터 구독 (유료)",
+      "columns": {
+        "id": "text PK",
+        "user_id": "-> users.id",
+        "room_id": "-> rooms.id",
+        "tier_id": "-> tiers.id",
+        "billing_cycle": "text: monthly|yearly",
+        "status": "text: active|canceled|past_due",
+        "started_at": "timestamptz",
+        "next_billing_at": "timestamptz",
+        "billing_key_ref": "text 포트원 빌링키 참조 (카드번호 저장 안 함)"
+      }
+    },
+    "posts": {
+      "description": "방 피드 게시물",
+      "columns": {
+        "id": "text PK",
+        "room_id": "-> rooms.id",
+        "type": "text: photo|schedule|video|note",
+        "min_tier_level": "int 0=누구나(메이트, 비로그인 포함), 1=그 방 콜렉터 전용(선택 기능)",
+        "title": "text",
+        "content": "text",
+        "media": "jsonb [{kind,url,mux_playback_id?}]",
+        "like_count": "int",
+        "comment_count": "int",
+        "created_at": "timestamptz"
+      }
+    },
+    "comments": {
+      "description": "댓글",
+      "columns": {
+        "id": "text PK",
+        "post_id": "-> posts.id",
+        "user_id": "-> users.id",
+        "content": "text 최대 500자",
+        "is_host_reply": "bool",
+        "created_at": "timestamptz"
+      }
+    },
+    "experiences": {
+      "description": "체험 상품. 작업실 방문이 기본",
+      "columns": {
+        "id": "text PK",
+        "room_id": "-> rooms.id",
+        "kind": "text: studio_visit|talk|tour|tasting",
+        "title": "text",
+        "area": "text 공개 지역(동 단위)",
+        "address_private": "text 예약 확정 후 공개",
+        "duration_min": "int",
+        "min_tier_level": "int 0=누구나",
+        "description": "text",
+        "cancel_policy": "text"
+      }
+    },
+    "experience_slots": {
+      "description": "체험 회차",
+      "columns": {
+        "id": "text PK",
+        "experience_id": "-> experiences.id",
+        "start_at": "timestamptz",
+        "capacity": "int",
+        "booked": "int",
+        "price": "int 정가",
+        "member_price": "int 콜렉터 가격 (무료 방문권 사용 시 0)",
+        "early_open_at": "timestamptz 콜렉터에게 먼저 열리는 시각",
+        "status": "text: open|full|closed",
+        "duration_min": "int 회차별 소요 시간(분)",
+        "public_open_at": "timestamptz 메이트(일반)에게 열리는 시각 = early_open_at + 3일"
+      }
+    },
+    "bookings": {
+      "description": "체험 예약",
+      "columns": {
+        "id": "text PK",
+        "slot_id": "-> experience_slots.id",
+        "user_id": "-> users.id",
+        "headcount": "int 최대 2",
+        "amount": "int",
+        "phone": "text 연락처 (본인만 조회)",
+        "status": "text: requested|confirmed|canceled|attended",
+        "qr_code": "text",
+        "created_at": "timestamptz",
+        "visit_pass_id": "-> visit_passes.id 무료 방문권을 쓴 경우"
+      }
+    },
+    "products": {
+      "description": "판매 상품. 2단계",
+      "columns": {
+        "id": "text PK",
+        "room_id": "-> rooms.id",
+        "kind": "text: item|drop|auction",
+        "title": "text",
+        "price": "int",
+        "stock": "int",
+        "min_tier_level": "int 1=콜렉터 우선 구매 기간이 있는 상품",
+        "sale_start_at": "timestamptz",
+        "image_url": "text",
+        "status": "text: scheduled|on_sale|sold_out"
+      }
+    },
+    "orders": {
+      "description": "주문. 2단계",
+      "columns": {
+        "id": "text PK",
+        "user_id": "-> users.id",
+        "product_id": "-> products.id",
+        "quantity": "int",
+        "amount": "int",
+        "status": "text: paid|shipped|delivered|refunded",
+        "shipping": "jsonb 배송지",
+        "created_at": "timestamptz"
+      }
+    },
+    "payments": {
+      "description": "결제 기록. 구독·예약·주문 공통",
+      "columns": {
+        "id": "text PK",
+        "user_id": "-> users.id",
+        "target_type": "text: subscription|booking|order",
+        "target_id": "text",
+        "amount": "int",
+        "provider": "text: portone_toss|kakaopay|tosspay",
+        "status": "text: paid|failed|refunded",
+        "paid_at": "timestamptz"
+      }
+    },
+    "notifications": {
+      "description": "알림",
+      "columns": {
+        "id": "text PK",
+        "user_id": "-> users.id",
+        "kind": "text: new_post|slot_open|booking|billing_notice|drop",
+        "title": "text",
+        "link": "text",
+        "read": "bool",
+        "created_at": "timestamptz"
+      }
+    },
+    "reports": {
+      "description": "신고",
+      "columns": {
+        "id": "text PK",
+        "user_id": "-> users.id",
+        "target_type": "text: post|comment|room",
+        "target_id": "text",
+        "reason": "text",
+        "status": "text: open|done",
+        "created_at": "timestamptz"
+      }
+    },
+    "visit_passes": {
+      "description": "콜렉터 분기 1회 무료 방문권",
+      "columns": {
+        "id": "text PK",
+        "subscription_id": "-> subscriptions.id",
+        "user_id": "-> users.id",
+        "room_id": "-> rooms.id",
+        "quarter": "text 예: 2027-Q1",
+        "used_booking_id": "-> bookings.id|null",
+        "expires_at": "timestamptz 분기 말 (이월 없음, 제안)"
+      }
+    }
+  },
+  "access_rules": [
+    "로그인 없이 rooms, posts, experiences, experience_slots, products를 읽을 수 있음 (비로그인도 메이트와 같은 보기 범위)",
+    "follows·likes·comments·bookings·subscriptions·orders 쓰기는 로그인 필요. 비로그인이 누르면 로그인 안내 시트 후 원래 행동을 이어서 처리",
+    "콜렉터 혜택(early_open_at 이전 예약, visit_passes 사용, 우선 구매·입찰)은 그 방의 active 구독이 있을 때만",
+    "bookings.phone, experiences.address_private 는 본인과 방 운영자만 조회",
+    "체험 예약은 slot.status=open 이고 booked+headcount <= capacity 일 때만 확정 (트랜잭션)",
+    "콜렉터 결제 7일 전 billing_notice 알림 필수 (전자상거래법 확인 필요)"
+  ],
+  "service": {
+    "name": "나들목",
+    "meaning": "취향으로 들어가는 길목",
+    "confirmed": "2026-12-11"
+  },
+  "roles": {
+    "mate": "메이트, 무료 회원. 로그인 없이도 모든 글·영상 보기. 로그인하면 팔로우·좋아요·댓글·알림·공개 회차 정가 예약·일반 구매",
+    "collector": "콜렉터, 방별 월 19,000원. 방문권(회차 3일 먼저 예약), 분기 1회 무료 방문, 신작·경매 우선권",
+    "host": "방 운영자. 내 방 글·회차·콜렉터 정원·상품 관리, 예약자·수익 조회",
+    "admin": "방 승인, 신고, 정산, 회원 관리"
+  },
+  "tiers_confirmed": {
+    "date": "2026-12-11",
+    "mate": "무료",
+    "collector": "월 19,000원"
+  }
+}

@@ -1,0 +1,2102 @@
+{
+ "note": "모든 작가와 이용자는 시연용 가상 인물입니다. 화면에 '예시 작가'로 표시합니다. 사진은 picsum 무작위 이미지로 임시 사용합니다.",
+ "users": [
+  {
+   "id": "u1",
+   "nickname": "그림산책"
+  },
+  {
+   "id": "u2",
+   "nickname": "서울탐방러"
+  },
+  {
+   "id": "u3",
+   "nickname": "주말화실"
+  },
+  {
+   "id": "u4",
+   "nickname": "캔버스덕후"
+  },
+  {
+   "id": "u5",
+   "nickname": "골목수집가"
+  },
+  {
+   "id": "u6",
+   "nickname": "색연필"
+  },
+  {
+   "id": "u7",
+   "nickname": "밤산책"
+  },
+  {
+   "id": "u8",
+   "nickname": "전시메이트"
+  }
+ ],
+ "artists": [
+  {
+   "id": "a01",
+   "name": "한서윤",
+   "is_example": true,
+   "category": "유화",
+   "region": "서울 성수동",
+   "intro": "성수동 낡은 공장 2층에서 도시의 빛을 그립니다.",
+   "work_style": "두꺼운 물감을 나이프로 쌓아 올려 저녁 햇빛이 벽에 닿는 순간을 표현합니다.",
+   "tags": [
+    "도시풍경",
+    "빛",
+    "나이프"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist1/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio1/800/500",
+   "follower_count": 371
+  },
+  {
+   "id": "a02",
+   "name": "윤도현",
+   "is_example": true,
+   "category": "수묵화",
+   "region": "서울 서촌",
+   "intro": "먹과 한지로 서촌 골목의 사계절을 기록합니다.",
+   "work_style": "직접 간 먹으로 번짐을 조절하며, 한 장을 완성하는 데 보통 일주일이 걸립니다.",
+   "tags": [
+    "수묵",
+    "골목",
+    "한지"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist2/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio2/800/500",
+   "follower_count": 610
+  },
+  {
+   "id": "a03",
+   "name": "박지안",
+   "is_example": true,
+   "category": "아크릴",
+   "region": "서울 연남동",
+   "intro": "연남동 반지하 작업실에서 밝은 색으로 일상을 그립니다.",
+   "work_style": "빠르게 마르는 아크릴로 하루에 한 점씩 작은 캔버스 연작을 만듭니다.",
+   "tags": [
+    "일상",
+    "컬러",
+    "연작"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist3/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio3/800/500",
+   "follower_count": 755
+  },
+  {
+   "id": "a04",
+   "name": "이하람",
+   "is_example": true,
+   "category": "추상화",
+   "region": "서울 을지로",
+   "intro": "을지로 인쇄 골목의 소리와 리듬을 추상으로 옮깁니다.",
+   "work_style": "큰 캔버스를 바닥에 눕혀 몸 전체로 선을 긋는 방식으로 작업합니다.",
+   "tags": [
+    "추상",
+    "대형",
+    "리듬"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist4/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio4/800/500",
+   "follower_count": 856
+  },
+  {
+   "id": "a05",
+   "name": "최유진",
+   "is_example": true,
+   "category": "수채화",
+   "region": "서울 망원동",
+   "intro": "망원 한강공원의 산책길을 수채로 그립니다.",
+   "work_style": "현장에서 스케치하고 작업실에서 물을 많이 쓰는 웻온웻 기법으로 완성합니다.",
+   "tags": [
+    "수채",
+    "한강",
+    "산책"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist5/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio5/800/500",
+   "follower_count": 447
+  },
+  {
+   "id": "a06",
+   "name": "정민재",
+   "is_example": true,
+   "category": "판화",
+   "region": "서울 문래동",
+   "intro": "문래동 철공소 사이에서 목판화를 찍습니다.",
+   "work_style": "나무판을 직접 깎고 한 판에서 20장 한정으로 찍어냅니다.",
+   "tags": [
+    "목판화",
+    "한정판",
+    "공방"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist6/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio6/800/500",
+   "follower_count": 309
+  },
+  {
+   "id": "a07",
+   "name": "강소희",
+   "is_example": true,
+   "category": "민화",
+   "region": "서울 북촌",
+   "intro": "전통 민화를 오늘의 물건과 섞어 그립니다.",
+   "work_style": "호분과 석채를 직접 개어 쓰고, 책거리 그림에 현대 소품을 넣습니다.",
+   "tags": [
+    "민화",
+    "전통",
+    "책거리"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist7/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio7/800/500",
+   "follower_count": 388
+  },
+  {
+   "id": "a08",
+   "name": "조은호",
+   "is_example": true,
+   "category": "드로잉",
+   "region": "서울 해방촌",
+   "intro": "해방촌 언덕에서 사람들의 얼굴을 드로잉합니다.",
+   "work_style": "연필과 목탄만 쓰며, 방문객을 모델로 15분 드로잉을 함께 합니다.",
+   "tags": [
+    "인물",
+    "목탄",
+    "드로잉"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist8/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio8/800/500",
+   "follower_count": 539
+  },
+  {
+   "id": "a09",
+   "name": "임채원",
+   "is_example": true,
+   "category": "혼합매체",
+   "region": "서울 한남동",
+   "intro": "버려진 천과 종이를 캔버스 위에 겹쳐 붙입니다.",
+   "work_style": "동네에서 모은 재료를 색별로 분류해 두고 콜라주와 페인팅을 섞습니다.",
+   "tags": [
+    "콜라주",
+    "재활용",
+    "질감"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist9/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio9/800/500",
+   "follower_count": 594
+  },
+  {
+   "id": "a10",
+   "name": "신우진",
+   "is_example": true,
+   "category": "유화",
+   "region": "서울 성북동",
+   "intro": "성북동 오래된 한옥 작업실에서 정물을 그립니다.",
+   "work_style": "같은 과일과 그릇을 계절마다 다시 그리며 빛의 변화를 비교합니다.",
+   "tags": [
+    "정물",
+    "한옥",
+    "고전기법"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist10/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio10/800/500",
+   "follower_count": 265
+  },
+  {
+   "id": "a11",
+   "name": "오나연",
+   "is_example": true,
+   "category": "일러스트",
+   "region": "서울 합정동",
+   "intro": "그림책과 포스터를 그리는 일러스트레이터입니다.",
+   "work_style": "과슈로 원화를 그리고 디지털로 마무리하는 과정을 모두 공개합니다.",
+   "tags": [
+    "그림책",
+    "과슈",
+    "포스터"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist11/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio11/800/500",
+   "follower_count": 214
+  },
+  {
+   "id": "a12",
+   "name": "배준혁",
+   "is_example": true,
+   "category": "풍경화",
+   "region": "서울 부암동",
+   "intro": "인왕산과 북악산 능선을 매일 같은 자리에서 그립니다.",
+   "work_style": "작업실 창가에 이젤을 고정해 두고 아침마다 30분씩 그립니다.",
+   "tags": [
+    "산",
+    "풍경",
+    "매일"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist12/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio12/800/500",
+   "follower_count": 597
+  },
+  {
+   "id": "a13",
+   "name": "황다은",
+   "is_example": true,
+   "category": "색면회화",
+   "region": "서울 상수동",
+   "intro": "색 두세 개만으로 감정을 전하는 그림을 그립니다.",
+   "work_style": "얇은 물감 층을 스무 번 넘게 겹쳐 색의 깊이를 만듭니다.",
+   "tags": [
+    "색면",
+    "미니멀",
+    "레이어"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist13/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio13/800/500",
+   "follower_count": 83
+  },
+  {
+   "id": "a14",
+   "name": "서태윤",
+   "is_example": true,
+   "category": "수묵채색화",
+   "region": "서울 삼청동",
+   "intro": "삼청동 작은 화실에서 꽃과 새를 그립니다.",
+   "work_style": "전통 화조화 기법에 은은한 채색을 더합니다. 붓을 직접 고르는 법도 알려 줍니다.",
+   "tags": [
+    "화조",
+    "채색",
+    "붓"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist14/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio14/800/500",
+   "follower_count": 727
+  },
+  {
+   "id": "a15",
+   "name": "문지우",
+   "is_example": true,
+   "category": "오일파스텔",
+   "region": "서울 연희동",
+   "intro": "연희동 주택가 골목과 고양이를 오일파스텔로 그립니다.",
+   "work_style": "손가락으로 문질러 색을 섞고, 종이 위에 바로 그립니다.",
+   "tags": [
+    "오일파스텔",
+    "고양이",
+    "동네"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist15/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio15/800/500",
+   "follower_count": 366
+  },
+  {
+   "id": "a16",
+   "name": "권하린",
+   "is_example": true,
+   "category": "인물화",
+   "region": "서울 이태원",
+   "intro": "이태원에서 만난 다양한 사람들의 초상을 그립니다.",
+   "work_style": "사진 없이 실제 모델과 세 번 만나 대화하며 초상을 완성합니다.",
+   "tags": [
+    "초상",
+    "다양성",
+    "대화"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist16/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio16/800/500",
+   "follower_count": 316
+  },
+  {
+   "id": "a17",
+   "name": "남궁현",
+   "is_example": true,
+   "category": "도시스케치",
+   "region": "서울 익선동",
+   "intro": "익선동 한옥 지붕과 골목을 펜으로 기록합니다.",
+   "work_style": "만년필과 수채를 들고 매주 다른 골목에서 스케치합니다.",
+   "tags": [
+    "어반스케치",
+    "펜",
+    "한옥"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist17/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio17/800/500",
+   "follower_count": 504
+  },
+  {
+   "id": "a18",
+   "name": "유승아",
+   "is_example": true,
+   "category": "실크스크린",
+   "region": "서울 창신동",
+   "intro": "창신동 봉제 골목에서 실크스크린 포스터를 만듭니다.",
+   "work_style": "한 색씩 판을 바꿔 찍으며, 방문객이 직접 한 장 찍어 볼 수 있습니다.",
+   "tags": [
+    "실크스크린",
+    "포스터",
+    "체험"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist18/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio18/800/500",
+   "follower_count": 296
+  },
+  {
+   "id": "a19",
+   "name": "장건우",
+   "is_example": true,
+   "category": "대형회화",
+   "region": "서울 평창동",
+   "intro": "높은 천장 작업실에서 3미터 넘는 그림을 그립니다.",
+   "work_style": "사다리와 긴 붓을 써서 몇 달에 걸쳐 한 작품을 완성합니다.",
+   "tags": [
+    "대형",
+    "천장고",
+    "장기작업"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist19/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio19/800/500",
+   "follower_count": 54
+  },
+  {
+   "id": "a20",
+   "name": "하예린",
+   "is_example": true,
+   "category": "템페라",
+   "region": "서울 후암동",
+   "intro": "달걀 템페라로 작고 섬세한 그림을 그립니다.",
+   "work_style": "노른자와 안료를 섞는 전통 방식 그대로 물감을 만듭니다.",
+   "tags": [
+    "템페라",
+    "세밀화",
+    "전통재료"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist20/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio20/800/500",
+   "follower_count": 356
+  },
+  {
+   "id": "a21",
+   "name": "송민호",
+   "is_example": true,
+   "category": "팝아트",
+   "region": "서울 신당동",
+   "intro": "신당동 시장 간판과 음식을 밝은 팝아트로 그립니다.",
+   "work_style": "아크릴과 스프레이를 섞고, 시장 상인들과 함께 주제를 고릅니다.",
+   "tags": [
+    "팝아트",
+    "시장",
+    "간판"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist21/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio21/800/500",
+   "follower_count": 126
+  },
+  {
+   "id": "a22",
+   "name": "김라온",
+   "is_example": true,
+   "category": "디지털페인팅",
+   "region": "서울 성수동",
+   "intro": "태블릿으로 그린 그림을 큰 프린트로 완성합니다.",
+   "work_style": "작업 과정을 화면에 띄워 보여 주며, 레이어 하나하나를 설명합니다.",
+   "tags": [
+    "디지털",
+    "프린트",
+    "과정공개"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist22/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio22/800/500",
+   "follower_count": 611
+  },
+  {
+   "id": "a23",
+   "name": "백시우",
+   "is_example": true,
+   "category": "자연화",
+   "region": "서울 방배동",
+   "intro": "서래마을 근처 작업실에서 식물과 숲을 그립니다.",
+   "work_style": "직접 키우는 식물 서른여 종을 관찰하며 세밀하게 그립니다.",
+   "tags": [
+    "식물",
+    "보태니컬",
+    "관찰"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist23/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio23/800/500",
+   "follower_count": 530
+  },
+  {
+   "id": "a24",
+   "name": "노하은",
+   "is_example": true,
+   "category": "도자회화",
+   "region": "서울 혜화동",
+   "intro": "도자기 위에 그림을 그리는 화가입니다.",
+   "work_style": "초벌 도자기에 안료로 그리고 가마에서 구워 완성합니다.",
+   "tags": [
+    "도자",
+    "가마",
+    "생활그림"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist24/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio24/800/500",
+   "follower_count": 517
+  },
+  {
+   "id": "a25",
+   "name": "진서준",
+   "is_example": true,
+   "category": "야경화",
+   "region": "서울 망원동",
+   "intro": "밤의 서울을 어두운 색으로 그리는 야경 화가입니다.",
+   "work_style": "밤에만 작업하며, 검은 바탕 위에 불빛을 한 점씩 올립니다.",
+   "tags": [
+    "야경",
+    "밤",
+    "어둠"
+   ],
+   "profile_image_url": "https://picsum.photos/seed/artist25/400/400",
+   "cover_image_url": "https://picsum.photos/seed/studio25/800/500",
+   "follower_count": 549
+  }
+ ],
+ "posts": [
+  {
+   "id": "p001",
+   "artist_id": "a01",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 두꺼운 물감을 나이프로 쌓아 올려 저녁 햇빛이 벽에 닿는 순간을 표현합니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work1a/800/800",
+    "https://picsum.photos/seed/work1b/800/800"
+   ],
+   "created_at": "2026-12-07T19:00:00+09:00"
+  },
+  {
+   "id": "p002",
+   "artist_id": "a01",
+   "type": "schedule",
+   "content": "1월 13일에 작업실을 엽니다. 성수동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio1/800/500"
+   ],
+   "created_at": "2026-12-05T10:00:00+09:00"
+  },
+  {
+   "id": "p003",
+   "artist_id": "a02",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 직접 간 먹으로 번짐을 조절하며, 한 장을 완성하는 데 보통 일주일이 걸립니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work2a/800/800",
+    "https://picsum.photos/seed/work2b/800/800"
+   ],
+   "created_at": "2026-12-05T15:00:00+09:00"
+  },
+  {
+   "id": "p004",
+   "artist_id": "a02",
+   "type": "schedule",
+   "content": "1월 13일에 작업실을 엽니다. 서촌 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio2/800/500"
+   ],
+   "created_at": "2026-12-06T17:00:00+09:00"
+  },
+  {
+   "id": "p005",
+   "artist_id": "a03",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 빠르게 마르는 아크릴로 하루에 한 점씩 작은 캔버스 연작을 만듭니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work3a/800/800",
+    "https://picsum.photos/seed/work3b/800/800"
+   ],
+   "created_at": "2026-12-02T18:00:00+09:00"
+  },
+  {
+   "id": "p006",
+   "artist_id": "a03",
+   "type": "schedule",
+   "content": "1월 16일에 작업실을 엽니다. 연남동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio3/800/500"
+   ],
+   "created_at": "2026-12-07T17:00:00+09:00"
+  },
+  {
+   "id": "p007",
+   "artist_id": "a04",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 큰 캔버스를 바닥에 눕혀 몸 전체로 선을 긋는 방식으로 작업합니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work4a/800/800",
+    "https://picsum.photos/seed/work4b/800/800"
+   ],
+   "created_at": "2026-12-02T10:00:00+09:00"
+  },
+  {
+   "id": "p008",
+   "artist_id": "a04",
+   "type": "schedule",
+   "content": "1월 23일에 작업실을 엽니다. 을지로 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio4/800/500"
+   ],
+   "created_at": "2026-12-07T16:00:00+09:00"
+  },
+  {
+   "id": "p009",
+   "artist_id": "a05",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 현장에서 스케치하고 작업실에서 물을 많이 쓰는 웻온웻 기법으로 완성합니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work5a/800/800",
+    "https://picsum.photos/seed/work5b/800/800"
+   ],
+   "created_at": "2026-12-08T10:00:00+09:00"
+  },
+  {
+   "id": "p010",
+   "artist_id": "a05",
+   "type": "schedule",
+   "content": "1월 21일에 작업실을 엽니다. 망원동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio5/800/500"
+   ],
+   "created_at": "2026-12-06T16:00:00+09:00"
+  },
+  {
+   "id": "p011",
+   "artist_id": "a06",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 나무판을 직접 깎고 한 판에서 20장 한정으로 찍어냅니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work6a/800/800",
+    "https://picsum.photos/seed/work6b/800/800"
+   ],
+   "created_at": "2026-12-01T11:00:00+09:00"
+  },
+  {
+   "id": "p012",
+   "artist_id": "a06",
+   "type": "schedule",
+   "content": "1월 18일에 작업실을 엽니다. 문래동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio6/800/500"
+   ],
+   "created_at": "2026-12-08T17:00:00+09:00"
+  },
+  {
+   "id": "p013",
+   "artist_id": "a07",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 호분과 석채를 직접 개어 쓰고, 책거리 그림에 현대 소품을 넣습니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work7a/800/800",
+    "https://picsum.photos/seed/work7b/800/800"
+   ],
+   "created_at": "2026-12-01T10:00:00+09:00"
+  },
+  {
+   "id": "p014",
+   "artist_id": "a07",
+   "type": "schedule",
+   "content": "1월 28일에 작업실을 엽니다. 북촌 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio7/800/500"
+   ],
+   "created_at": "2026-12-05T18:00:00+09:00"
+  },
+  {
+   "id": "p015",
+   "artist_id": "a08",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 연필과 목탄만 쓰며, 방문객을 모델로 15분 드로잉을 함께 합니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work8a/800/800",
+    "https://picsum.photos/seed/work8b/800/800"
+   ],
+   "created_at": "2026-12-08T16:00:00+09:00"
+  },
+  {
+   "id": "p016",
+   "artist_id": "a08",
+   "type": "schedule",
+   "content": "1월 23일에 작업실을 엽니다. 해방촌 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio8/800/500"
+   ],
+   "created_at": "2026-12-07T10:00:00+09:00"
+  },
+  {
+   "id": "p017",
+   "artist_id": "a09",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 동네에서 모은 재료를 색별로 분류해 두고 콜라주와 페인팅을 섞습니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work9a/800/800",
+    "https://picsum.photos/seed/work9b/800/800"
+   ],
+   "created_at": "2026-12-06T19:00:00+09:00"
+  },
+  {
+   "id": "p018",
+   "artist_id": "a09",
+   "type": "schedule",
+   "content": "1월 25일에 작업실을 엽니다. 한남동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio9/800/500"
+   ],
+   "created_at": "2026-12-06T18:00:00+09:00"
+  },
+  {
+   "id": "p019",
+   "artist_id": "a10",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 같은 과일과 그릇을 계절마다 다시 그리며 빛의 변화를 비교합니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work10a/800/800",
+    "https://picsum.photos/seed/work10b/800/800"
+   ],
+   "created_at": "2026-12-04T16:00:00+09:00"
+  },
+  {
+   "id": "p020",
+   "artist_id": "a10",
+   "type": "schedule",
+   "content": "1월 12일에 작업실을 엽니다. 성북동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio10/800/500"
+   ],
+   "created_at": "2026-12-06T14:00:00+09:00"
+  },
+  {
+   "id": "p021",
+   "artist_id": "a11",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 과슈로 원화를 그리고 디지털로 마무리하는 과정을 모두 공개합니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work11a/800/800",
+    "https://picsum.photos/seed/work11b/800/800"
+   ],
+   "created_at": "2026-12-01T11:00:00+09:00"
+  },
+  {
+   "id": "p022",
+   "artist_id": "a11",
+   "type": "schedule",
+   "content": "1월 13일에 작업실을 엽니다. 합정동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio11/800/500"
+   ],
+   "created_at": "2026-12-09T16:00:00+09:00"
+  },
+  {
+   "id": "p023",
+   "artist_id": "a12",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 작업실 창가에 이젤을 고정해 두고 아침마다 30분씩 그립니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work12a/800/800",
+    "https://picsum.photos/seed/work12b/800/800"
+   ],
+   "created_at": "2026-12-03T09:00:00+09:00"
+  },
+  {
+   "id": "p024",
+   "artist_id": "a12",
+   "type": "schedule",
+   "content": "1월 22일에 작업실을 엽니다. 부암동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio12/800/500"
+   ],
+   "created_at": "2026-12-10T14:00:00+09:00"
+  },
+  {
+   "id": "p025",
+   "artist_id": "a13",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 얇은 물감 층을 스무 번 넘게 겹쳐 색의 깊이를 만듭니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work13a/800/800",
+    "https://picsum.photos/seed/work13b/800/800"
+   ],
+   "created_at": "2026-12-09T16:00:00+09:00"
+  },
+  {
+   "id": "p026",
+   "artist_id": "a13",
+   "type": "schedule",
+   "content": "1월 12일에 작업실을 엽니다. 상수동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio13/800/500"
+   ],
+   "created_at": "2026-12-09T09:00:00+09:00"
+  },
+  {
+   "id": "p027",
+   "artist_id": "a14",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 전통 화조화 기법에 은은한 채색을 더합니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work14a/800/800",
+    "https://picsum.photos/seed/work14b/800/800"
+   ],
+   "created_at": "2026-12-07T10:00:00+09:00"
+  },
+  {
+   "id": "p028",
+   "artist_id": "a14",
+   "type": "schedule",
+   "content": "1월 16일에 작업실을 엽니다. 삼청동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio14/800/500"
+   ],
+   "created_at": "2026-12-06T19:00:00+09:00"
+  },
+  {
+   "id": "p029",
+   "artist_id": "a15",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 손가락으로 문질러 색을 섞고, 종이 위에 바로 그립니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work15a/800/800",
+    "https://picsum.photos/seed/work15b/800/800"
+   ],
+   "created_at": "2026-12-06T09:00:00+09:00"
+  },
+  {
+   "id": "p030",
+   "artist_id": "a15",
+   "type": "schedule",
+   "content": "1월 11일에 작업실을 엽니다. 연희동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio15/800/500"
+   ],
+   "created_at": "2026-12-07T17:00:00+09:00"
+  },
+  {
+   "id": "p031",
+   "artist_id": "a16",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 사진 없이 실제 모델과 세 번 만나 대화하며 초상을 완성합니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work16a/800/800",
+    "https://picsum.photos/seed/work16b/800/800"
+   ],
+   "created_at": "2026-12-07T19:00:00+09:00"
+  },
+  {
+   "id": "p032",
+   "artist_id": "a16",
+   "type": "schedule",
+   "content": "1월 13일에 작업실을 엽니다. 이태원 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio16/800/500"
+   ],
+   "created_at": "2026-12-07T15:00:00+09:00"
+  },
+  {
+   "id": "p033",
+   "artist_id": "a17",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 만년필과 수채를 들고 매주 다른 골목에서 스케치합니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work17a/800/800",
+    "https://picsum.photos/seed/work17b/800/800"
+   ],
+   "created_at": "2026-12-06T17:00:00+09:00"
+  },
+  {
+   "id": "p034",
+   "artist_id": "a17",
+   "type": "schedule",
+   "content": "1월 9일에 작업실을 엽니다. 익선동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio17/800/500"
+   ],
+   "created_at": "2026-12-08T13:00:00+09:00"
+  },
+  {
+   "id": "p035",
+   "artist_id": "a18",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 한 색씩 판을 바꿔 찍으며, 방문객이 직접 한 장 찍어 볼 수 있습니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work18a/800/800",
+    "https://picsum.photos/seed/work18b/800/800"
+   ],
+   "created_at": "2026-12-01T09:00:00+09:00"
+  },
+  {
+   "id": "p036",
+   "artist_id": "a18",
+   "type": "schedule",
+   "content": "1월 10일에 작업실을 엽니다. 창신동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio18/800/500"
+   ],
+   "created_at": "2026-12-10T17:00:00+09:00"
+  },
+  {
+   "id": "p037",
+   "artist_id": "a19",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 사다리와 긴 붓을 써서 몇 달에 걸쳐 한 작품을 완성합니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work19a/800/800",
+    "https://picsum.photos/seed/work19b/800/800"
+   ],
+   "created_at": "2026-12-05T15:00:00+09:00"
+  },
+  {
+   "id": "p038",
+   "artist_id": "a19",
+   "type": "schedule",
+   "content": "1월 11일에 작업실을 엽니다. 평창동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio19/800/500"
+   ],
+   "created_at": "2026-12-06T09:00:00+09:00"
+  },
+  {
+   "id": "p039",
+   "artist_id": "a20",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 노른자와 안료를 섞는 전통 방식 그대로 물감을 만듭니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work20a/800/800",
+    "https://picsum.photos/seed/work20b/800/800"
+   ],
+   "created_at": "2026-12-06T11:00:00+09:00"
+  },
+  {
+   "id": "p040",
+   "artist_id": "a20",
+   "type": "schedule",
+   "content": "1월 15일에 작업실을 엽니다. 후암동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio20/800/500"
+   ],
+   "created_at": "2026-12-05T14:00:00+09:00"
+  },
+  {
+   "id": "p041",
+   "artist_id": "a21",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 아크릴과 스프레이를 섞고, 시장 상인들과 함께 주제를 고릅니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work21a/800/800",
+    "https://picsum.photos/seed/work21b/800/800"
+   ],
+   "created_at": "2026-12-09T21:00:00+09:00"
+  },
+  {
+   "id": "p042",
+   "artist_id": "a21",
+   "type": "schedule",
+   "content": "1월 27일에 작업실을 엽니다. 신당동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio21/800/500"
+   ],
+   "created_at": "2026-12-06T19:00:00+09:00"
+  },
+  {
+   "id": "p043",
+   "artist_id": "a22",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 작업 과정을 화면에 띄워 보여 주며, 레이어 하나하나를 설명합니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work22a/800/800",
+    "https://picsum.photos/seed/work22b/800/800"
+   ],
+   "created_at": "2026-12-01T19:00:00+09:00"
+  },
+  {
+   "id": "p044",
+   "artist_id": "a22",
+   "type": "schedule",
+   "content": "1월 10일에 작업실을 엽니다. 성수동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio22/800/500"
+   ],
+   "created_at": "2026-12-09T19:00:00+09:00"
+  },
+  {
+   "id": "p045",
+   "artist_id": "a23",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 직접 키우는 식물 서른여 종을 관찰하며 세밀하게 그립니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work23a/800/800",
+    "https://picsum.photos/seed/work23b/800/800"
+   ],
+   "created_at": "2026-12-01T18:00:00+09:00"
+  },
+  {
+   "id": "p046",
+   "artist_id": "a23",
+   "type": "schedule",
+   "content": "1월 18일에 작업실을 엽니다. 방배동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio23/800/500"
+   ],
+   "created_at": "2026-12-10T19:00:00+09:00"
+  },
+  {
+   "id": "p047",
+   "artist_id": "a24",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 초벌 도자기에 안료로 그리고 가마에서 구워 완성합니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work24a/800/800",
+    "https://picsum.photos/seed/work24b/800/800"
+   ],
+   "created_at": "2026-12-09T12:00:00+09:00"
+  },
+  {
+   "id": "p048",
+   "artist_id": "a24",
+   "type": "schedule",
+   "content": "1월 12일에 작업실을 엽니다. 혜화동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio24/800/500"
+   ],
+   "created_at": "2026-12-07T10:00:00+09:00"
+  },
+  {
+   "id": "p049",
+   "artist_id": "a25",
+   "type": "photo",
+   "content": "요즘 작업 중인 그림이에요. 밤에만 작업하며, 검은 바탕 위에 불빛을 한 점씩 올립니다.",
+   "image_urls": [
+    "https://picsum.photos/seed/work25a/800/800",
+    "https://picsum.photos/seed/work25b/800/800"
+   ],
+   "created_at": "2026-12-07T09:00:00+09:00"
+  },
+  {
+   "id": "p050",
+   "artist_id": "a25",
+   "type": "schedule",
+   "content": "1월 24일에 작업실을 엽니다. 망원동 작업실에서 작업 과정을 직접 보여 드릴게요.",
+   "image_urls": [
+    "https://picsum.photos/seed/studio25/800/500"
+   ],
+   "created_at": "2026-12-06T09:00:00+09:00"
+  }
+ ],
+ "visit_slots": [
+  {
+   "id": "s001",
+   "artist_id": "a01",
+   "start_at": "2027-01-13T16:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 4,
+   "booked": 0,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s002",
+   "artist_id": "a01",
+   "start_at": "2027-01-20T11:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 4,
+   "booked": 3,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s003",
+   "artist_id": "a01",
+   "start_at": "2027-01-27T11:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 6,
+   "booked": 3,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s004",
+   "artist_id": "a02",
+   "start_at": "2027-01-13T16:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 4,
+   "booked": 1,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s005",
+   "artist_id": "a02",
+   "start_at": "2027-01-20T16:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 6,
+   "booked": 4,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s006",
+   "artist_id": "a02",
+   "start_at": "2027-01-27T14:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 4,
+   "booked": 3,
+   "price": 20000,
+   "status": "open"
+  },
+  {
+   "id": "s007",
+   "artist_id": "a03",
+   "start_at": "2027-01-16T16:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 10,
+   "booked": 7,
+   "price": 20000,
+   "status": "open"
+  },
+  {
+   "id": "s008",
+   "artist_id": "a03",
+   "start_at": "2027-01-23T11:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 4,
+   "booked": 3,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s009",
+   "artist_id": "a03",
+   "start_at": "2027-01-30T14:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 8,
+   "booked": 6,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s010",
+   "artist_id": "a04",
+   "start_at": "2027-01-23T11:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 4,
+   "booked": 2,
+   "price": 30000,
+   "status": "open"
+  },
+  {
+   "id": "s011",
+   "artist_id": "a04",
+   "start_at": "2027-01-30T19:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 8,
+   "booked": 5,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s012",
+   "artist_id": "a04",
+   "start_at": "2027-02-06T16:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 10,
+   "booked": 9,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s013",
+   "artist_id": "a05",
+   "start_at": "2027-01-21T16:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 10,
+   "booked": 6,
+   "price": 20000,
+   "status": "open"
+  },
+  {
+   "id": "s014",
+   "artist_id": "a05",
+   "start_at": "2027-01-28T16:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 10,
+   "booked": 6,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s015",
+   "artist_id": "a05",
+   "start_at": "2027-02-04T11:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 6,
+   "booked": 1,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s016",
+   "artist_id": "a06",
+   "start_at": "2027-01-18T16:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 8,
+   "booked": 0,
+   "price": 30000,
+   "status": "open"
+  },
+  {
+   "id": "s017",
+   "artist_id": "a06",
+   "start_at": "2027-01-25T19:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 10,
+   "booked": 6,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s018",
+   "artist_id": "a06",
+   "start_at": "2027-02-01T19:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 10,
+   "booked": 3,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s019",
+   "artist_id": "a07",
+   "start_at": "2027-01-28T11:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 6,
+   "booked": 4,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s020",
+   "artist_id": "a07",
+   "start_at": "2027-02-04T14:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 4,
+   "booked": 3,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s021",
+   "artist_id": "a07",
+   "start_at": "2027-02-11T16:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 8,
+   "booked": 5,
+   "price": 30000,
+   "status": "open"
+  },
+  {
+   "id": "s022",
+   "artist_id": "a08",
+   "start_at": "2027-01-23T11:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 6,
+   "booked": 2,
+   "price": 20000,
+   "status": "open"
+  },
+  {
+   "id": "s023",
+   "artist_id": "a08",
+   "start_at": "2027-01-30T14:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 10,
+   "booked": 0,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s024",
+   "artist_id": "a08",
+   "start_at": "2027-02-06T14:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 8,
+   "booked": 0,
+   "price": 20000,
+   "status": "open"
+  },
+  {
+   "id": "s025",
+   "artist_id": "a09",
+   "start_at": "2027-01-25T14:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 6,
+   "booked": 5,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s026",
+   "artist_id": "a09",
+   "start_at": "2027-02-01T19:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 6,
+   "booked": 5,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s027",
+   "artist_id": "a09",
+   "start_at": "2027-02-08T16:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 4,
+   "booked": 2,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s028",
+   "artist_id": "a10",
+   "start_at": "2027-01-12T19:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 6,
+   "booked": 4,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s029",
+   "artist_id": "a10",
+   "start_at": "2027-01-19T16:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 10,
+   "booked": 1,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s030",
+   "artist_id": "a10",
+   "start_at": "2027-01-26T14:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 10,
+   "booked": 2,
+   "price": 30000,
+   "status": "open"
+  },
+  {
+   "id": "s031",
+   "artist_id": "a11",
+   "start_at": "2027-01-13T19:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 6,
+   "booked": 2,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s032",
+   "artist_id": "a11",
+   "start_at": "2027-01-20T11:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 6,
+   "booked": 5,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s033",
+   "artist_id": "a11",
+   "start_at": "2027-01-27T19:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 6,
+   "booked": 1,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s034",
+   "artist_id": "a12",
+   "start_at": "2027-01-22T19:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 10,
+   "booked": 2,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s035",
+   "artist_id": "a12",
+   "start_at": "2027-01-29T19:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 4,
+   "booked": 0,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s036",
+   "artist_id": "a12",
+   "start_at": "2027-02-05T14:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 6,
+   "booked": 4,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s037",
+   "artist_id": "a13",
+   "start_at": "2027-01-12T19:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 4,
+   "booked": 1,
+   "price": 20000,
+   "status": "open"
+  },
+  {
+   "id": "s038",
+   "artist_id": "a13",
+   "start_at": "2027-01-19T19:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 10,
+   "booked": 3,
+   "price": 20000,
+   "status": "open"
+  },
+  {
+   "id": "s039",
+   "artist_id": "a13",
+   "start_at": "2027-01-26T19:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 6,
+   "booked": 3,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s040",
+   "artist_id": "a14",
+   "start_at": "2027-01-16T11:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 8,
+   "booked": 5,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s041",
+   "artist_id": "a14",
+   "start_at": "2027-01-23T14:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 8,
+   "booked": 3,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s042",
+   "artist_id": "a14",
+   "start_at": "2027-01-30T19:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 10,
+   "booked": 3,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s043",
+   "artist_id": "a15",
+   "start_at": "2027-01-11T19:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 10,
+   "booked": 0,
+   "price": 30000,
+   "status": "open"
+  },
+  {
+   "id": "s044",
+   "artist_id": "a15",
+   "start_at": "2027-01-18T16:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 8,
+   "booked": 1,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s045",
+   "artist_id": "a15",
+   "start_at": "2027-01-25T11:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 6,
+   "booked": 2,
+   "price": 20000,
+   "status": "open"
+  },
+  {
+   "id": "s046",
+   "artist_id": "a16",
+   "start_at": "2027-01-13T19:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 6,
+   "booked": 2,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s047",
+   "artist_id": "a16",
+   "start_at": "2027-01-20T11:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 8,
+   "booked": 2,
+   "price": 30000,
+   "status": "open"
+  },
+  {
+   "id": "s048",
+   "artist_id": "a16",
+   "start_at": "2027-01-27T16:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 4,
+   "booked": 0,
+   "price": 20000,
+   "status": "open"
+  },
+  {
+   "id": "s049",
+   "artist_id": "a17",
+   "start_at": "2027-01-09T11:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 6,
+   "booked": 5,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s050",
+   "artist_id": "a17",
+   "start_at": "2027-01-16T14:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 4,
+   "booked": 0,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s051",
+   "artist_id": "a17",
+   "start_at": "2027-01-23T16:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 6,
+   "booked": 2,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s052",
+   "artist_id": "a18",
+   "start_at": "2027-01-10T19:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 6,
+   "booked": 3,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s053",
+   "artist_id": "a18",
+   "start_at": "2027-01-17T19:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 10,
+   "booked": 6,
+   "price": 20000,
+   "status": "open"
+  },
+  {
+   "id": "s054",
+   "artist_id": "a18",
+   "start_at": "2027-01-24T14:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 6,
+   "booked": 1,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s055",
+   "artist_id": "a19",
+   "start_at": "2027-01-11T19:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 4,
+   "booked": 2,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s056",
+   "artist_id": "a19",
+   "start_at": "2027-01-18T11:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 8,
+   "booked": 2,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s057",
+   "artist_id": "a19",
+   "start_at": "2027-01-25T19:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 8,
+   "booked": 4,
+   "price": 20000,
+   "status": "open"
+  },
+  {
+   "id": "s058",
+   "artist_id": "a20",
+   "start_at": "2027-01-15T11:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 10,
+   "booked": 4,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s059",
+   "artist_id": "a20",
+   "start_at": "2027-01-22T11:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 6,
+   "booked": 2,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s060",
+   "artist_id": "a20",
+   "start_at": "2027-01-29T19:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 6,
+   "booked": 0,
+   "price": 30000,
+   "status": "open"
+  },
+  {
+   "id": "s061",
+   "artist_id": "a21",
+   "start_at": "2027-01-27T16:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 10,
+   "booked": 7,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s062",
+   "artist_id": "a21",
+   "start_at": "2027-02-03T14:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 8,
+   "booked": 6,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s063",
+   "artist_id": "a21",
+   "start_at": "2027-02-10T14:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 4,
+   "booked": 0,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s064",
+   "artist_id": "a22",
+   "start_at": "2027-01-10T19:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 6,
+   "booked": 0,
+   "price": 30000,
+   "status": "open"
+  },
+  {
+   "id": "s065",
+   "artist_id": "a22",
+   "start_at": "2027-01-17T11:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 4,
+   "booked": 0,
+   "price": 30000,
+   "status": "open"
+  },
+  {
+   "id": "s066",
+   "artist_id": "a22",
+   "start_at": "2027-01-24T11:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 8,
+   "booked": 3,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s067",
+   "artist_id": "a23",
+   "start_at": "2027-01-18T11:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 6,
+   "booked": 1,
+   "price": 20000,
+   "status": "open"
+  },
+  {
+   "id": "s068",
+   "artist_id": "a23",
+   "start_at": "2027-01-25T16:00:00+09:00",
+   "duration_min": 120,
+   "capacity": 8,
+   "booked": 2,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s069",
+   "artist_id": "a23",
+   "start_at": "2027-02-01T11:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 10,
+   "booked": 4,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s070",
+   "artist_id": "a24",
+   "start_at": "2027-01-12T11:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 10,
+   "booked": 7,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s071",
+   "artist_id": "a24",
+   "start_at": "2027-01-19T16:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 10,
+   "booked": 3,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s072",
+   "artist_id": "a24",
+   "start_at": "2027-01-26T11:00:00+09:00",
+   "duration_min": 60,
+   "capacity": 4,
+   "booked": 2,
+   "price": 20000,
+   "status": "open"
+  },
+  {
+   "id": "s073",
+   "artist_id": "a25",
+   "start_at": "2027-01-24T19:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 10,
+   "booked": 4,
+   "price": 15000,
+   "status": "open"
+  },
+  {
+   "id": "s074",
+   "artist_id": "a25",
+   "start_at": "2027-01-31T16:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 10,
+   "booked": 5,
+   "price": 0,
+   "status": "open"
+  },
+  {
+   "id": "s075",
+   "artist_id": "a25",
+   "start_at": "2027-02-07T11:00:00+09:00",
+   "duration_min": 90,
+   "capacity": 8,
+   "booked": 5,
+   "price": 30000,
+   "status": "open"
+  }
+ ],
+ "comments": [
+  {
+   "id": "c001",
+   "post_id": "p001",
+   "user_id": "u2",
+   "content": "이번 방문 꼭 신청할게요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c002",
+   "post_id": "p001",
+   "user_id": "u1",
+   "content": "지난번 방문 정말 좋았어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c003",
+   "post_id": "p002",
+   "user_id": "u7",
+   "content": "작업 과정이 너무 궁금해요!",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c004",
+   "post_id": "p002",
+   "user_id": "u4",
+   "content": "작업 과정이 너무 궁금해요!",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c005",
+   "post_id": "p003",
+   "user_id": "u8",
+   "content": "색감이 정말 좋네요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c006",
+   "post_id": "p004",
+   "user_id": "u4",
+   "content": "이번 방문 꼭 신청할게요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c007",
+   "post_id": "p005",
+   "user_id": "u2",
+   "content": "지난번 방문 정말 좋았어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c008",
+   "post_id": "p005",
+   "user_id": "u6",
+   "content": "색감이 정말 좋네요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c009",
+   "post_id": "p006",
+   "user_id": "u6",
+   "content": "지난번 방문 정말 좋았어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c010",
+   "post_id": "p006",
+   "user_id": "u8",
+   "content": "지난번 방문 정말 좋았어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c011",
+   "post_id": "p007",
+   "user_id": "u1",
+   "content": "이번 방문 꼭 신청할게요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c012",
+   "post_id": "p008",
+   "user_id": "u3",
+   "content": "이번 방문 꼭 신청할게요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c013",
+   "post_id": "p009",
+   "user_id": "u4",
+   "content": "작업 과정이 너무 궁금해요!",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c014",
+   "post_id": "p009",
+   "user_id": "u8",
+   "content": "지난번 방문 정말 좋았어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c015",
+   "post_id": "p012",
+   "user_id": "u3",
+   "content": "작업 과정이 너무 궁금해요!",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c016",
+   "post_id": "p015",
+   "user_id": "u2",
+   "content": "색감이 정말 좋네요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c017",
+   "post_id": "p015",
+   "user_id": "u6",
+   "content": "이번 방문 꼭 신청할게요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c018",
+   "post_id": "p016",
+   "user_id": "u4",
+   "content": "지난번 방문 정말 좋았어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c019",
+   "post_id": "p017",
+   "user_id": "u6",
+   "content": "작업실 분위기가 궁금했어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c020",
+   "post_id": "p017",
+   "user_id": "u6",
+   "content": "색감이 정말 좋네요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c021",
+   "post_id": "p019",
+   "user_id": "u6",
+   "content": "작업 과정이 너무 궁금해요!",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c022",
+   "post_id": "p019",
+   "user_id": "u7",
+   "content": "작업실 분위기가 궁금했어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c023",
+   "post_id": "p020",
+   "user_id": "u2",
+   "content": "이번 방문 꼭 신청할게요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c024",
+   "post_id": "p021",
+   "user_id": "u4",
+   "content": "색감이 정말 좋네요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c025",
+   "post_id": "p022",
+   "user_id": "u4",
+   "content": "지난번 방문 정말 좋았어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c026",
+   "post_id": "p022",
+   "user_id": "u6",
+   "content": "색감이 정말 좋네요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c027",
+   "post_id": "p023",
+   "user_id": "u1",
+   "content": "색감이 정말 좋네요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c028",
+   "post_id": "p023",
+   "user_id": "u8",
+   "content": "작업 과정이 너무 궁금해요!",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c029",
+   "post_id": "p024",
+   "user_id": "u1",
+   "content": "이번 방문 꼭 신청할게요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c030",
+   "post_id": "p024",
+   "user_id": "u4",
+   "content": "색감이 정말 좋네요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c031",
+   "post_id": "p025",
+   "user_id": "u8",
+   "content": "색감이 정말 좋네요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c032",
+   "post_id": "p027",
+   "user_id": "u7",
+   "content": "지난번 방문 정말 좋았어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c033",
+   "post_id": "p027",
+   "user_id": "u7",
+   "content": "색감이 정말 좋네요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c034",
+   "post_id": "p028",
+   "user_id": "u4",
+   "content": "색감이 정말 좋네요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c035",
+   "post_id": "p032",
+   "user_id": "u4",
+   "content": "작업 과정이 너무 궁금해요!",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c036",
+   "post_id": "p032",
+   "user_id": "u5",
+   "content": "작업 과정이 너무 궁금해요!",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c037",
+   "post_id": "p033",
+   "user_id": "u8",
+   "content": "지난번 방문 정말 좋았어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c038",
+   "post_id": "p034",
+   "user_id": "u3",
+   "content": "색감이 정말 좋네요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c039",
+   "post_id": "p034",
+   "user_id": "u6",
+   "content": "작업 과정이 너무 궁금해요!",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c040",
+   "post_id": "p035",
+   "user_id": "u6",
+   "content": "작업 과정이 너무 궁금해요!",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c041",
+   "post_id": "p037",
+   "user_id": "u6",
+   "content": "이번 방문 꼭 신청할게요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c042",
+   "post_id": "p040",
+   "user_id": "u5",
+   "content": "이번 방문 꼭 신청할게요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c043",
+   "post_id": "p042",
+   "user_id": "u6",
+   "content": "작업 과정이 너무 궁금해요!",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c044",
+   "post_id": "p042",
+   "user_id": "u7",
+   "content": "작업실 분위기가 궁금했어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c045",
+   "post_id": "p044",
+   "user_id": "u8",
+   "content": "작업실 분위기가 궁금했어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c046",
+   "post_id": "p044",
+   "user_id": "u7",
+   "content": "작업 과정이 너무 궁금해요!",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c047",
+   "post_id": "p045",
+   "user_id": "u4",
+   "content": "작업실 분위기가 궁금했어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c048",
+   "post_id": "p045",
+   "user_id": "u5",
+   "content": "지난번 방문 정말 좋았어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c049",
+   "post_id": "p046",
+   "user_id": "u8",
+   "content": "작업실 분위기가 궁금했어요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c050",
+   "post_id": "p048",
+   "user_id": "u5",
+   "content": "작업 과정이 너무 궁금해요!",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  },
+  {
+   "id": "c051",
+   "post_id": "p048",
+   "user_id": "u6",
+   "content": "이번 방문 꼭 신청할게요.",
+   "created_at": "2026-12-10T10:00:00+09:00"
+  }
+ ]
+}

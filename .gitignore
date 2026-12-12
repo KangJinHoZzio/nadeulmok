@@ -1,0 +1,19 @@
+# 비밀 정보
+.env
+.env.*
+*.pem
+# 운영체제·편집기
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+# 파이썬
+__pycache__/
+*.pyc
+# 배포 도구
+.netlify/
+.vercel/
+node_modules/
+# 압축본은 저장소에 넣지 않음
+*.zip
