@@ -114,7 +114,7 @@ code{font-size:13px;background:var(--surface-2);padding:1px 6px;border-radius:6p
   <p class="lead">PC와 모바일은 한 코드로 만들고 860px에서 배치가 바뀌어요. 768·1024 같은 다른 중단점은 새로 만들지 않아요.</p>
   <div class="demo">
     <h3>화면 폭 구간</h3>
-    <div class="bp"><div style="flex:500;background:var(--coral-soft);color:var(--coral-ink)">모바일 360~860 · 아래 탭 · 기준 390×844</div><div style="flex:140;background:var(--amber-soft);color:var(--amber-ink)">861~1000 · 방 카드 3열</div><div style="flex:440;background:var(--green-soft);color:var(--green)">PC 1001~ · 위 메뉴 · 본문 최대 1120</div></div>
+    <div class="bp"><div style="flex:500;background:var(--coral-soft);color:var(--coral-ink)">모바일 360~860 · 아래 탭 · 기준 390×844</div><div style="flex:140;background:var(--amber-soft);color:var(--amber-ink)">861~1000 · 공간 카드 3열</div><div style="flex:440;background:var(--green-soft);color:var(--green)">PC 1001~ · 위 메뉴 · 본문 최대 1120</div></div>
     <div class="bp-scale"><span>360</span><span>860 | 861</span><span>1000</span><span>1440</span></div>
   </div>
   <div class="cols">
@@ -129,7 +129,7 @@ code{font-size:13px;background:var(--surface-2);padding:1px 6px;border-radius:6p
     </div>
     <div class="demo"><h3>그리드 네 가지 (이것만 써요)</h3>
       <div class="table-wrap"><table class="t"><tr><th>패턴</th><th>PC</th><th>모바일</th></tr>
-      <tr><td><code>.grid.rooms</code> 방 카드</td><td>4열 (≤1000 3열)</td><td>2열</td></tr>
+      <tr><td><code>.grid.rooms</code> 공간 카드</td><td>4열 (≤1000 3열)</td><td>2열</td></tr>
       <tr><td><code>.grid.two</code> 두 칸</td><td>2열</td><td>1열</td></tr>
       <tr><td><code>.room-layout</code> 본문+사이드</td><td>1fr + 340px, 간격 28</td><td>1열</td></tr>
       <tr><td><code>.post .media</code> 사진 묶음</td><td colspan="2">칸 최소 140px 자동</td></tr></table></div>
@@ -208,7 +208,7 @@ code{font-size:13px;background:var(--surface-2);padding:1px 6px;border-radius:6p
   </div>
 
   <div class="cols">
-    <div class="demo"><h3>방 카드 <code>.card.room-card</code> — 사진 4:3</h3>
+    <div class="demo"><h3>공간 카드 <code>.card.room-card</code> — 사진 4:3</h3>
       <div style="max-width:280px" id="oneRoom"></div>
     </div>
     <div class="demo"><h3>콜렉터 카드 <code>.card.collector-card</code></h3>
@@ -265,7 +265,7 @@ code{font-size:13px;background:var(--surface-2);padding:1px 6px;border-radius:6p
     </div>
     <div class="demo"><h3>알림 상자·빈 화면</h3>
       <div class="notice">콜렉터는 1/17(토)부터, 메이트는 1/20(화)부터 예약할 수 있어요.</div>
-      <div class="empty" style="padding:28px 0">마음에 드는 작가를 팔로우하면<br>새 글과 작업실 일정이 여기에 모여요.<br><button class="btn" style="margin-top:12px">방 둘러보기</button></div>
+      <div class="empty" style="padding:28px 0">마음에 드는 작가를 팔로우하면<br>새 글과 작업실 일정이 여기에 모여요.<br><button class="btn" style="margin-top:12px">공간 둘러보기</button></div>
     </div>
   </div>
 
@@ -277,7 +277,7 @@ code{font-size:13px;background:var(--surface-2);padding:1px 6px;border-radius:6p
         <li>아이콘만 있는 버튼은 <code>aria-label</code> 필수 (예: "뒤로")</li>
       </ul>
       <ul class="small" style="margin:0;padding-left:18px">
-        <li>사진 비율: 방 카드 4:3 · 게시물·작품 1:1 · 커버 높이 PC 240 / 모바일 170</li>
+        <li>사진 비율: 공간 카드 4:3 · 게시물·작품 1:1 · 커버 높이 PC 240 / 모바일 170</li>
         <li>사진 없으면 <code>--placeholder</code> 바탕 그대로(깨진 아이콘 금지)</li>
         <li>내용 사진은 <code>alt</code>에 짧은 설명, 꾸밈 사진은 <code>alt=""</code>, 모두 <code>loading="lazy"</code></li>
       </ul>
@@ -356,7 +356,7 @@ const sw = (list, el) => $(el).innerHTML = list.map(([name,v,fg,use]) => `<div c
 sw([["--coral","var(--coral)","#fff",["#FF5A36","주인공 버튼, 선택 탭"]],["--green","var(--green)","#fff",["#246B4B","콜렉터, 예약 가능"]],["--amber","var(--amber)","var(--navy)",["#FFB31A","배지·알림 바탕만"]],["--navy","var(--navy)","#fff",["#1A283C","글자, 진한 바탕"]],["--ivory","var(--ivory)","var(--navy)",["#F9F6F1","페이지 바탕"]],["--teal","var(--teal)","#fff",["#4BA294","일러스트 전용"]]], "#brandSw");
 sw([["--muted","var(--muted)","#fff",["#5E6877","보조 글자 13px~"]],["--coral-ink","var(--coral-ink)","#fff",["#C23A1A","코랄색 글자"]],["--amber-ink","var(--amber-ink)","#fff",["#8A5A00","연한 Amber 위 글자"]],["--coral-soft","var(--coral-soft)","var(--coral-ink)",["#FFE7E0","새·구매 가능 배지"]],["--green-soft","var(--green-soft)","var(--green)",["#E2F0E8","콜렉터 배지"]],["--amber-soft","var(--amber-soft)","var(--amber-ink)",["#FFF1D1","기본 배지·알림"]],["--gray-soft","var(--gray-soft)","var(--navy)",["#ECEAE5","준비 중·정원 막대"]],["--surface-2","var(--surface-2)","var(--navy)",["#F1EDE6","표 머리줄"]],["--placeholder","var(--placeholder)","var(--navy)",["#E9E4DA","사진 자리"]],["--line","var(--line)","var(--navy)",["Navy 12%","구분선"]],["--card","#fff","var(--navy)",["#FFFFFF","카드·입력칸"]],["--overlay","var(--overlay)","#fff",["Navy 45%","시트 뒤 막"]]], "#subSw");
 
-$("#typeDemo").innerHTML = [["Display","34 (25) · 800","--fs-display",34,800,"취향으로 들어가는 길목"],["H1","28 (23) · 800","--fs-h1",28,800,"이하람의 방"],["H2","20 · 700","--fs-h2",20,700,"이번 주 작업실 방문"],["H3","16 · 700","--fs-h3",16,700,"을지로 작업실 오픈 스튜디오"],["본문","15 · 400","--fs-body",15,400,"큰 캔버스를 바닥에 눕혀 몸 전체로 선을 그어요."],["버튼","14 · 700","",14,700,"예약하기"],["작은 글","13 · 400","--fs-sm",13,400,"추상화 · 서울 을지로 · 12월 7일"],["캡션","12 · 700","--fs-xs",12,700,"콜렉터 먼저"],["탭 라벨","11 · 모바일 하단 탭만","--fs-2xs",11,400,"홈 탐색 소개 MY"]]
+$("#typeDemo").innerHTML = [["Display","34 (25) · 800","--fs-display",34,800,"취향으로 들어가는 길목"],["H1","28 (23) · 800","--fs-h1",28,800,"이하람의 공간"],["H2","20 · 700","--fs-h2",20,700,"이번 주 작업실 방문"],["H3","16 · 700","--fs-h3",16,700,"을지로 작업실 오픈 스튜디오"],["본문","15 · 400","--fs-body",15,400,"큰 캔버스를 바닥에 눕혀 몸 전체로 선을 그어요."],["버튼","14 · 700","",14,700,"예약하기"],["작은 글","13 · 400","--fs-sm",13,400,"추상화 · 서울 을지로 · 12월 7일"],["캡션","12 · 700","--fs-xs",12,700,"콜렉터 먼저"],["탭 라벨","11 · 모바일 하단 탭만","--fs-2xs",11,400,"홈 탐색 소개 MY"]]
   .map(([n,s,t,px,w,ex]) => `<div class="type-row"><b>${n}</b><span style="font-size:${px}px;font-weight:${w};line-height:1.3">${ex}</span><span class="meta">${s}${t?` · <code>${t}</code>`:""}</span></div>`).join("");
 
 const W = {
@@ -368,7 +368,7 @@ const W = {
   formM:`<span class="bar"></span><span></span><span style="min-height:30px"></span><span style="min-height:30px"></span><span class="cta" style="margin-top:auto;min-height:12px"></span>`,
   admin:`<span class="bar"></span><div class="g4"><span style="min-height:18px"></span><span style="min-height:18px"></span><span style="min-height:18px"></span><span style="min-height:18px"></span></div><span style="min-height:70px;background:#fff;border:1px solid var(--line)"></span>`,
   adminM:`<span class="bar"></span><span style="min-height:18px"></span><span style="min-height:18px"></span><span style="min-height:50px;background:#fff;border:1px solid var(--line)"></span><span class="bar" style="margin-top:auto"></span>`};
-$("#wires").innerHTML = [["목록형","홈 · 검색 · 내 방","PC 방 카드 4열 / 모바일 2열 + 가로 스크롤 칩","list"],["상세형","방 상세 · 게시물 · 방문 회차 · 한정 판매","PC 본문 + 사이드 340px(구독·방문 카드) / 모바일 커버 → 버튼 줄 → 탭","det"],["폼형","콜렉터 구독 · 방문 예약 · 로그인 안내 · 소개","가운데 최대 720px, 주인공 버튼 하나 / 모바일 .btn.block","form"],["관리형","MY · 예약 내역 · 구독 관리 · 스튜디오 · 관리자","표·카드 1120px 전체 / 모바일 표는 가로 스크롤","admin"]]
+$("#wires").innerHTML = [["목록형","홈 · 검색 · 내 공간","PC 공간 카드 4열 / 모바일 2열 + 가로 스크롤 칩","list"],["상세형","공간 상세 · 게시물 · 방문 회차 · 한정 판매","PC 본문 + 사이드 340px(구독·방문 카드) / 모바일 커버 → 버튼 줄 → 탭","det"],["폼형","콜렉터 구독 · 방문 예약 · 로그인 안내 · 소개","가운데 최대 720px, 주인공 버튼 하나 / 모바일 .btn.block","form"],["관리형","MY · 예약 내역 · 구독 관리 · 스튜디오 · 관리자","표·카드 1120px 전체 / 모바일 표는 가로 스크롤","admin"]]
   .map(([n,s,d,k]) => `<div class="demo"><h3>${n} — ${s}</h3><div class="wire"><div class="pc">${W[k]}</div><div class="mo">${W[k+"M"]}</div></div><p class="small muted" style="margin:10px 0 0">${d}</p></div>`).join("");
 
 $("#contrast").innerHTML += [["#1A283C","#F9F6F1","Navy / Ivory",13.8],["#fff","#1A283C","흰 글자 / Navy",14.9],["#fff","#246B4B","흰 글자 / Green",6.4],["#5E6877","#F9F6F1","muted / Ivory",5.2],["#1A283C","#FFB31A","Navy / Amber",8.3],["#fff","#FF5A36","흰 글자 / Coral",3.1,"글자 15px·800로 보완"],["#FF5A36","#F9F6F1","Coral 글자 / Ivory",2.9,"금지 → --coral-ink"],["#FFB31A","#fff","Amber 글자 / 흰색",1.8,"금지 → 바탕에만"],["#8A93A0","#fff","시안 #8A93A0 / 흰색",3.1,"금지 → --muted"]]
