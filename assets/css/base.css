@@ -50,6 +50,8 @@ p{margin:0 0 .8em}
 .btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}
 .btn.block{width:100%;padding:13px}
 .btn.sm{padding:6px 12px;font-size:13px}
+/* Coral 바탕 흰 글자는 대비가 3.1:1이라 글자를 15px 굵게 (디자인 가이드 6장, 2026-12-12 확정) */
+.btn.primary,.btn.primary.sm{font-size:15px;font-weight:800}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 /* 키보드 포커스 표시 · 모바일 누르는 크기 44px (디자인 가이드 6장·7장) */
 :focus-visible{outline:var(--focus);outline-offset:2px}
