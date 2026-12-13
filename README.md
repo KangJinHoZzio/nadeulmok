@@ -58,12 +58,12 @@ nadeulmok/
 │  ├─ js/app.js            공통 기능과 화면별 그리기 (PAGES.홈 … PAGES.admin)
 │  ├─ js/data.js           data/db_seed.json 을 브라우저용으로 감싼 파일 (자동 생성)
 │  ├─ fonts/               나들목체 woff2·ttf, nadeulmok-sans.css, OFL.txt(라이선스)
-│  └─ images/              logo-mark.svg, bi-reference.png(BI 참고안)
+│  └─ images/              logo-mark.svg(BI 기본 심볼, 탭 아이콘), hobby-symbol-on-navy.svg, art/(시연용 그림, tools/make_art.py로 만듦), bi-reference.png(BI 참고안)
 ├─ data/
 │  ├─ db_schema.json       DB 구조 16개 테이블 (Supabase 기준)
 │  ├─ db_seed.json         시연 데이터 (공간 27, 회차 75, 글 50 …)
 │  └─ artists_data.json    가상 서울 화가 25명 원본
-├─ demo/                  나들목 데모 (온라인 데모 사본, index.html + fonts/)
+├─ demo/                  나들목 데모 (최종 시연용 페이지 원본, 팀 작업)
 ├─ supabase/migrations/0001_init.sql   DB 테이블 SQL 초안 (개발 시작용)
 ├─ docs/
 │  ├─ 00_기획요약.md        기획서 핵심과 링크

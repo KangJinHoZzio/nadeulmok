@@ -9,22 +9,23 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <style>
   body{padding-bottom:40px}
-  .launch a.card{display:block;padding:18px 20px}
+  .launch a.card{display:block;padding:var(--sp-4) var(--sp-5)}
   .launch a.card:hover{outline:2px solid var(--coral)}
-  .launch h3{margin:0 0 4px}
+  .launch h3{margin:0 0 var(--sp-1)}
   .launch p{margin:0;color:var(--muted);font-size:14px}
-  .sw{display:flex;gap:8px;margin-top:10px}.sw i{width:44px;height:44px;border-radius:10px;display:block;box-shadow:var(--shadow)}
+  .sw{display:flex;gap:var(--sp-2);margin-top:var(--sp-3)}.sw i{width:44px;height:44px;border-radius:var(--radius-sm);display:block;box-shadow:var(--shadow)}
+  table.t a{display:inline-flex;align-items:center;min-height:var(--tap)}
 </style>
 </head>
 <body>
 <main class="wrap" style="max-width:960px">
-  <div class="row" style="margin-top:36px;gap:14px"><img src="assets/images/logo-mark.svg" alt="" width="52" height="52">
+  <div class="row" style="margin-top:var(--sp-7);gap:var(--sp-4)"><img src="assets/images/logo-mark.svg" alt="" width="52" height="52">
     <div><h1 style="margin:0">나들목</h1><span class="muted">취향으로 들어가는 길목 · 프로젝트 폴더 시작 화면</span></div></div>
 
   <section class="section"><h2>화면 열기</h2>
   <div class="grid two launch">
     <a class="card" href="site/index.html"><h3>나들목 웹사이트 (PC·모바일)</h3><p>기획서 사이트맵 16개 화면. 창 폭을 줄이면 모바일 배치로 바뀌어요.</p></a>
-    <a class="card" href="demo/index.html"><h3>나들목 데모</h3><p>온라인 나들목 데모와 같은 한 파일 사본 (시연 기준일 2027-01-08).</p></a>
+    <a class="card" href="demo/index.html"><h3>나들목 데모</h3><p>팀이 함께 다듬어 최종 시연용 페이지로 쓸 한 파일 데모. 시연 기준 시각은 웹사이트와 같은 2026/12/28(월) 12:00이에요.</p></a>
   </div></section>
 
   <section class="section"><h2>팀 문서</h2>
@@ -32,7 +33,7 @@
     <a class="card" href="docs/design-guide/index.html"><h3>디자인 가이드 v1.0</h3><p>PC웹·모바일웹 레이아웃, 간격, 버튼, 접근성 규칙. 화면을 고치기 전에 봐요.</p></a>
     <a class="card" href="docs/tutorial/index.html"><h3>나들목 제작 과정 자습서</h3><p>기획부터 GitHub·Netlify까지 나들목을 만든 과정과 실제 프롬프트.</p></a>
   </div>
-  <p class="small muted" style="margin-top:10px">배포 사이트: <a href="https://nadeulmok-art.netlify.app">nadeulmok-art.netlify.app</a> · 작업 규칙은 CLAUDE.md, 시작 안내는 docs/team-dev/팀원_시작안내.md</p></section>
+  <p class="small muted" style="margin-top:var(--sp-3)">배포 사이트: <a href="https://nadeulmok-art.netlify.app">nadeulmok-art.netlify.app</a> · 작업 규칙은 CLAUDE.md, 시작 안내는 docs/team-dev/팀원_시작안내.md</p></section>
 
   <section class="section"><h2>화면 바로가기</h2>
   <div class="table-wrap"><table class="t">
@@ -52,16 +53,16 @@
     <tr><td>site/</td><td>바로 열리는 HTML 화면 16개</td></tr>
     <tr><td>assets/</td><td>css(색·글꼴 토큰, 공통 스타일), js(공통 기능 app.js, 데이터 data.js), fonts(나들목체), images(로고, BI 참고안)</td></tr>
     <tr><td>data/</td><td>DB 구조(db_schema.json), 시연 데이터(db_seed.json), 가상 작가 25명(artists_data.json)</td></tr>
-    <tr><td>demo/</td><td>나들목 데모 (온라인 데모 사본)</td></tr>
+    <tr><td>demo/</td><td>나들목 데모 (최종 시연용 페이지 원본)</td></tr>
     <tr><td>supabase/</td><td>개발 시작용 DB 테이블 SQL 초안</td></tr>
     <tr><td>docs/</td><td>기획 요약, 팀 공동 개발 안내(team-dev), 디자인 가이드(design-guide), 자습서(tutorial), 팀 가이드, 인수인계 자료</td></tr>
     <tr><td>tools/</td><td>데이터·SQL 다시 만드는 파이썬 스크립트</td></tr>
   </table></div>
-  <p class="small muted" style="margin-top:10px">자세한 설명은 README.md 를 보세요.</p></section>
+  <p class="small muted" style="margin-top:var(--sp-3)">자세한 설명은 README.md 를 보세요.</p></section>
 
   <section class="section"><h2>BI 색</h2>
-  <div class="sw"><i style="background:#FF5A36" title="Coral #FF5A36"></i><i style="background:#246B4B" title="Green #246B4B"></i><i style="background:#FFB31A" title="Amber #FFB31A"></i><i style="background:#1A283C" title="Navy #1A283C"></i><i style="background:#F9F6F1;border:1px solid var(--line)" title="Ivory #F9F6F1"></i></div>
-  <p class="small muted" style="margin-top:8px">Coral #FF5A36 · Green #246B4B · Amber #FFB31A · Navy #1A283C · Ivory #F9F6F1 · 글꼴 나들목체(Nadeulmok Sans)</p></section>
+  <div class="sw"><i style="background:var(--coral)" title="Coral #FF5A36"></i><i style="background:var(--green)" title="Green #246B4B"></i><i style="background:var(--amber)" title="Amber #FFB31A"></i><i style="background:var(--navy)" title="Navy #1A283C"></i><i style="background:var(--ivory);border:1px solid var(--line)" title="Ivory #F9F6F1"></i></div>
+  <p class="small muted" style="margin-top:var(--sp-2)">Coral #FF5A36 · Green #246B4B · Amber #FFB31A · Navy #1A283C · Ivory #F9F6F1 · 글꼴 나들목체(Nadeulmok Sans)</p></section>
 </main>
 </body>
 </html>

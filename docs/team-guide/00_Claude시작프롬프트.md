@@ -17,9 +17,9 @@
 
 ## 산출물
 - 원본: GitHub 저장소 KangJinHoZzio/nadeulmok (비공개, PR로만 합침, merge는 Zio). 배포 https://nadeulmok-art.netlify.app (main 자동 배포, PR마다 미리보기). 작업 규칙은 저장소 CLAUDE.md, 역할은 docs/team-dev/역할분담.md, 화면 규칙은 docs/design-guide/디자인가이드.md.
-  - 구성: index.html 시작 화면, site/ 16개 화면(PC·모바일 겸용, 860px에서 전환), assets/(css 토큰, js, 나들목체, BI 이미지), data/ JSON, demo/(나들목 데모 사본), supabase/migrations SQL, docs/.
+  - 구성: index.html 시작 화면, site/ 16개 화면(PC·모바일 겸용, 860px에서 전환), assets/(css 토큰, js, 나들목체, BI 이미지), data/ JSON, demo/(나들목 데모, 최종 시연용 원본), supabase/migrations SQL, docs/.
   - 시연 계정 '그림산책'(어느 로그인 버튼이든 이 계정), 기록은 브라우저 localStorage에만, '시연 초기화' 버튼, 시연 시각 12/28 12:00 고정.
-  - 색·글꼴은 개별 화면에 직접 쓰지 말고 assets/css/tokens.css 토큰을 쓴다. 버튼은 알약형(높이 44·48, 작은 36), Coral 주인공 버튼은 한 화면에 하나·글자 15px 800. supabase/와 demo/는 고치지 않는다.
+  - 색·글꼴은 개별 화면에 직접 쓰지 말고 assets/css/tokens.css 토큰을 쓴다. 버튼은 알약형(높이 44·48, 작은 36), Coral 주인공 버튼은 한 화면에 하나·글자 15px 800. supabase/는 고치지 않는다. demo/는 최종 시연용 원본이라 Zio에게 알리고 한 번에 한 PR로 고친다.
 - 용어: 작가·장소·브랜드마다 여는 페이지는 화면·문서에서 "공간"("이하람의 공간"). "방"이라고 쓰지 않는다. 코드·파일 이름 room은 그대로. "방문"은 그대로.
 - 아티팩트 데모(링크 공유용, Contributor 권한 테스터만 집계): BI색·나들목체 적용(12/11), 시연 기준일 2027-01-08. 페이지 시안(M-01~M-06, W-01~W-05)과 기획서도 BI색·나들목체. 와인색 #7A2433·Pretendard는 구 데모 '작업실 산책'에만 남아 있고 새 작업에는 쓰지 않는다.
 - 데이터: artists_data.json(작가 25명), db_schema.json·db_seed.json(16개 테이블, Supabase 기준)
