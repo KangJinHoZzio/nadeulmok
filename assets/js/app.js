@@ -523,11 +523,11 @@
       const rid = qs("id") || "a04"; const r = room(rid);
       const sl = slotsOf(rid); const t = tierOf(rid);
       const revenue = r.subscriber_count * t.price_monthly;
-      const fee = Math.round(revenue * 0.12);
+      const fee = Math.round(revenue * 0.10);
       const myPosts = S.posts.filter((p) => p.room_id === rid);
       $("main").innerHTML = `<div class="wrap"><div class="row between page-title"><div><span class="badge navy">운영자 스튜디오</span><h1 style="margin-top:var(--sp-2)">${esc(r.name)}의 공간</h1></div>
         <select class="in" id="rsel" aria-label="공간 고르기" style="width:auto">${openRooms().map((x) => `<option value="${x.id}" ${x.id === rid ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div>
-        <div class="grid rooms section">${[["팔로워", r.follower_count.toLocaleString()], ["콜렉터", `${r.subscriber_count} / ${t.capacity}`], ["이번 달 구독 매출(예상)", won(revenue)], ["정산 예정(수수료 12% 제외)", won(revenue - fee)]].map(([k, v]) => `<div class="card pad kpi"><div class="label">${k}</div><div class="num">${v}</div></div>`).join("")}</div>
+        <div class="grid rooms section">${[["팔로워", r.follower_count.toLocaleString()], ["콜렉터", `${r.subscriber_count} / ${t.capacity}`], ["이번 달 구독 매출(예상)", won(revenue)], ["정산 예정(수수료 10% 제외)", won(revenue - fee)]].map(([k, v]) => `<div class="card pad kpi"><div class="label">${k}</div><div class="num">${v}</div></div>`).join("")}</div>
         <div class="grid two"><div class="card pad"><h3>새 글 쓰기</h3><textarea class="in" id="pc" aria-label="새 글 내용" placeholder="작업 이야기, 방문 일정 안내를 적어 주세요"></textarea>
           <div class="row" style="margin-top:var(--sp-3)"><select class="in" id="pt" aria-label="글 종류" style="width:auto"><option value="photo">작업 이야기</option><option value="schedule">방문 일정</option></select><button class="btn primary" id="pp">글 올리기</button></div>
           ${myPosts.length ? `<p class="small muted" style="margin-top:var(--sp-3)">이 브라우저에서 올린 글 ${myPosts.length}개 · <a href="room.html?id=${rid}"><b>공간에서 보기</b></a></p>` : ""}</div>
