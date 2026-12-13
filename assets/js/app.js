@@ -96,7 +96,7 @@
   }
 
   /* ───────── 공통 틀: 상단 바, 하단 탭, 바닥글 ───────── */
-  const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1A283C"/><path d="M4 28 C14 26 22 18 36 10" stroke="#FF5A36" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6 10 C16 14 24 24 34 32" stroke="#FFB31A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M20 4 V36" stroke="#246B4B" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="20" r="4.5" fill="#F9F6F1"/></svg>`;
+  const LOGO = `<svg viewBox="65.5 35.5 129 129" fill="none" aria-hidden="true"><path d="M 121.51 57.57 L 114.44 50.50 A 24 24 0 0 0 80.50 84.44 L 121.51 125.46" stroke="#FF5A36" stroke-width="16" fill="none"/><path d="M 138.49 142.43 L 145.56 149.50 A 24 24 0 0 0 179.50 115.56 L 138.49 74.54" stroke="#1A283C" stroke-width="16" fill="none"/><path d="M 104.54 91.51 L 145.56 50.50 A 24 24 0 0 1 179.50 84.44 L 172.43 91.51" stroke="#246B4B" stroke-width="16" fill="none"/><path d="M 155.46 108.49 L 114.44 149.50 A 24 24 0 0 1 80.50 115.56 L 87.57 108.49" stroke="#FFB31A" stroke-width="16" fill="none"/></svg>`;
   const ICON = {
     home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>`,
     search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>`,
@@ -242,7 +242,7 @@
       const upcoming = D.experience_slots.filter((s) => d(s.start_at) > NOW).sort((a, b) => d(a.start_at) - d(b.start_at)).slice(0, 4);
       const following = openRooms().filter((r) => isFollowing(r.id));
       $("main").innerHTML = `<div class="wrap">
-        <section class="hero"><svg class="roads" viewBox="0 0 300 220" fill="none" stroke-linecap="round" stroke-width="22"><path d="M0 170 C90 160 170 90 300 40" stroke="#FF5A36"/><path d="M20 20 C110 60 180 140 290 210" stroke="#FFB31A"/><path d="M150 0 V220" stroke="#246B4B"/><path d="M0 100 H300" stroke="#F9F6F1" stroke-width="10"/></svg>
+        <section class="hero"><img class="hobby" src="../assets/images/hobby-symbol-on-navy.svg" alt="" width="260" height="136">
           <span class="badge">서울 화가 작업실 ${openRooms().length}곳</span><h1 style="margin-top:12px">취향으로 들어가는 길목, 나들목</h1>
           <p>좋아하는 작가의 공간을 팔로우하고, 작업실 문이 열리는 날 직접 찾아가 보세요. 로그인 없이 모든 공간과 글을 둘러볼 수 있어요.</p>
           <div class="row" style="margin-top:16px"><a class="btn primary" href="search.html">작업실 둘러보기</a><a class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" href="about.html">콜렉터가 뭔가요?</a></div></section>
