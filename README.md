@@ -20,7 +20,7 @@
 ## 여는 방법
 
 1. 배포 사이트 https://nadeulmok-art.netlify.app 를 열거나, 내려받은 폴더의 **`index.html`** 을 더블클릭합니다. (크롬·엣지 권장)
-2. 시작 화면에서 **나들목 웹사이트** 또는 **작업실 산책 시연 데모**를 누릅니다.
+2. 시작 화면에서 **나들목 웹사이트** 또는 **나들목 데모**를 누릅니다.
 3. 모바일 화면은 창 폭을 좁히거나, 크롬에서 `F12` → 기기 모양 아이콘(`Ctrl+Shift+M`)을 누르면 볼 수 있습니다.
 
 - 설치나 서버가 필요 없습니다. 작가 사진만 인터넷(picsum.photos)에서 불러오므로, 인터넷이 없으면 사진 자리가 빈 칸으로 보입니다.
@@ -63,7 +63,7 @@ nadeulmok/
 │  ├─ db_schema.json       DB 구조 16개 테이블 (Supabase 기준)
 │  ├─ db_seed.json         시연 데이터 (공간 27, 회차 75, 글 50 …)
 │  └─ artists_data.json    가상 서울 화가 25명 원본
-├─ demo/index.html         작업실 산책 시연 데모 (한 파일)
+├─ demo/                  나들목 데모 (온라인 데모 사본, index.html + fonts/)
 ├─ supabase/migrations/0001_init.sql   DB 테이블 SQL 초안 (개발 시작용)
 ├─ docs/
 │  ├─ 00_기획요약.md        기획서 핵심과 링크
