@@ -242,7 +242,7 @@
       const upcoming = D.experience_slots.filter((s) => d(s.start_at) > NOW).sort((a, b) => d(a.start_at) - d(b.start_at)).slice(0, 4);
       const following = openRooms().filter((r) => isFollowing(r.id));
       $("main").innerHTML = `<div class="wrap">
-        <section class="hero"><svg class="roads" viewBox="0 0 300 220" fill="none" stroke-linecap="round" stroke-width="22"><path d="M0 170 C90 160 170 90 300 40" stroke="#FF5A36"/><path d="M20 20 C110 60 180 140 290 210" stroke="#FFB31A"/><path d="M150 0 V220" stroke="#246B4B"/><path d="M0 100 H300" stroke="#F9F6F1" stroke-width="10"/></svg>
+        <section class="hero"><img class="hobby" src="../assets/images/hobby-symbol-on-navy.svg" alt="" width="260" height="136">
           <span class="badge">서울 화가 작업실 ${openRooms().length}곳</span><h1 style="margin-top:12px">취향으로 들어가는 길목, 나들목</h1>
           <p>좋아하는 작가의 공간을 팔로우하고, 작업실 문이 열리는 날 직접 찾아가 보세요. 로그인 없이 모든 공간과 글을 둘러볼 수 있어요.</p>
           <div class="row" style="margin-top:16px"><a class="btn primary" href="search.html">작업실 둘러보기</a><a class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" href="about.html">콜렉터가 뭔가요?</a></div></section>
