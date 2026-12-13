@@ -13,7 +13,7 @@ create table users (
   created_at timestamptz default now()
 );
 
--- 방. 작가·장소·브랜드 하나가 방 하나
+-- 공간. 작가·장소·브랜드 하나가 공간 하나
 create table rooms (
   id text primary key,
   type text check (type in ('artist', 'place', 'brand')),
@@ -34,7 +34,7 @@ create table rooms (
   is_example boolean
 );
 
--- 방별 유료 등급. 콜렉터 하나 (메이트는 무료 기본 등급이라 행 없음)
+-- 공간별 유료 등급. 콜렉터 하나 (메이트는 무료 기본 등급이라 행 없음)
 create table tiers (
   id text primary key,
   room_id text not null references rooms(id),
@@ -68,7 +68,7 @@ create table subscriptions (
   billing_key_ref text
 );
 
--- 방 피드 게시물
+-- 공간 피드 게시물
 create table posts (
   id text primary key,
   room_id text not null references rooms(id),
@@ -229,8 +229,8 @@ alter table reports enable row level security;
 /* 접근 규칙 (db_schema.json access_rules)
  - 로그인 없이 rooms, posts, experiences, experience_slots, products를 읽을 수 있음 (비로그인도 메이트와 같은 보기 범위)
  - follows·likes·comments·bookings·subscriptions·orders 쓰기는 로그인 필요. 비로그인이 누르면 로그인 안내 시트 후 원래 행동을 이어서 처리
- - 콜렉터 혜택(early_open_at 이전 예약, visit_passes 사용, 우선 구매·입찰)은 그 방의 active 구독이 있을 때만
- - bookings.phone, experiences.address_private 는 본인과 방 운영자만 조회
+ - 콜렉터 혜택(early_open_at 이전 예약, visit_passes 사용, 우선 구매·입찰)은 그 공간의 active 구독이 있을 때만
+ - bookings.phone, experiences.address_private 는 본인과 공간 운영자만 조회
  - 체험 예약은 slot.status=open 이고 booked+headcount <= capacity 일 때만 확정 (트랜잭션)
  - 콜렉터 결제 7일 전 billing_notice 알림 필수 (전자상거래법 확인 필요)
 */
