@@ -67,7 +67,8 @@ nadeulmok/
 ├─ supabase/migrations/0001_init.sql   DB 테이블 SQL 초안 (개발 시작용)
 ├─ docs/
 │  ├─ 00_기획요약.md        기획서 핵심과 링크
-│  ├─ 취향커뮤니티_프로젝트_인수인계.md   서비스 컨셉 파일 (출발점)
+│  ├─ 서비스_컨셉.md       서비스 컨셉 파일 (출발점)
+│  ├─ 취향커뮤니티_프로젝트_인수인계.md   첫 인수인계 (업무 분장, 일정, DB, 확인 사항)
 │  ├─ team-dev/            팀원 시작 안내, 역할 분담, 저장소·배포 설정
 │  ├─ design-guide/        디자인 가이드 v1.0 (md 글 + index.html 보기)
 │  ├─ tutorial/            나들목 제작 과정 자습서 (index.html)
