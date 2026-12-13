@@ -63,7 +63,7 @@ nadeulmok/
 │  ├─ db_schema.json       DB 구조 16개 테이블 (Supabase 기준)
 │  ├─ db_seed.json         시연 데이터 (공간 27, 회차 75, 글 50 …)
 │  └─ artists_data.json    가상 서울 화가 25명 원본
-├─ demo/                  나들목 데모 (온라인 데모 사본, index.html + fonts/)
+├─ demo/                  나들목 데모 (최종 시연용 페이지 원본, 팀 작업)
 ├─ supabase/migrations/0001_init.sql   DB 테이블 SQL 초안 (개발 시작용)
 ├─ docs/
 │  ├─ 00_기획요약.md        기획서 핵심과 링크
