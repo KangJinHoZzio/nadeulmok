@@ -96,7 +96,7 @@
   }
 
   /* ───────── 공통 틀: 상단 바, 하단 탭, 바닥글 ───────── */
-  const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1A283C"/><path d="M4 28 C14 26 22 18 36 10" stroke="#FF5A36" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6 10 C16 14 24 24 34 32" stroke="#FFB31A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M20 4 V36" stroke="#246B4B" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="20" r="4.5" fill="#F9F6F1"/></svg>`;
+  const LOGO = `<svg viewBox="65.5 35.5 129 129" fill="none" aria-hidden="true"><path d="M 121.51 57.57 L 114.44 50.50 A 24 24 0 0 0 80.50 84.44 L 121.51 125.46" stroke="#FF5A36" stroke-width="16" fill="none"/><path d="M 138.49 142.43 L 145.56 149.50 A 24 24 0 0 0 179.50 115.56 L 138.49 74.54" stroke="#1A283C" stroke-width="16" fill="none"/><path d="M 104.54 91.51 L 145.56 50.50 A 24 24 0 0 1 179.50 84.44 L 172.43 91.51" stroke="#246B4B" stroke-width="16" fill="none"/><path d="M 155.46 108.49 L 114.44 149.50 A 24 24 0 0 1 80.50 115.56 L 87.57 108.49" stroke="#FFB31A" stroke-width="16" fill="none"/></svg>`;
   const ICON = {
     home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>`,
     search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>`,
