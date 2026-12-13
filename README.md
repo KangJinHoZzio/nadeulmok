@@ -58,7 +58,7 @@ nadeulmok/
 │  ├─ js/app.js            공통 기능과 화면별 그리기 (PAGES.홈 … PAGES.admin)
 │  ├─ js/data.js           data/db_seed.json 을 브라우저용으로 감싼 파일 (자동 생성)
 │  ├─ fonts/               나들목체 woff2·ttf, nadeulmok-sans.css, OFL.txt(라이선스)
-│  └─ images/              logo-mark.svg, bi-reference.png(BI 참고안)
+│  └─ images/              logo-mark.svg(BI 기본 심볼, 탭 아이콘), hobby-symbol-on-navy.svg, art/(시연용 그림, tools/make_art.py로 만듦), bi-reference.png(BI 참고안)
 ├─ data/
 │  ├─ db_schema.json       DB 구조 16개 테이블 (Supabase 기준)
 │  ├─ db_seed.json         시연 데이터 (공간 27, 회차 75, 글 50 …)
