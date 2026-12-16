@@ -117,10 +117,10 @@
   // 로고는 BI 기본 심볼 파일 하나만 씁니다 (탭 아이콘과 같은 파일, 디자인 가이드 4-10)
   const LOGO = `<img src="../assets/images/logo-mark.svg" alt="" width="30" height="30">`;
   const ICON = {
-    home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>`,
-    search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>`,
-    about: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>`,
-    my: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>`,
+    home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path class="fl" d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5.5h4V20"/></svg>`,  /* 하단 탭 아이콘: .fl 부분은 선택된 탭에서 연한 코랄로 채워짐 */
+    search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle class="fl" cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>`,
+    about: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="fl" d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1V19c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z"/><path d="M12 6.5V20M16.5 9.5h.01M16.5 12v3.5"/></svg>`,
+    my: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle class="fl" cx="12" cy="8" r="4"/><path class="fl" d="M4 21c1-4 4-6 8-6s7 2 8 6z"/></svg>`,
     /* 화면 안 아이콘: 선 아이콘 24 그리드, 선 2 (가이드 4-10) */
     heart: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`,
     comment: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>`,
@@ -128,6 +128,12 @@
     next: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`,
     close: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
   };
+  /* 상단 바 영상 버튼: assets/videos 의 영상을 유튜브풍·인스타풍 화면(video.html)으로 엽니다 */
+  const SOCIAL = [
+    ["video.html?ch=yt", "유튜브 영상", "yt", `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>`],
+    ["video.html?ch=ig", "인스타그램 영상", "ig", `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>`],
+  ];
+  const FEEDBACK_EMAIL = "nadeulmok@gmail.com"; /* 푸터 "의견 보내기" 메일 주소 */
   function renderChrome() {
     const page = document.body.dataset.page || "";
     const nav = [["index.html", "홈", "home"], ["search.html", "탐색", "search"], ["about.html", "나들목 소개", "about"], ["my.html", "MY", "my"]];
@@ -138,7 +144,7 @@
     top.innerHTML = `<div class="wrap">
       <a class="logo" href="index.html">${LOGO}<span>나들목</span></a>
       <nav class="topnav">${nav.map(([h, t, k]) => `<a href="${h}" class="${tabOn(k)}">${t}</a>`).join("")}</nav>
-      <div class="top-right">${loggedIn()
+      <div class="top-right">${SOCIAL.map(([href, label, k, svg]) => `<a href="${href}" aria-label="${label} 보기" title="${label}" class="social-btn social-${k}">${svg}</a>`).join("")}${loggedIn()
         ? `<a class="btn sm" href="my.html">${esc(S.user.nickname)}님</a>`
         : `<button class="btn sm" id="loginBtn">로그인</button>`}</div></div>`;
     const lb = $("#loginBtn"); if (lb) lb.onclick = () => openLoginSheet("나들목에 오신 걸 환영해요");
@@ -148,10 +154,16 @@
     $("#resetDemo").onclick = (e) => { e.preventDefault(); logout(); };
     let tab = $("#bottomtab");
     if (!tab) { tab = document.createElement("nav"); tab.id = "bottomtab"; tab.className = "bottomtab"; document.body.appendChild(tab); }
-    tab.innerHTML = nav.map(([h, t, k]) => `<a href="${h}" class="${tabOn(k)}">${ICON[k]}<span>${t.replace("나들목 ", "")}</span></a>`).join("");
+    tab.innerHTML = nav.map(([h, t, k]) => `<a href="${h}" class="${tabOn(k)}"${tabOn(k) ? ' aria-current="page"' : ""}>${ICON[k]}<span>${t.replace("나들목 ", "")}</span></a>`).join("");
     if (!$("footer.foot")) {
+      // 공통 푸터: 모든 site/ 화면 맨 아래 (모바일은 하단 탭 위). 의견 보내기 주소는 FEEDBACK_EMAIL 한 곳만 바꾸면 됩니다.
+      const mail = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("[나들목] 의견 보내기")}&body=${encodeURIComponent("보고 있던 화면: " + document.title + "\n\n의견:\n")}`;
       const f = document.createElement("footer"); f.className = "foot";
-      f.innerHTML = `<div class="wrap row between"><span>나들목 · 취향으로 들어가는 길목</span><span><a href="studio.html">운영자 스튜디오</a> · <a href="admin.html">관리자</a> · <a href="../index.html">폴더 시작 화면</a></span></div>`;
+      f.innerHTML = `<div class="wrap">
+        <div class="foot-top"><b class="foot-brand">나들목 · 취향으로 들어가는 길목</b>
+          <nav class="foot-links" aria-label="도움말과 정책"><a href="about.html">도움말</a><a href="${mail}">의견 보내기</a><a href="privacy.html"><b>개인정보처리방침</b></a><a href="terms.html">약관</a></nav></div>
+        <div class="foot-bottom"><nav class="foot-sub" aria-label="운영 화면"><a href="../index.html">폴더 시작 화면</a><a href="studio.html">운영자 스튜디오</a><a href="admin.html">관리자</a></nav>
+        <p class="foot-copy">© 2026 MBC 미디어 캠퍼스 AI 기반 데이터 저널리스트 양성 과정 2조</p></div></div>`;
       $("main").after(f);
     }
   }
@@ -257,6 +269,11 @@
     }); };
   }
   const backLink = (href, label) => `<a class="back" href="${href}">${ICON.back}<span>${esc(label)}</span></a>`;
+  // 개인정보처리방침·약관 화면 틀: 시연용 예시 문서임을 맨 위에 밝힘
+  const policyPage = (title, items) => ($("main").innerHTML = `<div class="wrap form"><h1 class="page-title">${esc(title)}</h1>
+      <p class="notice">시연용 예시 문서예요. 실제 서비스의 ${esc(title)}이 아니며, 내용은 수업 시연을 위해 만든 예시예요.</p>
+      ${items.map(([h, t], i) => `<section class="section"><h2>${i + 1}. ${esc(h)}</h2><p class="muted" style="margin:0">${esc(t)}</p></section>`).join("")}
+      <p class="small muted section">시행일 2026년 12월 28일 (시연 기준) · 궁금한 점은 아래 "의견 보내기"로 알려 주세요.</p></div>`);
   const notFound = (msg) => ($("main").innerHTML = `<div class="wrap empty"><h1>${esc(msg)}</h1><a class="btn" href="index.html">홈으로 가기</a></div>`);
   const needLoginView = (title) => {
     $("main").innerHTML = `<div class="wrap empty"><h1>${esc(title)}</h1><p>로그인하면 내 팔로우·구독·예약을 볼 수 있어요.</p><button class="btn primary" id="lgn">로그인하기</button></div>`;
@@ -365,7 +382,12 @@
         <div class="card pad" style="margin-top:var(--sp-4)"><h3>댓글 ${list.length}</h3>${list.map((c) => `<div class="comment ${c.h ? "host" : ""}"><b>${esc(c.n)}</b>${c.h ? ` <span class="badge green">작가</span>` : ""} <span class="muted small">${fmt(c.at, false)}</span><br>${esc(c.c)}</div>`).join("")}
         <form id="cf" class="row" style="margin-top:var(--sp-3)"><input class="in" id="ci" maxlength="500" aria-label="댓글" placeholder="${loggedIn() ? "따뜻한 한마디를 남겨 주세요" : "로그인하고 댓글 남기기"}" style="flex:1"><button class="btn dark">댓글 남기기</button></form></div></div>`;
       bindLikes();
-      $("#cf").onsubmit = (e) => { e.preventDefault(); const v = $("#ci").value.trim(); requireLogin("댓글을 남기려면 로그인해 주세요", () => { if (!v) return PAGES.post(); S.comments.push({ post_id: p.id, nickname: S.user.nickname, content: v, created_at: new Date().toISOString() }); save(); PAGES.post(); }); };
+      $("#cf").onsubmit = (e) => { e.preventDefault(); const v = $("#ci").value.trim(); requireLogin("댓글을 남기려면 로그인해 주세요", () => {
+        if (!v) return PAGES.post();
+        const check = window.NDM_MODERATE_COMMENT ? window.NDM_MODERATE_COMMENT(v) : { verdict: "pass" };
+        if (check.verdict === "block") return openSheet("댓글 등록 안내", `<h2>이 댓글은 등록되지 않았어요</h2><p class="muted small" style="margin-top:var(--sp-3)">사유: ${esc(check.reason || "욕설·비방으로 보이는 표현이 있어요.")}</p>`);
+        S.comments.push({ post_id: p.id, nickname: S.user.nickname, content: v, created_at: new Date().toISOString() }); save(); PAGES.post();
+      }); };
     },
 
     /* 서비스 소개 */
@@ -380,6 +402,22 @@
         <section class="section"><h2>약속</h2><ul><li>로그인 벽이 없어요. 행동할 때만 로그인해요.</li><li>해지는 결제와 같은 깊이에 있고, 해지해도 다음 결제일까지 혜택이 유지돼요.</li><li>정기결제 7일 전에 미리 알려 드려요.</li><li>작업실 정확한 주소와 연락처는 본인과 작가만 봐요.</li></ul></section>
         <a class="btn primary block" href="search.html">공간 둘러보기</a></div>`;
     },
+
+    /* 개인정보처리방침 · 약관 (푸터 링크, 시연용 예시 문서) */
+    privacy() { policyPage("개인정보처리방침", [
+      ["모으는 정보", "로그인할 때 닉네임과 이메일, 예약할 때 연락처와 방문 인원을 받아요."],
+      ["쓰는 곳", "팔로우·구독·예약 처리, 작업실 방문 안내, 정기결제 7일 전 알림에만 써요."],
+      ["보관 기간", "탈퇴하면 바로 지워요. 법으로 정한 결제 기록만 정해진 기간 동안 따로 보관해요."],
+      ["작가·공간에 알리는 정보", "예약이 확정되면 그 공간 운영자에게 닉네임과 방문 인원만 알려 드려요. 연락처는 방문 당일 안내에만 써요."],
+      ["내 정보 관리", "MY에서 언제든 내 정보를 보고 고치거나 탈퇴할 수 있어요."],
+    ]); },
+    terms() { policyPage("이용약관", [
+      ["등급", "메이트는 무료 회원이고, 로그인하지 않아도 메이트와 같은 화면을 볼 수 있어요. 콜렉터는 공간마다 월 19,000원으로 구독해요."],
+      ["콜렉터 혜택", "회차가 열리면 3일 먼저 예약, 분기 1회 작업실 무료 방문, 신작·경매 우선권을 드려요."],
+      ["결제와 해지", "정기결제 7일 전에 알려 드려요. 해지해도 다음 결제일까지 혜택이 유지돼요."],
+      ["작업실 방문", "주소는 예약이 확정된 뒤 알려 드려요. 작가의 작업 공간이니 안내에 따라 조용히 둘러봐 주세요."],
+      ["게시물과 댓글", "다른 사람을 불편하게 하는 글은 공간 운영자나 나들목이 가릴 수 있어요."],
+    ]); },
 
     /* 콜렉터 구독 · 결제 (M-03 / W-03) */
     subscribe() {
@@ -525,6 +563,7 @@
       const revenue = r.subscriber_count * t.price_monthly;
       const fee = Math.round(revenue * 0.10);
       const myPosts = S.posts.filter((p) => p.room_id === rid);
+      const myDrafts = (S.draftPosts || []).filter((d) => d.room_id === rid);
       $("main").innerHTML = `<div class="wrap"><div class="row between page-title"><div><span class="badge navy">운영자 스튜디오</span><h1 style="margin-top:var(--sp-2)">${esc(r.name)}의 공간</h1></div>
         <select class="in" id="rsel" aria-label="공간 고르기" style="width:auto">${openRooms().map((x) => `<option value="${x.id}" ${x.id === rid ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div>
         <div class="grid rooms section">${[["팔로워", r.follower_count.toLocaleString()], ["콜렉터", `${r.subscriber_count} / ${t.capacity}`], ["이번 달 구독 매출(예상)", won(revenue)], ["정산 예정(수수료 10% 제외)", won(revenue - fee)]].map(([k, v]) => `<div class="card pad kpi"><div class="label">${k}</div><div class="num">${v}</div></div>`).join("")}</div>
@@ -532,23 +571,80 @@
           <div class="row" style="margin-top:var(--sp-3)"><select class="in" id="pt" aria-label="글 종류" style="width:auto"><option value="photo">작업 이야기</option><option value="schedule">방문 일정</option></select><button class="btn primary" id="pp">글 올리기</button></div>
           ${myPosts.length ? `<p class="small muted" style="margin-top:var(--sp-3)">이 브라우저에서 올린 글 ${myPosts.length}개 · <a href="room.html?id=${rid}"><b>공간에서 보기</b></a></p>` : ""}</div>
           <div class="card pad"><h3>콜렉터 설정</h3><p class="small">월 ${won(t.price_monthly)} · 정원 ${t.capacity}명</p><ul class="benefits">${t.benefits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul><p class="small muted">가격은 서비스 공통(월 19,000원), 정원과 혜택 문구는 작가가 조정해요.</p></div></div>
+        <section class="section"><h2>자동완성으로 글 쓰기 (데모 · 관리자 승인 필요)</h2>
+          <div class="card pad"><textarea class="in" id="ac" aria-label="짧은 초안" placeholder="짧게 초안만 적어 주세요 (20자 이상)"></textarea>
+            <div class="row" style="margin-top:var(--sp-3)"><select class="in" id="act" aria-label="글 종류" style="width:auto"><option value="photo">작업 이야기</option><option value="schedule">방문 일정</option></select><button class="btn" id="acbtn">자동완성</button></div>
+            <p class="small muted" style="margin-top:var(--sp-2)">완성본은 바로 공개되지 않고, 관리자가 <a href="admin.html">관리자 화면</a>에서 승인해야 공개돼요.</p></div>
+          ${myDrafts.length ? `<div class="stack" style="margin-top:var(--sp-3)">${myDrafts.map((d) => `<div class="card pad">
+            <span class="badge ${d.status === "ai_pending" ? "" : "gray"}">${d.status === "ai_pending" ? "승인 대기" : "반려됨"}</span>
+            <p class="small muted" style="margin-top:var(--sp-2)">원문</p><p class="small">${esc(d.original_body)}</p>
+            <p class="small muted" style="margin-top:var(--sp-2)">완성본(AI)</p><p class="small">${esc(d.ai_body)}</p>
+            ${d.status === "rejected" ? `<p class="small" style="color:var(--coral-ink);margin-top:var(--sp-2)">반려 사유: ${esc(d.reject_reason || "")}</p>` : ""}
+          </div>`).join("")}</div>` : ""}</section>
         <section class="section"><h2>방문 회차</h2><div class="table-wrap"><table class="t"><tr><th>일시</th><th>예약</th><th>정가</th><th>콜렉터 오픈</th><th>일반 오픈</th></tr>
           ${sl.map((s) => `<tr><td>${fmt(s.start_at)}</td><td>${bookedCount(s)} / ${s.capacity}</td><td>${won(s.price)}</td><td>${fmt(s.early_open_at)}</td><td>${fmt(s.public_open_at)}</td></tr>`).join("")}</table></div>
           <p class="small muted">예약자 연락처와 작업실 주소는 운영자와 예약한 본인만 봐요.</p></section></div>`;
       $("#rsel").onchange = (e) => (location.href = `studio.html?id=${e.target.value}`);
       $("#pp").onclick = () => { const v = $("#pc").value.trim(); if (!v) return toast("내용을 적어 주세요"); S.posts.push({ id: "pl-" + Date.now(), room_id: rid, type: $("#pt").value, min_tier_level: 0, title: "", content: v, media: [], like_count: 0, comment_count: 0, created_at: NOW.toISOString() }); save(); toast("글을 올렸어요"); PAGES.studio(); };
+      $("#acbtn").onclick = () => {
+        const v = $("#ac").value.trim();
+        if (v.length < 20) return toast("조금 더 적어 주세요 (20자 이상)");
+        const check = window.NDM_MODERATE_COMMENT ? window.NDM_MODERATE_COMMENT(v) : { verdict: "pass" };
+        if (check.verdict === "block") return toast("욕설·비방이 있어 완성할 수 없어요");
+        const aiBody = window.NDM_MOCK_COMPLETE ? window.NDM_MOCK_COMPLETE(v, $("#act").value) : v;
+        S.draftPosts = S.draftPosts || [];
+        S.draftPosts.push({ id: "dp-" + Date.now(), room_id: rid, type: $("#act").value, original_body: v, ai_body: aiBody, status: "ai_pending", reject_reason: "", created_at: new Date().toISOString() });
+        save(); toast("자동완성 결과를 승인 대기열에 올렸어요"); PAGES.studio();
+      };
     },
 
     /* 관리자 */
     admin() {
+      if (!S.superAdmin) {
+        /* 데모용 슈퍼 어드민 로그인. 실제로는 서버에서 권한을 확인해야 합니다(화면에서만 막는 건 우회 가능). */
+        $("main").innerHTML = `<div class="wrap form" style="max-width:420px"><h1 class="page-title">관리자 로그인</h1>
+          <p class="small muted">데모용 아이디·비밀번호예요. 실서비스에서는 서버가 권한을 확인해요.</p>
+          <form id="af">
+            <label class="f" for="aid">아이디</label><input class="in" id="aid" autocomplete="off">
+            <label class="f" for="apw">비밀번호</label><input class="in" id="apw" type="password" autocomplete="off">
+            <button class="btn primary block" style="margin-top:var(--sp-4)">로그인</button>
+          </form></div>`;
+        $("#af").onsubmit = (e) => {
+          e.preventDefault();
+          if ($("#aid").value.trim() === "superadmin" && $("#apw").value === "01234") { S.superAdmin = true; save(); PAGES.admin(); }
+          else toast("아이디 또는 비밀번호가 올바르지 않아요");
+        };
+        return;
+      }
       const subsTotal = D.rooms.reduce((a, r) => a + (r.subscriber_count || 0), 0);
-      $("main").innerHTML = `<div class="wrap"><div class="page-title"><span class="badge navy">관리자</span><h1 style="margin-top:var(--sp-2)">나들목 관리</h1></div>
+      const pending = (S.draftPosts || []).filter((d) => d.status === "ai_pending");
+      $("main").innerHTML = `<div class="wrap"><div class="row between page-title"><div><span class="badge navy">관리자</span><h1 style="margin-top:var(--sp-2)">나들목 관리</h1></div><button class="btn sm" id="alogout">로그아웃</button></div>
         <div class="grid rooms section">${[["열린 공간", openRooms().length], ["준비 중인 공간", D.rooms.filter((r) => r.status === "coming_soon").length], ["전체 콜렉터(예시)", subsTotal], ["방문 회차", D.experience_slots.length]].map(([k, v]) => `<div class="card pad kpi"><div class="label">${k}</div><div class="num">${v}</div></div>`).join("")}</div>
+        <section class="section"><h2>자동완성 승인 대기 (데모)</h2>${pending.length ? pending.map((d) => `<div class="card pad" style="margin-bottom:var(--sp-3)">
+          <div class="row between"><b>${esc(room(d.room_id).name)}</b><span class="badge">승인 대기</span></div>
+          <p class="small muted" style="margin-top:var(--sp-2)">원문</p><p class="small">${esc(d.original_body)}</p>
+          <p class="small muted" style="margin-top:var(--sp-2)">완성본(AI)</p><p class="small">${esc(d.ai_body)}</p>
+          <div class="row" style="margin-top:var(--sp-3)"><button class="btn green sm" data-approve="${d.id}">승인</button><input class="in sm" data-reason="${d.id}" placeholder="반려 사유" style="flex:1"><button class="btn sm" data-reject="${d.id}">반려</button></div>
+        </div>`).join("") : `<p class="muted">승인 대기 중인 글이 없어요.</p>`}</section>
         <section class="section"><h2>공간 목록</h2><div class="table-wrap"><table class="t"><tr><th>공간</th><th>유형</th><th>분야·지역</th><th>팔로워</th><th>콜렉터</th><th>상태</th></tr>
           ${D.rooms.map((r) => `<tr><td><a href="room.html?id=${r.id}"><b>${esc(r.name)}</b></a></td><td>${{ artist: "작가", place: "장소", brand: "브랜드" }[r.type]}</td><td>${esc(r.category)} · ${esc(r.region)}</td><td>${r.follower_count}</td><td>${r.subscriber_count}</td><td><span class="badge ${r.status === "open" ? "green" : "gray"}">${r.status === "open" ? "운영 중" : "준비 중"}</span></td></tr>`).join("")}</table></div></section>
         <section class="section"><h2>결제 기록</h2><div class="table-wrap"><table class="t"><tr><th>번호</th><th>회원</th><th>대상</th><th>금액</th><th>결제 수단</th><th>상태</th></tr>
           ${D.payments.map((p) => `<tr><td>${esc(p.id)}</td><td>${esc(userName(p.user_id))}</td><td>${LABEL[p.target_type] || esc(p.target_type)}</td><td>${won(p.amount)}</td><td>${LABEL[p.provider] || esc(p.provider)}</td><td>${LABEL[p.status] || esc(p.status)}</td></tr>`).join("")}</table></div></section>
         <section class="section"><h2>신고</h2>${D.reports.length ? "" : `<p class="muted">들어온 신고가 없어요.</p>`}</section></div>`;
+      document.querySelectorAll("[data-approve]").forEach((b) => (b.onclick = () => {
+        const id = b.dataset.approve; const d = (S.draftPosts || []).find((x) => x.id === id); if (!d) return;
+        S.posts.push({ id: "pl-" + Date.now(), room_id: d.room_id, type: d.type, min_tier_level: 0, title: "", content: d.ai_body, media: [], like_count: 0, comment_count: 0, created_at: new Date().toISOString() });
+        S.draftPosts = S.draftPosts.filter((x) => x.id !== id);
+        save(); toast("승인하고 공개했어요"); PAGES.admin();
+      }));
+      document.querySelectorAll("[data-reject]").forEach((b) => (b.onclick = () => {
+        const id = b.dataset.reject; const reason = $(`[data-reason="${id}"]`).value.trim();
+        if (!reason) return toast("반려 사유를 입력해 주세요");
+        const d = (S.draftPosts || []).find((x) => x.id === id); if (!d) return;
+        d.status = "rejected"; d.reject_reason = reason;
+        save(); toast("반려했어요"); PAGES.admin();
+      }));
+      $("#alogout").onclick = () => { S.superAdmin = false; save(); PAGES.admin(); };
     },
   };
 

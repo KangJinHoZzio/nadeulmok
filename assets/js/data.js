@@ -350,7 +350,7 @@ window.NDM_DATA = {
 "나이프"
 ],
 "profile_image_url": "../assets/images/art/artist1.svg",
-"cover_image_url": "../assets/images/art/studio1.svg",
+"cover_image_url": "../assets/images/art/pilot-a01-studio.jpg",
 "follower_count": 371,
 "subscriber_count": 28,
 "modules": [
@@ -378,7 +378,7 @@ window.NDM_DATA = {
 "한지"
 ],
 "profile_image_url": "../assets/images/art/artist2.svg",
-"cover_image_url": "../assets/images/art/studio2.svg",
+"cover_image_url": "../assets/images/art/pilot-a02-studio.jpg",
 "follower_count": 610,
 "subscriber_count": 17,
 "modules": [
@@ -406,7 +406,7 @@ window.NDM_DATA = {
 "연작"
 ],
 "profile_image_url": "../assets/images/art/artist3.svg",
-"cover_image_url": "../assets/images/art/studio3.svg",
+"cover_image_url": "../assets/images/art/pilot-a03-studio.jpg",
 "follower_count": 755,
 "subscriber_count": 19,
 "modules": [
@@ -433,8 +433,8 @@ window.NDM_DATA = {
 "대형",
 "리듬"
 ],
-"profile_image_url": "../assets/images/art/artist4.svg",
-"cover_image_url": "../assets/images/art/studio4.svg",
+"profile_image_url": "../assets/images/art/profile-a04.jpg",
+"cover_image_url": "../assets/images/art/space-a04-studio.jpg",
 "follower_count": 856,
 "subscriber_count": 22,
 "modules": [
@@ -461,8 +461,8 @@ window.NDM_DATA = {
 "한강",
 "산책"
 ],
-"profile_image_url": "../assets/images/art/artist5.svg",
-"cover_image_url": "../assets/images/art/studio5.svg",
+"profile_image_url": "../assets/images/art/profile-a05.jpg",
+"cover_image_url": "../assets/images/art/space-a05-studio.jpg",
 "follower_count": 447,
 "subscriber_count": 11,
 "modules": [
@@ -489,8 +489,8 @@ window.NDM_DATA = {
 "한정판",
 "공방"
 ],
-"profile_image_url": "../assets/images/art/artist6.svg",
-"cover_image_url": "../assets/images/art/studio6.svg",
+"profile_image_url": "../assets/images/art/profile-a06.jpg",
+"cover_image_url": "../assets/images/art/space-a06-studio.jpg",
 "follower_count": 309,
 "subscriber_count": 12,
 "modules": [
@@ -517,8 +517,8 @@ window.NDM_DATA = {
 "전통",
 "책거리"
 ],
-"profile_image_url": "../assets/images/art/artist7.svg",
-"cover_image_url": "../assets/images/art/studio7.svg",
+"profile_image_url": "../assets/images/art/profile-a07.jpg",
+"cover_image_url": "../assets/images/art/space-a07-studio.jpg",
 "follower_count": 388,
 "subscriber_count": 30,
 "modules": [
@@ -545,8 +545,8 @@ window.NDM_DATA = {
 "목탄",
 "드로잉"
 ],
-"profile_image_url": "../assets/images/art/artist8.svg",
-"cover_image_url": "../assets/images/art/studio8.svg",
+"profile_image_url": "../assets/images/art/profile-a08.jpg",
+"cover_image_url": "../assets/images/art/space-a08-studio.jpg",
 "follower_count": 539,
 "subscriber_count": 30,
 "modules": [
@@ -573,8 +573,8 @@ window.NDM_DATA = {
 "재활용",
 "질감"
 ],
-"profile_image_url": "../assets/images/art/artist9.svg",
-"cover_image_url": "../assets/images/art/studio9.svg",
+"profile_image_url": "../assets/images/art/profile-a09.jpg",
+"cover_image_url": "../assets/images/art/space-a09-studio.jpg",
 "follower_count": 594,
 "subscriber_count": 14,
 "modules": [
@@ -601,8 +601,8 @@ window.NDM_DATA = {
 "한옥",
 "고전기법"
 ],
-"profile_image_url": "../assets/images/art/artist10.svg",
-"cover_image_url": "../assets/images/art/studio10.svg",
+"profile_image_url": "../assets/images/art/profile-a10.jpg",
+"cover_image_url": "../assets/images/art/space-a10-studio.jpg",
 "follower_count": 265,
 "subscriber_count": 30,
 "modules": [
@@ -629,8 +629,8 @@ window.NDM_DATA = {
 "과슈",
 "포스터"
 ],
-"profile_image_url": "../assets/images/art/artist11.svg",
-"cover_image_url": "../assets/images/art/studio11.svg",
+"profile_image_url": "../assets/images/art/profile-a11.jpg",
+"cover_image_url": "../assets/images/art/space-a11-studio.jpg",
 "follower_count": 214,
 "subscriber_count": 30,
 "modules": [
@@ -657,8 +657,8 @@ window.NDM_DATA = {
 "풍경",
 "매일"
 ],
-"profile_image_url": "../assets/images/art/artist12.svg",
-"cover_image_url": "../assets/images/art/studio12.svg",
+"profile_image_url": "../assets/images/art/profile-a12.jpg",
+"cover_image_url": "../assets/images/art/space-a12-studio.jpg",
 "follower_count": 597,
 "subscriber_count": 11,
 "modules": [
@@ -685,8 +685,8 @@ window.NDM_DATA = {
 "미니멀",
 "레이어"
 ],
-"profile_image_url": "../assets/images/art/artist13.svg",
-"cover_image_url": "../assets/images/art/studio13.svg",
+"profile_image_url": "../assets/images/art/profile-a13.jpg",
+"cover_image_url": "../assets/images/art/space-a13-studio.jpg",
 "follower_count": 83,
 "subscriber_count": 30,
 "modules": [
@@ -713,8 +713,8 @@ window.NDM_DATA = {
 "채색",
 "붓"
 ],
-"profile_image_url": "../assets/images/art/artist14.svg",
-"cover_image_url": "../assets/images/art/studio14.svg",
+"profile_image_url": "../assets/images/art/profile-a14.jpg",
+"cover_image_url": "../assets/images/art/space-a14-studio.jpg",
 "follower_count": 727,
 "subscriber_count": 21,
 "modules": [
@@ -741,8 +741,8 @@ window.NDM_DATA = {
 "고양이",
 "동네"
 ],
-"profile_image_url": "../assets/images/art/artist15.svg",
-"cover_image_url": "../assets/images/art/studio15.svg",
+"profile_image_url": "../assets/images/art/profile-a15.jpg",
+"cover_image_url": "../assets/images/art/space-a15-studio.jpg",
 "follower_count": 366,
 "subscriber_count": 10,
 "modules": [
@@ -769,8 +769,8 @@ window.NDM_DATA = {
 "다양성",
 "대화"
 ],
-"profile_image_url": "../assets/images/art/artist16.svg",
-"cover_image_url": "../assets/images/art/studio16.svg",
+"profile_image_url": "../assets/images/art/profile-a16.jpg",
+"cover_image_url": "../assets/images/art/space-a16-studio.jpg",
 "follower_count": 316,
 "subscriber_count": 13,
 "modules": [
@@ -797,8 +797,8 @@ window.NDM_DATA = {
 "펜",
 "한옥"
 ],
-"profile_image_url": "../assets/images/art/artist17.svg",
-"cover_image_url": "../assets/images/art/studio17.svg",
+"profile_image_url": "../assets/images/art/profile-a17.jpg",
+"cover_image_url": "../assets/images/art/space-a17-studio.jpg",
 "follower_count": 504,
 "subscriber_count": 30,
 "modules": [
@@ -825,8 +825,8 @@ window.NDM_DATA = {
 "포스터",
 "체험"
 ],
-"profile_image_url": "../assets/images/art/artist18.svg",
-"cover_image_url": "../assets/images/art/studio18.svg",
+"profile_image_url": "../assets/images/art/profile-a18.jpg",
+"cover_image_url": "../assets/images/art/space-a18-studio.jpg",
 "follower_count": 296,
 "subscriber_count": 30,
 "modules": [
@@ -853,8 +853,8 @@ window.NDM_DATA = {
 "천장고",
 "장기작업"
 ],
-"profile_image_url": "../assets/images/art/artist19.svg",
-"cover_image_url": "../assets/images/art/studio19.svg",
+"profile_image_url": "../assets/images/art/profile-a19.jpg",
+"cover_image_url": "../assets/images/art/space-a19-studio.jpg",
 "follower_count": 54,
 "subscriber_count": 12,
 "modules": [
@@ -881,8 +881,8 @@ window.NDM_DATA = {
 "세밀화",
 "전통재료"
 ],
-"profile_image_url": "../assets/images/art/artist20.svg",
-"cover_image_url": "../assets/images/art/studio20.svg",
+"profile_image_url": "../assets/images/art/profile-a20.jpg",
+"cover_image_url": "../assets/images/art/space-a20-studio.jpg",
 "follower_count": 356,
 "subscriber_count": 23,
 "modules": [
@@ -909,8 +909,8 @@ window.NDM_DATA = {
 "시장",
 "간판"
 ],
-"profile_image_url": "../assets/images/art/artist21.svg",
-"cover_image_url": "../assets/images/art/studio21.svg",
+"profile_image_url": "../assets/images/art/profile-a21.jpg",
+"cover_image_url": "../assets/images/art/space-a21-studio.jpg",
 "follower_count": 126,
 "subscriber_count": 13,
 "modules": [
@@ -937,8 +937,8 @@ window.NDM_DATA = {
 "프린트",
 "과정공개"
 ],
-"profile_image_url": "../assets/images/art/artist22.svg",
-"cover_image_url": "../assets/images/art/studio22.svg",
+"profile_image_url": "../assets/images/art/profile-a22.jpg",
+"cover_image_url": "../assets/images/art/space-a22-studio.jpg",
 "follower_count": 611,
 "subscriber_count": 30,
 "modules": [
@@ -965,8 +965,8 @@ window.NDM_DATA = {
 "보태니컬",
 "관찰"
 ],
-"profile_image_url": "../assets/images/art/artist23.svg",
-"cover_image_url": "../assets/images/art/studio23.svg",
+"profile_image_url": "../assets/images/art/profile-a23.jpg",
+"cover_image_url": "../assets/images/art/space-a23-studio.jpg",
 "follower_count": 530,
 "subscriber_count": 30,
 "modules": [
@@ -993,8 +993,8 @@ window.NDM_DATA = {
 "가마",
 "생활그림"
 ],
-"profile_image_url": "../assets/images/art/artist24.svg",
-"cover_image_url": "../assets/images/art/studio24.svg",
+"profile_image_url": "../assets/images/art/profile-a24.jpg",
+"cover_image_url": "../assets/images/art/space-a24-studio.jpg",
 "follower_count": 517,
 "subscriber_count": 11,
 "modules": [
@@ -1021,8 +1021,8 @@ window.NDM_DATA = {
 "밤",
 "어둠"
 ],
-"profile_image_url": "../assets/images/art/artist25.svg",
-"cover_image_url": "../assets/images/art/studio25.svg",
+"profile_image_url": "../assets/images/art/profile-a25.jpg",
+"cover_image_url": "../assets/images/art/space-a25-studio.jpg",
 "follower_count": 549,
 "subscriber_count": 30,
 "modules": [
@@ -1668,11 +1668,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work1a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work1b.svg"
+"url": "../assets/images/art/pilot-a01-art.jpg"
 }
 ],
 "like_count": 75,
@@ -1689,7 +1685,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio1.svg"
+"url": "../assets/images/art/pilot-a01-studio.jpg"
 }
 ],
 "like_count": 18,
@@ -1706,11 +1702,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work2a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work2b.svg"
+"url": "../assets/images/art/pilot-a02-art.jpg"
 }
 ],
 "like_count": 31,
@@ -1727,7 +1719,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio2.svg"
+"url": "../assets/images/art/pilot-a02-studio.jpg"
 }
 ],
 "like_count": 77,
@@ -1744,11 +1736,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work3a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work3b.svg"
+"url": "../assets/images/art/pilot-a03-art.jpg"
 }
 ],
 "like_count": 10,
@@ -1765,7 +1753,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio3.svg"
+"url": "../assets/images/art/pilot-a03-studio.jpg"
 }
 ],
 "like_count": 76,
@@ -1782,11 +1770,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work4a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work4b.svg"
+"url": "../assets/images/art/space-a04-art.jpg"
 }
 ],
 "like_count": 77,
@@ -1803,7 +1787,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio4.svg"
+"url": "../assets/images/art/space-a04-studio.jpg"
 }
 ],
 "like_count": 53,
@@ -1820,11 +1804,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work5a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work5b.svg"
+"url": "../assets/images/art/space-a05-art.jpg"
 }
 ],
 "like_count": 9,
@@ -1841,7 +1821,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio5.svg"
+"url": "../assets/images/art/space-a05-studio.jpg"
 }
 ],
 "like_count": 31,
@@ -1858,11 +1838,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work6a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work6b.svg"
+"url": "../assets/images/art/space-a06-art.jpg"
 }
 ],
 "like_count": 8,
@@ -1879,7 +1855,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio6.svg"
+"url": "../assets/images/art/space-a06-studio.jpg"
 }
 ],
 "like_count": 74,
@@ -1896,11 +1872,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work7a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work7b.svg"
+"url": "../assets/images/art/space-a07-art.jpg"
 }
 ],
 "like_count": 20,
@@ -1917,7 +1889,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio7.svg"
+"url": "../assets/images/art/space-a07-studio.jpg"
 }
 ],
 "like_count": 40,
@@ -1934,11 +1906,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work8a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work8b.svg"
+"url": "../assets/images/art/space-a08-art.jpg"
 }
 ],
 "like_count": 56,
@@ -1955,7 +1923,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio8.svg"
+"url": "../assets/images/art/space-a08-studio.jpg"
 }
 ],
 "like_count": 21,
@@ -1972,11 +1940,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work9a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work9b.svg"
+"url": "../assets/images/art/space-a09-art.jpg"
 }
 ],
 "like_count": 72,
@@ -1993,7 +1957,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio9.svg"
+"url": "../assets/images/art/space-a09-studio.jpg"
 }
 ],
 "like_count": 18,
@@ -2010,11 +1974,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work10a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work10b.svg"
+"url": "../assets/images/art/space-a10-art.jpg"
 }
 ],
 "like_count": 76,
@@ -2031,7 +1991,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio10.svg"
+"url": "../assets/images/art/space-a10-studio.jpg"
 }
 ],
 "like_count": 42,
@@ -2048,11 +2008,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work11a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work11b.svg"
+"url": "../assets/images/art/space-a11-art.jpg"
 }
 ],
 "like_count": 74,
@@ -2069,7 +2025,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio11.svg"
+"url": "../assets/images/art/space-a11-studio.jpg"
 }
 ],
 "like_count": 26,
@@ -2086,11 +2042,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work12a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work12b.svg"
+"url": "../assets/images/art/space-a12-art.jpg"
 }
 ],
 "like_count": 16,
@@ -2107,7 +2059,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio12.svg"
+"url": "../assets/images/art/space-a12-studio.jpg"
 }
 ],
 "like_count": 77,
@@ -2124,11 +2076,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work13a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work13b.svg"
+"url": "../assets/images/art/space-a13-art.jpg"
 }
 ],
 "like_count": 76,
@@ -2145,7 +2093,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio13.svg"
+"url": "../assets/images/art/space-a13-studio.jpg"
 }
 ],
 "like_count": 27,
@@ -2162,11 +2110,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work14a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work14b.svg"
+"url": "../assets/images/art/space-a14-art.jpg"
 }
 ],
 "like_count": 50,
@@ -2183,7 +2127,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio14.svg"
+"url": "../assets/images/art/space-a14-studio.jpg"
 }
 ],
 "like_count": 15,
@@ -2200,11 +2144,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work15a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work15b.svg"
+"url": "../assets/images/art/space-a15-art.jpg"
 }
 ],
 "like_count": 73,
@@ -2221,7 +2161,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio15.svg"
+"url": "../assets/images/art/space-a15-studio.jpg"
 }
 ],
 "like_count": 11,
@@ -2238,11 +2178,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work16a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work16b.svg"
+"url": "../assets/images/art/space-a16-art.jpg"
 }
 ],
 "like_count": 75,
@@ -2259,7 +2195,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio16.svg"
+"url": "../assets/images/art/space-a16-studio.jpg"
 }
 ],
 "like_count": 10,
@@ -2276,11 +2212,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work17a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work17b.svg"
+"url": "../assets/images/art/space-a17-art.jpg"
 }
 ],
 "like_count": 29,
@@ -2297,7 +2229,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio17.svg"
+"url": "../assets/images/art/space-a17-studio.jpg"
 }
 ],
 "like_count": 66,
@@ -2314,11 +2246,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work18a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work18b.svg"
+"url": "../assets/images/art/space-a18-art.jpg"
 }
 ],
 "like_count": 71,
@@ -2335,7 +2263,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio18.svg"
+"url": "../assets/images/art/space-a18-studio.jpg"
 }
 ],
 "like_count": 57,
@@ -2352,11 +2280,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work19a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work19b.svg"
+"url": "../assets/images/art/space-a19-art.jpg"
 }
 ],
 "like_count": 43,
@@ -2373,7 +2297,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio19.svg"
+"url": "../assets/images/art/space-a19-studio.jpg"
 }
 ],
 "like_count": 62,
@@ -2390,11 +2314,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work20a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work20b.svg"
+"url": "../assets/images/art/space-a20-art.jpg"
 }
 ],
 "like_count": 77,
@@ -2411,7 +2331,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio20.svg"
+"url": "../assets/images/art/space-a20-studio.jpg"
 }
 ],
 "like_count": 61,
@@ -2428,11 +2348,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work21a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work21b.svg"
+"url": "../assets/images/art/space-a21-art.jpg"
 }
 ],
 "like_count": 49,
@@ -2449,7 +2365,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio21.svg"
+"url": "../assets/images/art/space-a21-studio.jpg"
 }
 ],
 "like_count": 41,
@@ -2466,11 +2382,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work22a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work22b.svg"
+"url": "../assets/images/art/space-a22-art.jpg"
 }
 ],
 "like_count": 34,
@@ -2487,7 +2399,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio22.svg"
+"url": "../assets/images/art/space-a22-studio.jpg"
 }
 ],
 "like_count": 26,
@@ -2504,11 +2416,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work23a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work23b.svg"
+"url": "../assets/images/art/space-a23-art.jpg"
 }
 ],
 "like_count": 34,
@@ -2525,7 +2433,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio23.svg"
+"url": "../assets/images/art/space-a23-studio.jpg"
 }
 ],
 "like_count": 13,
@@ -2542,11 +2450,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work24a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work24b.svg"
+"url": "../assets/images/art/space-a24-art.jpg"
 }
 ],
 "like_count": 76,
@@ -2563,7 +2467,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio24.svg"
+"url": "../assets/images/art/space-a24-studio.jpg"
 }
 ],
 "like_count": 41,
@@ -2580,11 +2484,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/work25a.svg"
-},
-{
-"kind": "image",
-"url": "../assets/images/art/work25b.svg"
+"url": "../assets/images/art/space-a25-art.jpg"
 }
 ],
 "like_count": 70,
@@ -2601,7 +2501,7 @@ window.NDM_DATA = {
 "media": [
 {
 "kind": "image",
-"url": "../assets/images/art/studio25.svg"
+"url": "../assets/images/art/space-a25-studio.jpg"
 }
 ],
 "like_count": 66,

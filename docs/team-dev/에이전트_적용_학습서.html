@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나들목 에이전트 적용 학습서</title>
+<meta name="claude:search" content="나들목 데모에 .claude/agents 에이전트 3종(첫 방문 대시보드, 댓글 욕설·비방 차단, 글 자동완성+관리자 승인)을 실제로 적용하고, 이미지를 브랜드 컨셉으로 다시 그리고, 팝업 디자인을 다듬은 하루치 작업을 실제 프롬프트와 함께 정리한 팀 공유용 학습서입니다.">
+<link rel="icon" href="../../assets/images/logo-mark.svg">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F9F6F1,#101824);
+  --ink2:light-dark(#1A283C,#EEF0F3);
+  --sub:light-dark(#5E6877,#AEB6C2);
+  --card2:light-dark(#FFFFFF,#18243A);
+  --soft:light-dark(#F1EDE6,#1F2D45);
+  --ln:light-dark(rgba(26,40,60,.12),rgba(255,255,255,.12));
+  --acc:light-dark(#C23A1A,#FF8A6E);
+  --ok:light-dark(#246B4B,#7FD1A8);
+  --warn:light-dark(#8A5A00,#FFCB66);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink2);font:16px/1.65 var(--font,"Nadeulmok Sans","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif);overflow-x:clip;word-break:keep-all}
+img{max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{line-height:1.2;margin:0}
+p{margin:0 0 12px}
+.w{max-width:1180px;margin:0 auto;padding:0 max(20px,4vw)}
+code{font-size:14px;background:var(--soft);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+.hero{background:#1A283C;color:#fff;padding:56px 0 40px}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:20px;color:rgba(255,255,255,.85)}
+.brand img{width:36px;height:36px}
+.hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.1;font-weight:800;margin-bottom:16px}
+.hero p{color:rgba(255,255,255,.82);font-size:17px;max-width:540px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:15px;color:rgba(255,255,255,.75)}
+.facts b{color:#fff;font-size:22px;display:block;line-height:1.1}
+.road{width:100%;height:auto;display:block}
+.road a{cursor:pointer}
+.road text{font-family:inherit}
+.road a:hover circle,.road a:focus circle{stroke:#fff;stroke-width:4}
+
+.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.toc .w{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.toc a{flex:none;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;font-size:14px;color:var(--sub);text-decoration:none;font-weight:500}
+.toc a:hover{background:var(--card2);color:var(--ink2)}
+.toc a i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.toc a.done{color:var(--ok)}
+
+.intro{padding-top:48px;padding-bottom:8px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.how div{background:var(--card2);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(26,40,60,.06)}
+.how b{display:block;font-size:17px;margin-bottom:4px}
+.how p{color:var(--sub);font-size:15px;margin:0}
+.habits{counter-reset:h;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 0;padding:0;list-style:none}
+.habits li{background:var(--soft);border-radius:14px;padding:16px;font-size:15px}
+.habits li b{display:block;font-size:16px;margin-bottom:4px}
+.sec{padding-top:64px;padding-bottom:8px;border-top:1px solid var(--ln);margin-top:48px}
+.kick{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--sub);margin-bottom:10px;flex-wrap:wrap}
+.kick i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.sec h2{font-size:clamp(24px,3.2vw,34px);font-weight:800;margin-bottom:12px}
+.lead{font-size:17px;color:var(--sub);max-width:780px;margin-bottom:28px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--card2);border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(26,40,60,.06);margin-bottom:20px}
+.card h3{font-size:19px;font-weight:800;margin-bottom:10px}
+.card ul,.card ol{margin:0;padding-left:20px}
+.card li{margin-bottom:6px}
+.note{font-size:14px;color:var(--sub)}
+
+.talk{margin:0 0 16px}
+.talk .q{background:#1A283C;color:#fff;border-radius:14px 14px 14px 4px;padding:14px 16px;position:relative}
+.talk .q .who{font-size:13px;color:#FFB31A;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.talk .q pre{margin:0;white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.talk .a{background:var(--card2);border:1px solid var(--ln);border-radius:4px 14px 14px 14px;padding:12px 16px;margin:8px 0 0 24px;font-size:15px}
+.talk .a b.who{display:block;font-size:13px;color:var(--ok);margin-bottom:4px}
+.copy{font:inherit;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;min-height:32px;padding:0 12px;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.22)}
+
+.learn{background:light-dark(#E2F0E8,#15372A);border-radius:14px;padding:20px 22px;margin-bottom:20px}
+.learn h3{font-size:17px;color:var(--ok);margin-bottom:8px}
+.learn ul{margin:0;padding-left:20px}
+.hold{border:2px dashed light-dark(#C9B79C,#5B4A2F);border-radius:14px;padding:20px 22px;margin-bottom:20px;background:light-dark(#F1EDE6,#241C12)}
+.hold h3{font-size:17px;color:var(--warn);margin-bottom:8px}
+.hold ul{margin:0;padding-left:20px}
+.try{border:2px dashed light-dark(#FFB31A,#8A5A00);border-radius:14px;padding:20px 22px;margin-bottom:20px;background:light-dark(#FFF8E6,#2A2312)}
+.try h3{font-size:17px;color:var(--warn);margin-bottom:8px}
+.try ol{margin:0 0 8px;padding-left:20px}
+.try li{margin-bottom:6px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#246B4B}
+
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px;padding:0;list-style:none}
+.flow li{flex:1 1 150px;background:var(--card2);border-radius:12px;padding:12px 14px;font-size:15px;border-top:4px solid var(--c,#1A283C)}
+.flow li b{display:block;font-size:16px}
+.flow li span{color:var(--sub);font-size:14px}
+
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card2);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--soft);font-size:14px}
+tr:last-child td{border-bottom:0}
+.tw{margin-bottom:20px}
+
+.shots{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.shots div{flex:1 1 120px;border-radius:12px;padding:14px;text-align:center;font-weight:800}
+.shots span{display:block;font-weight:500;font-size:13px;margin-top:4px}
+
+.notice{background:var(--card2);border-radius:14px;border:1px solid var(--ln);padding:20px;white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.7;margin:0}
+.btn{font:inherit;font-weight:800;font-size:15px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#FF5A36;color:#fff;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 20px}
+
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.links a{display:block;background:var(--card2);border-radius:12px;padding:14px 16px;text-decoration:none;min-height:44px;box-shadow:0 2px 10px rgba(26,40,60,.05)}
+.links a b{display:block}
+.links a span{font-size:14px;color:var(--sub)}
+footer{background:#1A283C;color:rgba(255,255,255,.75);padding:40px 0;margin-top:64px;font-size:14px}
+footer b{color:#fff}
+
+@media (max-width:860px){
+  .hero{padding:36px 0 28px}
+  .hero .w,.grid2{grid-template-columns:1fr}
+  .how,.links{grid-template-columns:1fr}
+  .habits{grid-template-columns:1fr}
+  .talk .a{margin-left:12px}
+}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.7em;white-space:normal;font-weight:700;color:var(--sub)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="w">
+    <div>
+      <div class="brand"><img src="../../assets/images/logo-mark.svg" alt="">나들목 팀 자습서</div>
+      <h1>오늘, <code style="background:rgba(255,255,255,.12);color:#fff">.claude/agents</code> 에이전트 3개를 실제 화면에 붙였어요</h1>
+      <p>Zio가 Claude와 대화하며 첫 방문 대시보드, 댓글 욕설·비방 차단, 글 자동완성+관리자 승인 에이전트를 하나씩 데모에 적용하고, 이미지를 나들목 컨셉으로 다시 그리고, 팝업 디자인까지 다듬은 하루 작업을 실제로 보낸 말과 함께 정리했어요. 같은 방식으로 다른 화면에도 에이전트를 적용해 보고 싶을 때 참고하세요.</p>
+      <div class="facts">
+        <span><b>5개</b>장(작업 단위)</span>
+        <span><b>3개</b>.claude/agents 스펙 적용</span>
+        <span><b>107개</b>이미지 다시 그림</span>
+        <span><b>2026-12-15</b>작업한 날</span>
+      </div>
+    </div>
+    <svg class="road" viewBox="0 0 640 300" role="img" aria-label="자습서 5개 장을 잇는 길 그림">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22344D"/><stop offset="1" stop-color="#1A283C"/></linearGradient></defs>
+      <rect width="640" height="300" rx="22" fill="url(#sky)"/>
+      <ellipse cx="520" cy="250" rx="190" ry="50" fill="#4BA294" opacity=".16"/>
+      <path d="M40 240 C 160 240, 160 160, 280 160 S 430 190, 520 130 S 480 60, 340 70" fill="none" stroke="#0F1A29" stroke-width="40" stroke-linecap="round"/>
+      <path d="M40 240 C 160 240, 160 160, 280 160 S 430 190, 520 130 S 480 60, 340 70" fill="none" stroke="#F9F6F1" stroke-width="3" stroke-dasharray="14 12" opacity=".55"/>
+      <g id="stops"></g>
+    </svg>
+  </div>
+</header>
+
+<nav class="toc" aria-label="장 바로가기"><div class="w" id="toc"></div></nav>
+
+<main>
+<section class="intro w" id="start">
+  <h2 style="font-size:26px;font-weight:800;margin-bottom:10px">이 학습서 쓰는 법</h2>
+  <p class="lead" style="margin-bottom:8px">장마다 "실제로 보낸 말"과 "Claude가 한 일"을 짝지어 뒀어요. 내가 다른 화면에 비슷한 걸 적용하고 싶으면, 그 장의 프롬프트를 복사해 내 화면 이름만 바꿔 보내면 돼요.</p>
+  <div class="how">
+    <div><b>스펙부터</b><code>.claude/agents/*.md</code>에 미리 적어 둔 작업 지침을 Claude에게 가리켜요.</div>
+    <div><b>범위를 자름</b>"서버·DB·AI는 나중에, 지금은 화면에서 보이는 것만"처럼 데모 범위를 먼저 정해요.</div>
+    <div><b>항상 확인</b>브라우저로 직접 눌러 보고, 콘솔에 빨간 오류가 없는지 본 다음에야 끝냈다고 해요.</div>
+    <div><b>보류는 적어 둠</b>지금 안 만든 서버·DB·AI 부분은 장마다 점선 상자로 남겨 둬요.</div>
+  </div>
+
+  <h3 style="font-size:19px;margin-top:32px">오늘 쓴 공통 패턴: "데모만 먼저, 진짜 연동은 나중에"</h3>
+  <ol class="habits">
+    <li><b>화면에서 보이는 것만</b>localStorage(이 브라우저에만 저장되는 값)로 동작을 보여 줬어요. 실제 Supabase DB·서버 함수는 아직 없어요.</li>
+    <li><b>"AI"도 지금은 흉내만</b>자동완성·욕설 판정 1단계는 진짜 Claude API를 부르지 않고, 코드 안에 정해 둔 규칙으로만 동작해요.</li>
+    <li><b>Zio에게 바로 안 넘김</b>진짜 서버·DB·API 연동은 "지금은 Claude 에이전트가 나중에 처리" 하기로 했고, 아직 Zio님 작업 목록에 올리지 않았어요.</li>
+  </ol>
+</section>
+
+<!-- 1장 -->
+<section class="sec w" id="ch1">
+  <div class="kick"><i style="background:#FF5A36"></i>1장 · <code>.claude/agents/first-visit-dashboard.md</code></div>
+  <h2>첫 방문 대시보드: "지난 방문 이후 무슨 일이 있었나"를 팝업으로</h2>
+  <p class="lead">홈 화면(<code>site/index.html</code>)을 열면, 마지막으로 보고 간 뒤 생긴 새 글·새 좋아요·새 구독자 수를 팝업으로 보여 주는 기능이에요.</p>
+
+  <div class="grid2">
+    <div>
+      <div class="talk"><div class="q"><div class="who">Zio가 보낸 말 <button class="copy" type="button">복사</button></div><pre>site/ 폴더 아래 index.html이 열리면 에이전트 .claude/agents/first-visit-dashboard.md 가 실행되게 해줘</pre></div>
+      <div class="a"><b class="who">Claude가 한 일</b>스펙 문서를 읽고, <code>assets/js/first-visit-dashboard.js</code>를 새로 만들어 <code>index.html</code>에 연결했어요. Supabase 설정이 아직 없어서, 이 브라우저(localStorage)에 쌓인 내 활동 수로 미리 테스트하는 임시 코드도 같이 넣었어요.</div></div>
+
+      <div class="talk"><div class="q"><div class="who">Zio가 보낸 말 <button class="copy" type="button">복사</button></div><pre>사각형 판업창에 디자인 가이드에 맞게 보여주는 방식으로 변경해줘 팝업차 오른쪽 모소리에 엑스자 닫기 버튼 넣어주고</pre></div>
+      <div class="a"><b class="who">Claude가 한 일</b>알림창(<code>alert</code>) 대신, 디자인 가이드 4-6장의 <code>.sheet</code> 팝업(어두운 배경 + 흰 사각형 카드 + 오른쪽 위 X 버튼, 바깥 클릭·Esc로 닫힘)으로 바꿨어요.</div></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>바뀐 파일</h3>
+        <ul>
+          <li><code>assets/js/first-visit-dashboard.js</code> (새 파일)</li>
+          <li><code>site/index.html</code> — 스크립트 태그 한 줄 추가</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>확인 방법</h3>
+        <ol>
+          <li>이 브라우저에서 좋아요·댓글·구독을 몇 번 해 둬요.</li>
+          <li>홈 화면을 새로고침 → 팝업에 숫자가 맞게 뜨는지 봐요.</li>
+          <li>X 버튼, 바깥 클릭, Esc 모두 닫히는지 확인해요.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="hold">
+    <h3>지금은 보류 (나중에 Claude 에이전트가 처리)</h3>
+    <ul>
+      <li>실제 Supabase <code>first_visit_summary</code> 서버 함수 — 지금은 호출 코드만 있고 꺼져 있어요.</li>
+      <li>"마지막 방문 시각" 서버 저장 — 지금은 이 브라우저에만 남아요.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2장 -->
+<section class="sec w" id="ch2">
+  <div class="kick"><i style="background:#246B4B"></i>2장 · <code>.claude/agents/comment-moderation.md</code></div>
+  <h2>댓글 욕설·비방 차단: 등록 전에 걸러내기 (1단계만)</h2>
+  <p class="lead">스펙 전체는 2단계(금칙어 필터 → AI 판정)지만, 오늘은 범위를 먼저 좁혀서 1단계 데모용 필터만 넣기로 했어요.</p>
+
+  <div class="grid2">
+    <div>
+      <div class="talk"><div class="q"><div class="who">Zio가 보낸 말 <button class="copy" type="button">복사</button></div><pre>이제 나들목 댓글 욕설·비방 차단 에이전트를 적용할거야</pre></div>
+      <div class="a"><b class="who">Claude가 한 일</b>스펙에 적힌 2단계(금칙어 필터 → AI 판정, 서버·DB 포함) 중 어디까지 지금 할지 먼저 나눠서 물었어요.</div></div>
+
+      <div class="talk"><div class="q"><div class="who">Zio가 보낸 말 <button class="copy" type="button">복사</button></div><pre>응, 데모용 금칙어 필터만 먼저 진행해줘</pre></div>
+      <div class="a"><b class="who">Claude가 한 일</b><code>assets/js/comment-moderation.js</code>를 만들어 <code>window.NDM_MODERATE_COMMENT(글)</code> 함수로 욕설·비방 단어를 검사하게 했고, <code>post.html</code> 댓글 등록 버튼에 연결했어요. 걸리면 저장하지 않고 팝업으로 이유를 보여 줘요.</div></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>바뀐 파일</h3>
+        <ul>
+          <li><code>assets/js/comment-moderation.js</code> (새 파일)</li>
+          <li><code>assets/js/app.js</code> — <code>PAGES.post()</code> 댓글 제출 처리에서 호출</li>
+          <li><code>site/post.html</code>, <code>site/studio.html</code> — 스크립트 태그 추가</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>확인 방법</h3>
+        <ol>
+          <li>게시물 상세에서 욕설 섞인 댓글을 써 봐요 → 등록 안 되고 안내 팝업이 떠야 해요.</li>
+          <li>평범한 댓글을 써 봐요 → 바로 등록되고 댓글 수가 늘어야 해요.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="hold">
+    <h3>지금은 보류 (나중에 Claude 에이전트가 처리)</h3>
+    <ul>
+      <li>2단계 AI 판정(<code>claude-haiku-5-5</code> 서버 호출) — 애매한 표현을 걸러내는 단계는 아직 없어요.</li>
+      <li>서버·DB 쪽 <code>comments.status</code>, <code>comment_block_log</code> — 지금은 클라이언트에서만 막아요(화면단 필터라 완전한 보안은 아니에요).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3장 -->
+<section class="sec w" id="ch3">
+  <div class="kick"><i style="background:#FFB31A"></i>3장 · <code>auto-complete-post.md</code> + <code>approve-and-publish.md</code></div>
+  <h2>글 자동완성 + 관리자 승인, 그리고 슈퍼어드민 로그인</h2>
+  <p class="lead">작가가 짧게 쓴 글을 (지금은 흉내만 내는) AI가 완성하고, 슈퍼어드민이 승인해야만 실제로 올라가는 흐름이에요.</p>
+
+  <ul class="flow">
+    <li style="--c:#FF5A36"><b>① 작가</b><span>스튜디오에서 짧은 글 작성</span></li>
+    <li style="--c:#FFB31A"><b>② 자동완성</b><span>욕설 검사 후 문장 이어 붙임</span></li>
+    <li style="--c:#246B4B"><b>③ 승인 대기</b><span>관리자 목록에 올라감</span></li>
+    <li style="--c:#1A283C"><b>④ 승인/반려</b><span>승인 → 실제 게시 · 반려 → 사유 표시</span></li>
+  </ul>
+
+  <div class="grid2">
+    <div>
+      <div class="talk"><div class="q"><div class="who">Zio가 보낸 말 <button class="copy" type="button">복사</button></div><pre>이제 나들목 글 자동완성 + 관리자 승인에이전트를 작동하게 하고 싶어</pre></div>
+      <div class="a"><b class="who">Claude가 한 일</b>두 스펙 문서를 함께 읽고, <code>assets/js/auto-complete-post.js</code>(가짜 완성 함수)를 만들고, 스튜디오 화면에 "자동완성으로 글 쓰기" 섹션과, 관리자 화면에 "승인 대기" 목록·승인/반려 버튼을 추가했어요. 댓글 필터에 쓴 욕설 검사 함수를 자동완성에도 재사용했어요.</div></div>
+
+      <div class="talk"><div class="q"><div class="who">Zio가 보낸 말 <button class="copy" type="button">복사</button></div><pre>슈퍼어드민은 id:superadmin pw:01234로 세팅해줘</pre></div>
+      <div class="a"><b class="who">Claude가 한 일</b>관리자 화면 맨 앞에 로그인 화면을 추가해서, 이 아이디·비밀번호로만 승인 대기 목록을 볼 수 있게 했어요. (화면단 체크라 개발자 도구로 보면 그대로 보여요 — 진짜 보안은 아니에요.)</div></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>바뀐 파일</h3>
+        <ul>
+          <li><code>assets/js/auto-complete-post.js</code> (새 파일)</li>
+          <li><code>assets/js/app.js</code> — <code>PAGES.studio()</code>(자동완성 작성), <code>PAGES.admin()</code>(로그인+승인/반려)</li>
+          <li><code>site/studio.html</code> — 스크립트 태그 추가</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>확인 방법</h3>
+        <ol>
+          <li>스튜디오에서 20자 이상 초안을 쓰고 자동완성 → 관리자 화면에 "승인 대기"로 뜨는지 봐요.</li>
+          <li>슈퍼어드민(<code>superadmin</code>/<code>01234</code>)으로 로그인 → 승인하면 실제 피드에 올라오는지 봐요.</li>
+          <li>다른 글은 반려해 보고, 스튜디오 쪽에 사유가 보이는지 봐요.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="hold">
+    <h3>지금은 보류 (나중에 Claude 에이전트가 처리)</h3>
+    <ul>
+      <li>진짜 자동완성(<code>claude-sonnet-5-5</code> 서버 호출) — 지금은 정해 둔 문장을 이어 붙이는 흉내예요.</li>
+      <li>서버 쪽 슈퍼어드민 권한 확인, <code>draft_posts</code> 같은 실제 DB 테이블.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4장 -->
+<section class="sec w" id="ch4">
+  <div class="kick"><i style="background:#4BA294"></i>4장 · <code>tools/make_art.py</code> (에이전트 스펙 아님, 같은 날 작업)</div>
+  <h2>이미지를 "나들목 컨셉"으로 다시 그리기</h2>
+  <p class="lead">25명 작가 프로필부터 공간 커버, 게시물 사진까지 107장을 전부, 외부 사진 없이 코드로 다시 그렸어요.</p>
+
+  <div class="grid2">
+    <div>
+      <div class="talk"><div class="q"><div class="who">Zio가 보낸 말 <button class="copy" type="button">복사</button></div><pre>나들목 컨셉에 맞는 이미지들을 찾아서 지금 페이지 이미지들을 모두 교체해줘</pre></div>
+      <div class="a"><b class="who">Claude가 한 일</b>"사진을 어디서 가져올지"와 "어디까지 바꿀지" 두 가지가 정해지지 않아 먼저 물었어요. <b>기존 자동생성 SVG 개선</b>(외부 사진 대신 코드로 그린 그림을 더 보기 좋게)과 <b>사이트 전체</b>(25명 작가 전부) 교체로 답을 받았어요.</div></div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>어떻게 그렸나</h3>
+        <ul>
+          <li>파일 이름으로 종류를 나눠요: <code>artistN</code>(인물), <code>studioN</code>(공간 커버), <code>workNa/b</code>(게시물 사진), <code>brand/winery/vineyard</code>(브랜드·와이너리), <code>cardN/dropN</code>(한정 판매 상품)</li>
+          <li>BI 색(코랄·그린·앰버·네이비)과, 나들목 로고 속 <b>팔레트 아이콘</b>을 모든 그림 한구석에 재사용해 브랜드를 통일했어요.</li>
+          <li>기존 파일 크기(<code>viewBox</code>)는 그대로 두고 내용만 바꿔서 <code>data/db_seed.json</code>은 건드리지 않았어요.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="shots">
+    <div style="background:var(--coral-soft, #FFE7E0);color:#C23A1A">인물<span>이젤 위 캔버스 실루엣</span></div>
+    <div style="background:var(--green-soft, #DCEFE5);color:#246B4B">공간 커버<span>캔버스+삼각대+붓터치</span></div>
+    <div style="background:var(--amber-soft, #FFF3D1);color:#8A5A00">게시물 사진<span>추상 회화+팔레트 각인</span></div>
+    <div style="background:var(--soft);color:var(--ink2)">상품·브랜드<span>액자·가격표·선반 모양</span></div>
+  </div>
+
+  <div class="card">
+    <h3>확인 방법</h3>
+    <ol>
+      <li><code>python tools/make_art.py</code> 실행 → "그림 107개를 나들목 컨셉으로 다시 그렸어요" 메시지 확인.</li>
+      <li>홈·탐색·공간 상세·한정 판매 화면을 브라우저로 열어 눈으로 확인 (PC·모바일 둘 다).</li>
+    </ol>
+  </div>
+
+  <div class="hold">
+    <h3>공유할 점</h3>
+    <ul>
+      <li><code>tools/</code>는 CLAUDE.md의 "Zio 전용 공통 폴더" 목록(<code>tokens.css</code>, <code>base.css</code>, <code>data.js</code>, <code>data/</code>, <code>supabase/</code>)에는 없지만, 데이터 생성과 맞닿아 있어서 바뀐 사실을 Zio님과 공유해 두면 좋아요.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5장 -->
+<section class="sec w" id="ch5">
+  <div class="kick"><i style="background:#1A283C"></i>5장 · 팝업 디자인 개선 (디자인 가이드 4-6)</div>
+  <h2>3개 시안을 먼저 보여주고, 고른 하나로 전체 적용</h2>
+  <p class="lead">1장에서 만든 "지난 방문 이후" 팝업을 더 보기 좋게 바꿔 달라는 요청에, 미리보기 페이지로 3가지 안을 먼저 비교한 뒤 하나를 골라 실제 코드에 반영했어요.</p>
+
+  <div class="grid2">
+    <div>
+      <div class="talk"><div class="q"><div class="who">Zio가 보낸 말 <button class="copy" type="button">복사</button></div><pre>팝업창을 최신 트렌드를 참조하여 디자인가이드에 맞게 좀더 이쁘게 수정해줘 변경할 팝업창 디자인 3종을 먼저 만들고 내가 선택하는 하나의 디자인으로 모두 변경해줘</pre></div>
+      <div class="a"><b class="who">Claude가 한 일</b>실제 사이트를 건드리지 않고 임시 미리보기 파일(<code>_popup_preview.html</code>)에 3가지 시안을 나란히 만들어 스크린샷으로 보여 준 다음, 고른 시안으로 <code>first-visit-dashboard.js</code>를 실제로 바꾸고 미리보기 파일은 지웠어요.</div></div>
+    </div>
+    <div class="card">
+      <h3>3가지 시안</h3>
+      <table class="stack"><thead><tr><th>이름</th><th>모양</th><th>결과</th></tr></thead><tbody>
+        <tr><td>색칩 가로형</td><td>코랄·앰버·그린 연한 색 칩 3개 가로 배치</td><td><b style="color:var(--ok)">선택됨 → 적용</b></td></tr>
+        <tr><td>리스트형</td><td>원형 아이콘 배지 + 문장형 줄글</td><td>보류</td></tr>
+        <tr><td>하이라이트형</td><td>네이비 배너에 총합 숫자 강조</td><td>보류</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="learn">
+    <h3>기억해 둘 점</h3>
+    <ul>
+      <li>팝업 안쪽 모양은 <code>base.css</code>(Zio 전용 공통 파일)를 건드리지 않고, 자바스크립트 안에서 인라인 스타일로만 꾸몄어요. 그래서 다른 팀원도 이 패턴을 자기 화면에서 그대로 따라 할 수 있어요.</li>
+      <li>디자인을 바로 코드에 박지 않고 "시안 먼저 보여주고 고르게 하기"로 하면, 나중에 다시 바꾸는 수고를 줄일 수 있어요.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 마무리 -->
+<section class="sec w" id="ch6">
+  <div class="kick"><i style="background:#FF5A36"></i>마무리</div>
+  <h2>다음에 할 일 (Zio에게 넘길 서버·DB 작업)</h2>
+  <p class="lead">오늘 만든 건 전부 "화면에서 보이는 데모"예요. 아래는 나중에 실제 서비스로 갈 때 Zio님과 함께 정리해야 할 목록이에요. 지금은 Zio님께 넘기지 않고, 이후 Claude 에이전트가 이어서 작업할 예정이에요.</p>
+  <div class="card">
+    <ul>
+      <li>Supabase: <code>first_visit_summary</code> 서버 함수, <code>comments.status</code>/<code>comment_block_log</code>, <code>draft_posts</code> 테이블과 RLS</li>
+      <li>실제 Claude API 연동: 댓글 2단계 AI 판정(<code>claude-haiku-5-5</code>), 글 자동완성(<code>claude-sonnet-5-5</code>) — 지금은 둘 다 흉내만 내는 코드예요</li>
+      <li>슈퍼어드민 로그인을 서버에서 확인하도록 바꾸기 (지금은 화면단 체크라 개발자 도구로 우회 가능)</li>
+    </ul>
+  </div>
+
+  <div class="try"><h3>직접 해보기</h3>
+    <ol>
+      <li>내가 맡은 화면 중 하나를 골라, 그 화면에 맞는 <code>.claude/agents/*.md</code> 스펙이 있는지 찾아봐요.</li>
+      <li>있다면 1~3장처럼 "스펙대로 적용해줘"로 시작해 보고, Claude가 범위(데모 vs 서버)를 나눠 물으면 데모 범위부터 고르세요.</li>
+      <li>끝나면 브라우저로 직접 눌러 보고, 이 문서에 장을 하나 추가해 팀에 공유해요.</li>
+    </ol>
+    <label class="check"><input type="checkbox" data-k="ch6">여기까지 읽었어요</label>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <p><b>나들목 에이전트 적용 학습서</b> · 작가·가격·수치는 모두 시연용 예시이고, 결제는 실제로 일어나지 않아요.</p>
+    <p style="margin:0">원본 파일: 저장소 <code style="background:rgba(255,255,255,.12);color:#fff">docs/team-dev/에이전트_적용_학습서.html</code>. 내용이 바뀌면 이 파일을 고치고 PR로 올려요.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const chapters=[
+    {id:'ch1',t:'첫 방문',c:'#FF5A36',x:75,y:240},
+    {id:'ch2',t:'댓글 차단',c:'#246B4B',x:170,y:170},
+    {id:'ch3',t:'자동완성+승인',c:'#FFB31A',x:300,y:140},
+    {id:'ch4',t:'이미지 재생성',c:'#4BA294',x:440,y:150},
+    {id:'ch5',t:'팝업 디자인',c:'#F9F6F1',x:530,y:90},
+    {id:'ch6',t:'다음 할 일',c:'#FF5A36',x:600,y:150}
+  ];
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem('ndm_agent_tutorial_v1')||'{}')}catch(e){saved={}}
+  const store=()=>{try{localStorage.setItem('ndm_agent_tutorial_v1',JSON.stringify(saved))}catch(e){}};
+
+  const g=document.getElementById('stops');
+  g.innerHTML=chapters.map((s,i)=>{
+    const dark=s.c==='#FFB31A'||s.c==='#F9F6F1';
+    const below=s.y<150;
+    const ly=below?s.y+42:s.y-30;
+    return `<a href="#${s.id}" aria-label="${i+1}장 ${s.t}"><circle cx="${s.x}" cy="${s.y}" r="17" fill="${s.c}" stroke="#1A283C" stroke-width="3"/><text x="${s.x}" y="${s.y+6}" text-anchor="middle" font-size="16" font-weight="800" fill="${dark?'#1A283C':'#fff'}">${i+1}</text><text x="${s.x}" y="${ly}" text-anchor="middle" font-size="14" font-weight="700" fill="#F9F6F1">${s.t}</text></a>`;
+  }).join('');
+
+  const toc=document.getElementById('toc');
+  const paint=()=>{
+    toc.innerHTML='<a href="#start">처음</a>'+chapters.map((s,i)=>`<a href="#${s.id}" class="${saved[s.id]?'done':''}">${i+1}. ${s.t}${saved[s.id]?' 끝':''}</a>`).join('');
+  };
+  paint();
+
+  for(const box of document.querySelectorAll('input[data-k]')){
+    box.checked=!!saved[box.dataset.k];
+    box.addEventListener('change',()=>{saved[box.dataset.k]=box.checked;store();paint();});
+  }
+
+  const copyText=async(text,btn,label)=>{
+    try{await navigator.clipboard.writeText(text);btn.textContent='복사됨';}
+    catch(e){btn.textContent='길게 눌러 복사';}
+    setTimeout(()=>{btn.textContent=label},1600);
+  };
+  for(const b of document.querySelectorAll('.copy')){
+    b.addEventListener('click',()=>{const pre=b.closest('.q').querySelector('pre');copyText(pre.textContent,b,'복사');});
+  }
+}
+</script>
+</body>
+</html>
