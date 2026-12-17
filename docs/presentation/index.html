@@ -87,6 +87,8 @@ th{font-size:14px;color:var(--muted);font-weight:700;background:var(--gray-soft)
 .chrome #pg{background:rgba(26,40,60,.82);border-radius:999px;height:44px;display:inline-grid;place-items:center;color:#fff;font-size:14px;padding:0 8px;min-width:64px;text-align:center}
 #notes{position:fixed;left:16px;right:16px;bottom:68px;max-width:860px;margin:auto;background:#fff;color:var(--navy);border-radius:16px;padding:18px 22px;font-size:18px;line-height:1.6;box-shadow:0 12px 40px rgba(0,0,0,.35);display:none;z-index:6}
 #notes.on{display:block}
+body.presenting .chrome{opacity:0;transition:opacity .2s}
+body.presenting .chrome:hover,body.presenting .chrome:focus-within{opacity:1}
 #notes b{display:block;font-size:13px;color:var(--coral-ink);margin-bottom:4px}
 .tbd{display:inline-block;padding:0 6px;border-radius:4px;background:var(--amber-soft);color:var(--amber-ink);font-weight:700;font-size:.88em;white-space:nowrap}
 .dark .tbd,.dark .num span.tbd{background:#4A3B12;color:var(--amber);font-size:14px}
@@ -1179,6 +1181,7 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
   <span id="pg">1 / 46</span>
   <button id="next" class="arrow" aria-label="다음 장"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
   <button id="noteBtn" aria-label="발표자 메모 보기">메모 N</button>
+  <button id="pvBtn" aria-label="발표자 화면 열기">발표자 S</button>
   <button id="fsBtn" aria-label="전체 화면">전체 화면</button>
 </nav>
 
@@ -1222,7 +1225,7 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
   function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stages.forEach(st=>st.style.transform=`scale(${s})`)}
   let cur=0;
   function idx(){return Math.round(deck.scrollLeft/deck.clientWidth)}
-  function show(){cur=idx();document.querySelectorAll('video').forEach((v,k)=>{if(!slides[cur].contains(v))v.pause()});pg.textContent=`${cur+1} / ${slides.length}`;const n=slides[cur].querySelector('.note');noteText.textContent=n?n.textContent.trim():'';try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
+  function show(){cur=idx();document.querySelectorAll('video').forEach((v,k)=>{if(!slides[cur].contains(v))v.pause()});pg.textContent=`${cur+1} / ${slides.length}`;const n=slides[cur].querySelector('.note');noteText.textContent=n?n.textContent.trim():'';if(typeof paintPresenter==='function'){if(pw&&!pw.closed&&cur!==0&&!tRun&&tAcc===0)startTimer();paintPresenter()}try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
   function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'start'})}
   deck.addEventListener('scroll',()=>{clearTimeout(deck._t);deck._t=setTimeout(show,60)});
   addEventListener('resize',()=>{fit();slides[cur].scrollIntoView({inline:'start'})});
@@ -1233,6 +1236,7 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
     else if(e.key==='n'||e.key==='N'||e.key==='ㅜ')notes.classList.toggle('on');
     else if(e.key==='p'||e.key==='P'||e.key==='ㅔ'){const v=slides[idx()].querySelector('video');if(v){v.paused?v.play():v.pause()}}
     else if(e.key==='f'||e.key==='F'||e.key==='ㄹ')toggleFs();
+    else if(e.key==='s'||e.key==='S'||e.key==='ㄴ')openPresenter();
   });
   function toggleFs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
   document.getElementById('prev').onclick=()=>go(idx()-1);
@@ -1241,6 +1245,115 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
   document.getElementById('fsBtn').onclick=toggleFs;
   fit();
   const m=/^#s(\d+)$/.exec(location.hash);if(m)setTimeout(()=>slides[Math.min(+m[1],slides.length)-1].scrollIntoView({inline:'start'}),50);
+  /* 발표자 화면: S 키나 '발표자' 버튼으로 새 창을 열어 노트북 화면에 둔다.
+     새 창은 빈 문서로 열어 이 창이 직접 그리므로, 내 컴퓨터에서 파일로 열어도 두 창이 같이 움직인다. */
+  let pw=null,t0=0,tRun=false,tAcc=0,tick=0;
+  const LIMIT=20*60;
+  const PV_CSS=`
+html,body{height:100%;margin:0;background:#0f1724;color:#F9F6F1;overflow:hidden}
+#pv{height:100vh;display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:14px 18px;font-family:"Nadeulmok Sans","Malgun Gothic",sans-serif}
+#pv .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#pv .no{font-size:28px;font-weight:800}
+#pv .ttl{font-size:17px;color:#C9D1DC;flex:1 1 240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pv .clock{display:flex;gap:16px;align-items:baseline;font-variant-numeric:tabular-nums}
+#pv .clock span{font-size:14px;color:#C9D1DC}
+#pv .clock b{font-size:30px;font-weight:800}
+#pv .clock b.warn{color:#FFB31A}#pv .clock b.over{color:#FF5A36}
+#pv button{height:38px;padding:0 14px;border-radius:999px;border:0;background:#2A3B52;color:#fff;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+#pv button:focus-visible{outline:3px solid #FFB31A;outline-offset:2px}
+#pv button.main{background:#FF5A36}
+#pv .cols{display:grid;grid-template-columns:minmax(280px,38%) 1fr;gap:18px;min-height:0}
+#pv .left{display:flex;flex-direction:column;gap:8px;min-height:0}
+#pv .lab{font-size:13px;font-weight:700;color:#FFB31A}
+#pv .thumb{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#000;box-shadow:0 0 0 2px #2A3B52}
+#pv .thumb.next{width:72%;cursor:pointer;opacity:.92}
+#pv .thumb .stage{position:absolute!important;left:0;top:0;transform-origin:0 0!important;pointer-events:none}
+#pv .end{display:grid;place-items:center;height:100%;color:#C9D1DC;font-size:16px}
+#pv .noteBox{background:#fff;color:#1A283C;border-radius:14px;padding:22px 26px;overflow:auto;min-height:0}
+#pv .noteBox .t{font-size:var(--fs,30px);line-height:1.6;white-space:pre-wrap;word-break:keep-all}
+#pv .noteBox .silent{margin-top:14px;font-size:16px;color:#C23A1A;font-weight:700}
+#pv .bot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#C9D1DC}
+#pv .bot .sp{flex:1}
+#pv .gone{display:grid;place-items:center;height:100vh;font-size:20px;text-align:center;line-height:1.7;padding:20px}
+`;
+  const PV_BODY=`<div id="pv">
+<div class="top"><span class="no" id="pvNo">1 / 46</span><span class="ttl" id="pvTtl"></span>
+<span class="clock"><span>지난 시간</span><b id="pvEl">00:00</b><span>남은 시간</span><b id="pvLeft">20:00</b></span>
+<button id="pvStart" class="main">시간 시작</button><button id="pvReset">시간 0으로</button></div>
+<div class="cols"><div class="left"><div class="lab">지금 화면</div><div class="thumb" id="pvCur"></div><div class="lab">다음 장</div><div class="thumb next" id="pvNext" title="눌러서 다음 장으로"></div></div>
+<div class="noteBox" id="pvNoteBox"><div class="t" id="pvNote"></div><div class="silent" id="pvSilent"></div></div></div>
+<div class="bot"><button id="pvPrev">이전 장</button><button id="pvGo" class="main">다음 장</button><button id="pvPlay">영상 재생 P</button>
+<span class="sp">화살표·스페이스·페이지 키로 넘겨요. 첫 장을 넘기면 시간이 자동으로 시작돼요.</span>
+<button id="pvSmall">글자 작게</button><button id="pvBig">글자 크게</button></div></div>`;
+  function mmss(s){const a=Math.abs(Math.round(s));return (s<0?'-':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0')}
+  function elapsed(){return tAcc+(tRun?(Date.now()-t0)/1000:0)}
+  function startTimer(){if(!tRun){t0=Date.now();tRun=true;paintTime()}}
+  function paintTime(){
+    if(!pw||pw.closed)return;const d=pw.document,e=elapsed(),left=LIMIT-e;
+    const el=d.getElementById('pvEl'),lf=d.getElementById('pvLeft'),bt=d.getElementById('pvStart');if(!el)return;
+    el.textContent=mmss(e);lf.textContent=mmss(left);lf.className=left<0?'over':left<120?'warn':'';
+    bt.textContent=tRun?'시간 멈춤':(e>0?'시간 계속':'시간 시작');
+  }
+  function fitThumb(box){const st=box.querySelector('.stage');if(st)st.style.transform='scale('+(box.clientWidth/1280)+')'}
+  function cloneStage(i){
+    const st=slides[i].querySelector('.stage').cloneNode(true);
+    st.querySelectorAll('.note,script').forEach(x=>x.remove());
+    st.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.removeAttribute('controls');v.muted=true;v.preload='none'});
+    st.querySelectorAll('img[loading]').forEach(x=>x.removeAttribute('loading'));
+    st.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+    return st;
+  }
+  function paintPresenter(){
+    if(!pw||pw.closed)return;const d=pw.document;if(!d.getElementById('pv'))return;
+    const i=cur,s=slides[i],h=s.querySelector('h1,h2');let ttl='';if(h){const hc=h.cloneNode(true);hc.querySelectorAll('br').forEach(b=>b.replaceWith(' '));ttl=hc.textContent.replace(/\s+/g,' ').trim()}
+    d.getElementById('pvNo').textContent=(i+1)+' / '+slides.length;
+    d.getElementById('pvTtl').textContent=ttl;
+    const n=s.querySelector('.note');d.getElementById('pvNote').textContent=n?n.textContent.trim():'(메모 없음)';
+    d.getElementById('pvNoteBox').scrollTop=0;
+    const v=s.querySelector('video');
+    d.getElementById('pvSilent').textContent=v?'이 장은 영상이 있어요. P를 누르면 발표 화면에서 재생돼요.':'';
+    d.getElementById('pvPlay').style.display=v?'':'none';
+    const c=d.getElementById('pvCur'),x=d.getElementById('pvNext');
+    c.replaceChildren(d.importNode(cloneStage(i),true));
+    if(i+1<slides.length)x.replaceChildren(d.importNode(cloneStage(i+1),true));
+    else{x.innerHTML='<div class="end">마지막 장이에요</div>'}
+    fitThumb(c);fitThumb(x);paintTime();
+  }
+  function togglePlay(){const v=slides[idx()].querySelector('video');if(v){v.paused?v.play():v.pause()}}
+  function pvKey(e){
+    const k=e.key;
+    if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){e.preventDefault();go(idx()+1)}
+    else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){e.preventDefault();go(idx()-1)}
+    else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(slides.length-1)}
+    else if(k==='p'||k==='P'||k==='ㅔ'){e.preventDefault();togglePlay()}
+  }
+  function setFs(d,step){let fs=30;try{fs=+localStorage.getItem('nadeulmokPvFs')||30}catch(_){}fs=Math.max(18,Math.min(56,fs+step));try{localStorage.setItem('nadeulmokPvFs',fs)}catch(_){}d.getElementById('pv').style.setProperty('--fs',fs+'px')}
+  function openPresenter(){
+    if(pw&&!pw.closed&&pw.document.getElementById('pv')){pw.focus();return}
+    pw=window.open('','nadeulmok_presenter','width=1280,height=800');
+    if(!pw){alert('발표자 화면이 팝업 차단에 막혔어요. 주소창 오른쪽의 팝업 아이콘에서 허용한 뒤 S를 다시 눌러 주세요.');return}
+    const d=pw.document;d.open();
+    d.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>발표자 화면 · 나들목</title></head><body></body></html>');d.close();
+    const base=d.createElement('base');base.href=location.href.split('#')[0];d.head.appendChild(base);
+    document.querySelectorAll('style').forEach(st=>{const c=d.createElement('style');c.textContent=st.textContent;d.head.appendChild(c)});
+    const c=d.createElement('style');c.textContent=PV_CSS;d.head.appendChild(c);
+    d.body.innerHTML=PV_BODY;setFs(d,0);
+    const $=id=>d.getElementById(id);
+    $('pvPrev').onclick=()=>go(idx()-1);$('pvGo').onclick=()=>go(idx()+1);$('pvNext').onclick=()=>go(idx()+1);
+    $('pvPlay').onclick=togglePlay;$('pvSmall').onclick=()=>setFs(d,-2);$('pvBig').onclick=()=>setFs(d,2);
+    $('pvStart').onclick=()=>{if(tRun){tAcc=elapsed();tRun=false;paintTime()}else startTimer()};
+    $('pvReset').onclick=()=>{tAcc=0;tRun=false;paintTime()};
+    pw.addEventListener('keydown',pvKey);
+    const refit=()=>{fitThumb($('pvCur'));fitThumb($('pvNext'))};pw.addEventListener('resize',refit);
+    try{const ro=new pw.ResizeObserver(refit);ro.observe($('pvCur'));ro.observe($('pvNext'))}catch(_){}
+    clearInterval(tick);tick=setInterval(paintTime,500);
+    document.body.classList.add('presenting');
+    pw.addEventListener('pagehide',()=>{document.body.classList.remove('presenting')});
+    paintPresenter();pw.focus();
+  }
+  addEventListener('pagehide',()=>{try{if(pw&&!pw.closed)pw.document.body.innerHTML='<div id="pv"><div class="gone">발표 창이 닫히거나 새로고침됐어요.<br>발표 창에서 S를 다시 누르면 이 창이 새로 그려져요.</div></div>'}catch(_){}});
+  document.getElementById('pvBtn').onclick=openPresenter;
+
   show();
 }
 </script>
