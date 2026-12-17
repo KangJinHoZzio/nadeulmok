@@ -1,11 +1,25 @@
 /* 나들목 정적 사이트 공통 스크립트
  * - 데이터: assets/js/data.js 의 window.NDM_DATA (data/db_seed.json 과 같은 내용)
- * - 내 활동(로그인, 팔로우, 구독, 예약, 댓글): 이 브라우저의 localStorage 에만 저장됩니다.
+ * - 내 활동(로그인, 팔로우, 구독, 예약, 댓글): 이 브라우저의 localStorage 에 저장하고, 화면도 그 값으로 그립니다.
+ *   supabase-sync.js 가 같은 내용을 Supabase DB에도 저장합니다. DB에 닿지 못해도 화면은 그대로 동작합니다.
  * - 각 페이지는 <body data-page="..."> 값으로 아래 PAGES 의 화면 함수를 부릅니다.
  */
 (function () {
   "use strict";
   const D = window.NDM_DATA;
+
+  /* Supabase 저장 도우미 불러오기 (assets/js/vendor/supabase.js → supabase-sync.js 순서).
+   * 못 불러와도 사이트는 localStorage 만으로 예전처럼 동작합니다. */
+  (function loadSync() {
+    try {
+      const me = document.currentScript && document.currentScript.src; if (!me) return;
+      const v = new URL(me).search;
+      ["vendor/supabase.js", "supabase-sync.js"].forEach((f) => {
+        const el = document.createElement("script"); const u = new URL(f, me); u.search = v;
+        el.src = u.href; el.async = false; document.head.appendChild(el);
+      });
+    } catch (e) {}
+  })();
 
   /* ───────── 시연 기준 시각 ─────────
    * 회차가 "콜렉터 먼저 열림 / 일반 공개 / 오픈 전"으로 골고루 보이도록 시각을 고정합니다.
@@ -51,7 +65,10 @@
   const blank = () => ({ user: null, follows: [], likes: [], subs: [], bookings: [], comments: [], posts: [], passes: [], orders: [], slotDelta: {} });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }; // 저장이 막힌 브라우저(일부 사파리 개인정보 보호 모드)에서도 화면은 계속 동작
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} // 저장이 막힌 브라우저(일부 사파리 개인정보 보호 모드)에서도 화면은 계속 동작
+    try { if (window.NDM_SYNC) window.NDM_SYNC.changed(S); } catch (e) {} // Supabase에도 저장 (실패해도 화면은 그대로)
+  };
   const loggedIn = () => !!S.user;
   const isFollowing = (rid) => S.follows.includes(rid);
   const activeSub = (rid) => S.subs.find((s) => s.room_id === rid && s.status !== "ended");
@@ -62,6 +79,7 @@
   function login(provider) {
     // 데모: 시드의 u1(그림산책) 계정과 그 사람의 팔로우·구독·예약을 불러옵니다.
     const u = byId(D.users, DEMO_USER_ID);
+    try { if (window.NDM_SYNC) window.NDM_SYNC.login(); } catch (e) {} // Supabase: 새 익명 회원으로 시작
     S.user = { id: u.id, nickname: u.nickname, provider };
     D.follows.filter((f) => f.user_id === u.id).forEach((f) => { if (!S.follows.includes(f.room_id)) S.follows.push(f.room_id); });
     D.subscriptions.filter((s) => s.user_id === u.id).forEach((s) => { if (!S.subs.find((x) => x.id === s.id)) S.subs.push({ ...s }); });
@@ -69,7 +87,12 @@
     D.bookings.filter((b) => b.user_id === u.id).forEach((b) => { if (!S.bookings.find((x) => x.id === b.id)) S.bookings.push({ ...b }); });
     save();
   }
-  function logout() { S = blank(); save(); location.reload(); }
+  function logout() {
+    S = blank(); save();
+    const done = () => location.reload();
+    try { if (window.NDM_SYNC) return window.NDM_SYNC.logout().then(done, done); } catch (e) {}
+    done();
+  }
   window.NDM_RESET = logout;
 
   /* 로그인이 필요한 행동: 로그인 안 했으면 시트를 띄우고, 로그인 후 원래 행동을 이어서 처리 */

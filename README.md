@@ -57,6 +57,8 @@ nadeulmok/
 │  ├─ css/base.css         공통 스타일, 860px 기준 PC/모바일 배치 전환
 │  ├─ js/app.js            공통 기능과 화면별 그리기 (PAGES.홈 … PAGES.admin)
 │  ├─ js/data.js           data/db_seed.json 을 브라우저용으로 감싼 파일 (자동 생성)
+│  ├─ js/supabase-sync.js  내 활동(팔로우·구독·예약 등)을 Supabase DB에도 저장 (app.js가 불러옴)
+│  ├─ js/vendor/supabase.js  Supabase 브라우저 라이브러리 (supabase-js 2.120.1, MIT)
 │  ├─ fonts/               나들목체 woff2·ttf, nadeulmok-sans.css, OFL.txt(라이선스)
 │  └─ images/              logo-mark.svg(BI 기본 심볼, 탭 아이콘), hobby-symbol-on-navy.svg, art/(시연용 그림, tools/make_art.py로 만듦), bi-reference.png(BI 참고안)
 ├─ data/
@@ -64,19 +66,24 @@ nadeulmok/
 │  ├─ db_seed.json         시연 데이터 (공간 27, 회차 75, 글 50 …)
 │  └─ artists_data.json    가상 서울 화가 25명 원본
 ├─ demo/                  나들목 데모 (최종 시연용 페이지 원본, 팀 작업)
-├─ supabase/migrations/0001_init.sql   DB 테이블 SQL 초안 (개발 시작용)
+├─ supabase/
+│  ├─ migrations/0001_init.sql          DB 표 16개
+│  ├─ migrations/0002_connect_site.sql  좋아요 표, 접근 규칙(RLS), 예약 함수
+│  ├─ seed.sql                          시연 데이터 (자동 생성)
+│  └─ setup_once.sql                    빈 프로젝트에 한 번 붙여 넣는 파일 (0001+0002+seed, 자동 생성)
 ├─ docs/
 │  ├─ 00_기획요약.md        기획서 핵심과 링크
 │  ├─ 서비스_컨셉.md       서비스 컨셉 파일 (출발점)
 │  ├─ 취향커뮤니티_프로젝트_인수인계.md   첫 인수인계 (업무 분장, 일정, DB, 확인 사항)
-│  ├─ team-dev/            팀원 시작 안내, 역할 분담, 저장소·배포 설정
+│  ├─ team-dev/            팀원 시작 안내, 역할 분담, 저장소·배포 설정, Supabase 연결
 │  ├─ design-guide/        디자인 가이드 v1.0 (md 글 + index.html 보기)
 │  ├─ tutorial/            나들목 제작 과정 자습서 (index.html)
 │  ├─ team-guide/          팀 인수인계·스타일·작업 가이드, Claude 시작 프롬프트
 │  └─ fan-subscription-handoff/  팬 구독 방향 자료 (트렌드, 화면 기획, 기사 정리)
 └─ tools/
    ├─ build_data.py        data/db_seed.json → assets/js/data.js
-   └─ schema_to_sql.py     data/db_schema.json → supabase/migrations/0001_init.sql
+   ├─ schema_to_sql.py     data/db_schema.json → supabase/migrations/0001_init.sql
+   └─ seed_to_sql.py       data/db_seed.json → supabase/seed.sql, supabase/setup_once.sql
 ```
 
 ## 데이터를 고칠 때
