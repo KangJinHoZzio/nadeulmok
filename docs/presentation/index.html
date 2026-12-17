@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나들목 제작 과정 발표</title>
-<meta name="claude:search" content="2조 나들목 팀이 Claude, ChatGPT, Gemini, 영상 AI와 함께 일주일 동안 팬 구독 서비스 데모를 만든 과정을 담은 46장짜리 발표 화면입니다. 팀별 보고서 필수 6개 항목(개요·역할, 시스템 구성도, 구현·배포, 에이전트, 영상·스킬, 협업·평가)을 담았습니다. 방향키로 넘기고 N 키로 발표자 메모를 봅니다. 아이보리 바탕에 남색, 코랄, 초록, 노랑 브랜드 색과 실제 사이트 캡처를 씁니다. 슬라이드, 프레젠테이션, 제작기.">
+<meta name="claude:search" content="2조 나들목 팀이 Claude, ChatGPT, Gemini, 영상 AI와 함께 8일 동안 팬 구독 서비스 데모를 만든 과정을 담은 46장짜리 발표 화면입니다. 팀별 보고서 필수 6개 항목(개요·역할, 시스템 구성도, 구현·배포, 에이전트, 영상·스킬, 협업·평가)을 담았습니다. 방향키로 넘기고 N 키로 발표자 메모를 봅니다. 아이보리 바탕에 남색, 코랄, 초록, 노랑 브랜드 색과 실제 사이트 캡처를 씁니다. 슬라이드, 프레젠테이션, 제작기.">
 <style>
 @font-face{font-family:"Nadeulmok Sans";src:url(fonts/NadeulmokSans-Regular.woff2) format("woff2"),url(../../assets/fonts/woff2/NadeulmokSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Nadeulmok Sans";src:url(fonts/NadeulmokSans-Medium.woff2) format("woff2"),url(../../assets/fonts/woff2/NadeulmokSans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -150,13 +150,13 @@ table.mid td{vertical-align:middle}
   <div style="position:absolute;right:0;top:0;width:500px;height:720px;background:var(--ivory);display:grid;place-items:center"><img src="img/bi2_icons.jpg" alt="나들목 심볼" style="width:420px;height:420px;object-fit:cover;object-position:100% 50%"></div>
   <div style="max-width:640px;display:flex;flex-direction:column;gap:22px">
     <span class="kicker">2조 · 동훈 · 진호 · 지연 · 성중</span>
-    <h1 style="font-size:58px">AI 도구들과 일주일,<br>나들목을 만든 과정</h1>
+    <h1 style="font-size:58px">AI 도구들과 8일,<br>나들목을 만든 과정</h1>
     <p class="sub" style="font-size:18px">팀 2조 · 서비스 나들목(취향으로 들어가는 길목). 개발자 없는 4명이 Claude, ChatGPT, Gemini, 영상 AI를 나눠 쓰며 팬 구독 서비스 데모를 완성한 이야기</p>
     <div class="card" style="background:#24354D;border-color:#2F4360;padding:14px 18px"><p style="font-size:16px;line-height:1.6"><b style="color:var(--amber)">타깃</b> 좋아하는 화가가 있는 팬과, 팬을 직접 만나고 싶은 작가 (첫 출시는 서울 화가 작업실)<br><b style="color:var(--amber)">컨셉</b> 공간 팔로우(메이트, 무료) → 콜렉터 구독(월 19,000원) → 작업실 방문</p></div>
     <div class="row" style="gap:8px;flex-wrap:wrap"><span class="tag t-claude">Claude</span><span class="tag t-gpt">ChatGPT</span><span class="tag t-gem">Gemini</span><span class="tag t-video">영상 AI</span></div>
-    <p style="font-size:15px;color:#8FA0B6">1일차 ~ 7일차</p>
+    <p style="font-size:15px;color:#8FA0B6">1일차 ~ 8일차</p>
   </div>
-  <aside class="note">안녕하세요, 2조입니다. 오늘은 저희가 일주일 동안 AI 도구 네 가지를 나눠 쓰면서 "나들목"이라는 서비스 데모를 만든 과정을 보여 드릴게요. 타깃은 좋아하는 화가가 있는 팬과 그 작가이고, 컨셉은 팔로우에서 구독, 작업실 방문으로 이어지는 흐름이에요. 결과보다 과정, 특히 실제로 어떤 말을 해서 무엇이 나왔는지에 집중합니다.</aside>
+  <aside class="note">안녕하세요, 2조입니다. 오늘은 저희가 8일 동안 AI 도구 네 가지를 나눠 쓰면서 "나들목"이라는 서비스 데모를 만든 과정을 보여 드릴게요. 타깃은 좋아하는 화가가 있는 팬과 그 작가이고, 컨셉은 팔로우에서 구독, 작업실 방문으로 이어지는 흐름이에요. 결과보다 과정, 특히 실제로 어떤 말을 해서 무엇이 나왔는지에 집중합니다.</aside>
 </div></section>
 
 <!-- 2 오늘 이야기할 것 -->
@@ -285,28 +285,30 @@ table.mid td{vertical-align:middle}
     <div class="card"><h3>성중</h3><p>에이전트 기획 및 적용</p></div>
   </div>
   <div class="grid g4 fill" style="align-content:start">
-    <div class="card" style="background:var(--coral-soft);border:0"><span class="tag t-claude" style="background:#fff">Claude</span><p style="margin-top:12px"><b>뼈대 전부</b><br>조사, 기획서, BI 피그마, 나들목체, 디자인 가이드, 16개 화면, GitHub, 배포, 에이전트, 자습서</p></div>
+    <div class="card" style="background:#DFE5EE;border:0"><span class="tag t-video" style="background:#fff">영상 AI</span><p style="margin-top:12px"><b>홍보 영상 1차본 2개</b><br>Claude로 방향과 장면 프롬프트를 짜고 hyper, lemoopuscar로 생성</p></div>
     <div class="card" style="background:var(--green-soft);border:0"><span class="tag t-gpt" style="background:#fff">ChatGPT</span> <span class="tag t-gem" style="background:#fff">Gemini</span><p style="margin-top:12px"><b>그림</b><br>공간 사진 50장, 작가 프로필 22장, BI 로고 개선 시안</p><p style="margin-top:8px"><b>디자인 개선안</b><br>방문 요약 팝업 3가지 시안, 모바일 하단 탭 아이콘과 색</p></div>
     <div class="card" style="background:var(--coral-soft);border:0"><span class="tag t-claude" style="background:#fff">Claude</span><p style="margin-top:12px"><b>HTML 페이지</b><br>HTML 페이지 전체 완성 및 검수</p></div>
-    <div class="card" style="background:#DFE5EE;border:0"><span class="tag t-video" style="background:#fff">영상 AI</span><p style="margin-top:12px"><b>홍보 영상 1차본 2개</b><br>Claude로 방향과 장면 프롬프트를 짜고 hyper, lemoopuscar로 생성</p></div>
+    <div class="card" style="background:var(--coral-soft);border:0"><span class="tag t-claude" style="background:#fff">Claude</span><p style="margin-top:12px"><b>에이전트 5개</b><br>작업 지침 .md를 쓰고 사이트에 적용</p></div>
   </div>
-  <aside class="note">사람은 동훈 동영상 제작, 진호 UI와 디자인 퀄리티 개선, 지연 HTML 페이지 제작, 성중 에이전트 기획과 적용으로 나눴고, AI도 잘하는 일로 나눴어요. Claude는 뼈대와 HTML 페이지 완성·검수, ChatGPT는 그림, Gemini는 디자인 개선안, 영상은 영상 AI입니다.</aside>
+  <div class="did"><b>팀 공통 뼈대 · Claude</b> 조사, 기획서, BI, 나들목체, 디자인 가이드, 16개 화면, GitHub·배포, 자습서</div>
+  <aside class="note">사람은 동훈 동영상 제작, 진호 UI와 디자인 퀄리티 개선, 지연 HTML 페이지 제작, 성중 에이전트 기획과 적용으로 나눴고, 아래 카드는 각자 주로 쓴 AI예요. 동훈은 영상 AI, 진호는 ChatGPT 그림과 Gemini 디자인 개선안, 지연은 Claude로 HTML 페이지 완성과 검수, 성중은 Claude로 에이전트 5개를 만들었어요. 조사부터 배포까지 팀 공통 뼈대는 Claude로 세웠습니다.</aside>
 </div></section>
 
-<!-- 8 일주일 -->
+<!-- 9 슬랙과 저장소로 본 8일 -->
 <section class="slide"><div class="stage">
-  <span class="kicker">슬랙으로 본 일주일</span>
-  <h2>1일차부터 7일차까지</h2>
+  <span class="kicker">슬랙과 저장소로 본 8일</span>
+  <h2>1일차부터 8일차까지</h2>
   <div class="tl">
     <span class="d">1일차</span><span class="w">첫 Claude 채팅: 아이디어 정리, 유사 서비스 조사, 2일 범위·DB 항목 → 인수인계 파일. 이어서 가상 화가 25명과 첫 데모</span><span class="ts"><span class="tag t-claude">Claude</span></span><hr>
     <span class="d">2일차</span><span class="w">이름 "나들목", 등급 2개 확정, 기획서·시안·DB·BI·나들목체를 드라이브에 공유</span><span class="ts"><span class="tag t-claude">Claude</span></span><hr>
     <span class="d">3일차</span><span class="w">GitHub 저장소와 PR 규칙, 사이트 자동 배포, 디자인 가이드, 역할 확정</span><span class="ts"><span class="tag t-claude">Claude</span><span class="tag t-team">팀</span></span><hr>
     <span class="d">4일차</span><span class="w">디자인 가이드로 16개 화면 점검, 걸린 곳 전부 고치기</span><span class="ts"><span class="tag t-claude">Claude</span></span><hr>
     <span class="d">5일차</span><span class="w">팀원 저장소 합류, 자습서 공유, 에이전트 후보, 영상 A·B안</span><span class="ts"><span class="tag t-team">팀</span><span class="tag t-claude">Claude</span></span><hr>
-    <span class="d">6일차</span><span class="w">공간 사진·프로필 생성, 에이전트 5개 테스트 완료</span><span class="ts"><span class="tag t-gpt">ChatGPT</span><span class="tag t-claude">Claude</span></span><hr>
-    <span class="d">7일차</span><span class="w">팝업·하단 탭 개선안, BI 로고 개선, 역할 공지, 홍보 영상 1차본 2개</span><span class="ts"><span class="tag t-gem">Gemini</span><span class="tag t-gpt">ChatGPT</span><span class="tag t-video">영상 AI</span></span>
+    <span class="d">6일차</span><span class="w">공간 사진·프로필 생성, 에이전트 4개 테스트 완료</span><span class="ts"><span class="tag t-gpt">ChatGPT</span><span class="tag t-claude">Claude</span></span><hr>
+    <span class="d">7일차</span><span class="w">팝업·하단 탭 개선안, BI 로고 개선, 역할 공지, 홍보 영상 1차본 2개</span><span class="ts"><span class="tag t-gem">Gemini</span><span class="tag t-gpt">ChatGPT</span><span class="tag t-video">영상 AI</span></span><hr>
+    <span class="d">8일차</span><span class="w">취향 추천 더해 에이전트 5개, GitHub Pages로 이전, 발표자료</span><span class="ts"><span class="tag t-claude">Claude</span></span>
   </div>
-  <aside class="note">슬랙 2조 채널 기록으로 정리한 일주일입니다. 시작은 Claude 채팅 하나에 아이디어를 적어 보낸 것이었어요. 앞의 사흘은 Claude 하나로 뼈대를 세웠고, 팀원이 합류한 뒤부터 ChatGPT, Gemini, 영상 AI가 붙었어요.</aside>
+  <aside class="note">슬랙 2조 채널과 저장소 기록으로 정리한 8일입니다. 시작은 Claude 채팅 하나에 아이디어를 적어 보낸 것이었어요. 앞의 사흘은 Claude 하나로 뼈대를 세웠고, 팀원이 합류한 뒤부터 ChatGPT, Gemini, 영상 AI가 붙었어요. 에이전트는 6일차에 네 개를 테스트했고, 8일차에 취향 추천을 더해 다섯 개가 됐어요.</aside>
 </div></section>
 
 <!-- 9 첫 채팅 아이디어 -->
@@ -496,7 +498,7 @@ table.mid td{vertical-align:middle}
       <table><tr><th>이름</th><th>역할</th><th>이 발표에서</th></tr>
       <tr><td>동훈</td><td>동영상 제작</td><td>홍보 영상 (31~35장)</td></tr>
       <tr><td>진호 (Zio)</td><td>UI 및 디자인 퀄리티 개선</td><td>공간 사진·작가 프로필 (25장)</td></tr>
-      <tr><td>지연</td><td>HTML 페이지 제작</td><td><span class="tbd">*</span></td></tr>
+      <tr><td>지연</td><td>HTML 페이지 제작</td><td>HTML 페이지 전체 완성 및 검수 (8장)</td></tr>
       <tr><td>성중</td><td>에이전트 기획 및 적용</td><td>에이전트 후보와 적용 (19~20장)</td></tr></table>
       <p style="padding:12px 18px;font-size:15px;color:var(--muted)">역할은 8장 "팀과 도구"와 같아요.</p>
     </div>
@@ -842,7 +844,7 @@ table.mid td{vertical-align:middle}
       <tr><th>도구</th><th>쓴 곳</th></tr>
       <tr><td><span class="tag t-claude">Claude 채팅·프로젝트</span></td><td>유사 서비스 조사, 기획서, 이름, 인수인계 파일, 자습서</td></tr>
       <tr><td><span class="tag t-claude">Claude + Figma</span></td><td>BI를 피그마로, 전용 폰트 나들목체</td></tr>
-      <tr><td><span class="tag t-claude">Claude Code</span></td><td>4명이 CLAUDE.md 규칙으로 화면·데이터 작업, PR 20개</td></tr>
+      <tr><td><span class="tag t-claude">Claude Code</span></td><td>4명이 CLAUDE.md 규칙으로 화면·데이터 작업, PR 28개</td></tr>
       <tr><td><span class="tag t-claude">에이전트 지침</span></td><td>.claude/agents 안 .md 5개 (취향 추천, 첫 방문, 댓글, 자동완성, 승인)</td></tr>
       <tr><td><span class="tag t-team">GitHub · GitHub Pages</span></td><td>저장소 하나, main에 합치면 자동 배포</td></tr>
       <tr><td><span class="tag t-gpt">ChatGPT</span></td><td>공간 사진 50장, 작가 프로필 22장, BI 로고 개선</td></tr>
@@ -913,18 +915,18 @@ table.mid td{vertical-align:middle}
 <!-- 34 숫자 -->
 <section class="slide"><div class="stage dark">
   <span class="kicker">숫자로 보기</span>
-  <h2>일주일 동안 만든 것</h2>
+  <h2>8일 동안 만든 것</h2>
   <div class="grid g4 fill" style="align-content:center;row-gap:44px">
-    <div class="num"><span class="big">7일</span><span>1일차 ~ 7일차</span></div>
+    <div class="num"><span class="big">8일</span><span>1일차 ~ 8일차</span></div>
     <div class="num"><span class="big">0명</span><span>개발자 (팀원 4명)</span></div>
     <div class="num"><span class="big">16개</span><span>PC·모바일 화면</span></div>
     <div class="num"><span class="big">25곳</span><span>가상 화가 공간</span></div>
     <div class="num"><span class="big">72장</span><span>ChatGPT 사진·프로필</span></div>
     <div class="num"><span class="big">16개</span><span>DB 표 설계</span></div>
-    <div class="num"><span class="big">20개</span><span>합친 PR (8일차 오전까지)</span></div>
+    <div class="num"><span class="big">28개</span><span>합친 PR (8일차 기준)</span></div>
     <div class="num"><span class="big">5개</span><span>사이트에 붙인 에이전트</span></div>
   </div>
-  <aside class="note">숫자로 보면 이렇습니다. 개발자 없이 일주일, 16개 화면, 25개 공간, 사진 72장, 에이전트 5개, 합친 PR 20개예요. 모두 시연용 가상 데이터라는 점은 다시 말씀드릴게요. PR 수는 8일차 오전 기준이라, 발표 전에 더 합쳤으면 그날 기준으로 바꿔 주세요.</aside>
+  <aside class="note">숫자로 보면 이렇습니다. 개발자 없이 8일, 16개 화면, 25개 공간, 사진 72장, 에이전트 5개, 합친 PR 28개예요. 모두 시연용 가상 데이터라는 점은 다시 말씀드릴게요. PR 수는 8일차 오후 기준이라, 발표 전에 더 합쳤으면 그날 기준으로 바꿔 주세요.</aside>
 </div></section>
 
 <!-- 35 사용자 테스트 -->
@@ -956,14 +958,15 @@ table.mid td{vertical-align:middle}
 <section class="slide"><div class="stage">
   <span class="kicker">막혔던 순간</span>
   <h2>막힌 곳마다 돌아가는 길을 찾았어요</h2>
-  <div class="grid g2 fill" style="align-content:start">
+  <div class="grid g3 fill" style="align-content:start">
     <div class="card" style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:20px">신문사 사이트가 막혀 Claude가 기사를 못 열었어요</h3><p><b style="color:var(--green)">→</b> 기사를 PDF로 저장해 올렸어요</p><p style="font-size:14px;color:var(--muted)">11장 조사</p></div>
     <div class="card" style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:20px">Claude 계정끼리는 서로의 대화를 못 봐요</h3><p><b style="color:var(--green)">→</b> 저장소 하나에 모으고 CLAUDE.md에 규칙을 적었어요</p><p style="font-size:14px;color:var(--muted)">16장 저장소와 가이드</p></div>
     <div class="card" style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:20px">영상 AI는 크레딧이 빨리 닳아요</h3><p><b style="color:var(--green)">→</b> 정지 이미지로 구도를 먼저 정하고, 손 장면에 여유 크레딧을 남겼어요</p><p style="font-size:14px;color:var(--muted)">33장 영상 만드는 순서</p></div>
     <div class="card" style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:20px">ChatGPT·Gemini는 PC 폴더에 바로 저장을 못 해요</h3><p><b style="color:var(--green)">→</b> 내려받아 폴더로 옮기고 작업 기록을 .md로 남겼어요</p><p style="font-size:14px;color:var(--muted)">38장 결과를 하나로</p></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:20px">Netlify 무료 크레딧이 다 떨어졌어요</h3><p><b style="color:var(--green)">→</b> 저장소째 GitHub Pages로 옮기고 주소를 문서·발표·릴스에 모두 바꿨어요</p><p style="font-size:14px;color:var(--muted)">8일차 PR #23·#24</p></div>
   </div>
   <div class="did"><b>공통점</b> 결과를 파일로 남겨서 다음 도구나 다음 사람이 이어받게 했어요.</div>
-  <aside class="note">중간에 막힌 순간도 많았어요. 신문 기사는 PDF로 올렸고, 계정끼리 대화를 못 보는 문제는 저장소와 CLAUDE.md로 풀었고, 영상 크레딧은 정지 이미지로 아꼈고, ChatGPT와 Gemini 결과물은 내려받아 옮기고 기록을 남겼어요. 네 가지 모두 결과를 파일로 남겨서 다음 단계가 이어받게 한 게 공통점이에요.</aside>
+  <aside class="note">중간에 막힌 순간도 많았어요. 신문 기사는 PDF로 올렸고, 계정끼리 대화를 못 보는 문제는 저장소와 CLAUDE.md로 풀었고, 영상 크레딧은 정지 이미지로 아꼈고, ChatGPT와 Gemini 결과물은 내려받아 옮기고 기록을 남겼어요. 8일차에는 Netlify 무료 크레딧이 떨어져서, 저장소에 다 있던 덕분에 GitHub Pages로 바로 옮겼어요. 다섯 가지 모두 결과를 파일로 남겨서 다음 단계가 이어받게 한 게 공통점이에요.</aside>
 </div></section>
 
 <!-- 37 배운 점 -->
@@ -997,7 +1000,7 @@ table.mid td{vertical-align:middle}
       <tr><td><b>4일차</b></td><td>디자인 가이드와 안 맞는 곳</td><td>점검 목록대로 16개 화면 전부 수정 (PR #13)</td></tr>
       <tr><td><b>4일차</b></td><td>"웹사이트"와 "데모"가 헷갈려요</td><td>"나들목 사이트"로 이름 통일 (PR #15)</td></tr>
       <tr><td><b>6~7일차</b></td><td>방문 요약 팝업이 답답해요</td><td>Gemini 시안으로 세 번 고침 (28~30장)</td></tr>
-      <tr><td><b>7일차</b></td><td>날짜가 많아 흐름이 안 보여요</td><td>발표 전체를 1일차~7일차로</td></tr>
+      <tr><td><b>7일차</b></td><td>날짜가 많아 흐름이 안 보여요</td><td>발표 전체를 1일차~8일차로</td></tr>
       <tr><td><b>8일차</b></td><td>취향으로 고를 길이 필요해요</td><td>홈에 작가 팔로우 취향 추천 (PR #20)</td></tr>
     </table></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:14px">
