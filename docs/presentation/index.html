@@ -81,6 +81,8 @@ th{font-size:14px;color:var(--muted);font-weight:700;background:var(--gray-soft)
 .pill.on{background:var(--coral);color:#fff;font-weight:700}
 .chrome{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:5;font-family:inherit}
 .chrome button{height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:0;background:rgba(26,40,60,.82);color:#fff;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.chrome button.arrow{min-width:56px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center}
+.chrome .chev{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .chrome button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .chrome #pg{background:rgba(26,40,60,.82);border-radius:999px;height:44px;display:inline-grid;place-items:center;color:#fff;font-size:14px;padding:0 8px;min-width:64px;text-align:center}
 #notes{position:fixed;left:16px;right:16px;bottom:68px;max-width:860px;margin:auto;background:#fff;color:var(--navy);border-radius:16px;padding:18px 22px;font-size:18px;line-height:1.6;box-shadow:0 12px 40px rgba(0,0,0,.35);display:none;z-index:6}
@@ -123,9 +125,12 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
 .flow .fa{color:var(--coral);font-weight:800;font-size:22px;align-self:center;text-align:center}
 .lang .langbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
 .lang .langbar b{margin:0}
-.lt{display:inline-flex;border:1.5px solid var(--navy);border-radius:999px;overflow:hidden;flex:none}
-.lt button{font:inherit;font-size:13px;font-weight:700;padding:5px 14px;border:0;background:transparent;color:var(--navy);cursor:pointer}
+.lt{position:relative;z-index:5;cursor:pointer;user-select:none;-webkit-user-select:none;display:inline-flex;border:1.5px solid var(--navy);border-radius:999px;overflow:hidden;flex:none}
+.lt button{font:inherit;font-size:14px;font-weight:700;padding:7px 16px;touch-action:manipulation;border:0;background:transparent;color:var(--navy);cursor:pointer}
 .lt button.on{background:var(--navy);color:var(--ivory)}
+.say .lt{border-color:rgba(255,255,255,.75)}
+.say .lt button{color:#fff}
+.say .lt button.on{background:var(--amber);color:var(--navy)}
 .lang[data-lang="en"] .l-ko,.lang[data-lang="ko"] .l-en{display:none}
 table.mid td{vertical-align:middle}
 .qrbox{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;text-decoration:none;color:#AEB8C6;font-size:12px}
@@ -839,8 +844,8 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
   <span class="kicker" style="color:var(--amber-ink)">Gemini ③ 실제 사이트에 들어간 모습</span>
   <h2>시안은 Gemini, 코드는 Claude가 가이드에 맞춰</h2>
   <div class="row fill" style="gap:22px;align-items:flex-start">
-    <figure style="margin:0;width:230px"><img class="shot" src="img/gem_phone_popup.jpg" alt="휴대폰 팝업 적용 화면" style="width:230px;height:460px"><figcaption class="cap">파스텔 팝업 적용</figcaption></figure>
-    <figure style="margin:0;width:230px"><img class="shot" src="img/gem_phone_home.jpg" alt="휴대폰 홈 적용 화면" style="width:230px;height:460px"><figcaption class="cap">사진과 새 하단 탭</figcaption></figure>
+    <figure style="margin:0;width:230px"><img class="shot" src="img/gem_phone_popup.jpg" alt="휴대폰 팝업 적용 화면" style="width:230px;height:460px"><figcaption class="cap">최종 팝업 화면</figcaption></figure>
+    <figure style="margin:0;width:230px"><img class="shot" src="img/gem_phone_home.jpg" alt="휴대폰 홈 적용 화면" style="width:230px;height:460px"><figcaption class="cap">최종 홈과 하단 탭</figcaption></figure>
     <div style="flex:1;display:flex;flex-direction:column;gap:14px">
       <img class="shot" src="img/tabs_all.jpg" alt="하단 탭 네 가지 상태" style="width:100%;height:250px;object-fit:contain;background:#fff">
       <p class="cap" style="text-align:left;margin-top:-6px">탭마다 켜진 상태</p>
@@ -993,7 +998,7 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
       <div class="card" style="border-color:var(--coral)"><span class="tag t-claude">9:16 릴스</span><ul style="margin-top:10px"><li>28초, 1080×1920, 소리 없음 (음악은 올릴 때 인스타그램에서)</li><li>hyper 장면 + 휴대폰 화면 2장 + lemoopuscar 팔로우 장면 + 끝 카드</li><li>자막은 나들목체, 남색 띠 위에</li></ul></div>
       <div class="card" style="background:var(--green-soft);border:0"><span class="tag t-gpt" style="background:#fff">인스타그램 · 미니앱 연계</span><ul style="margin-top:10px"><li>사이트 상단 인스타그램 버튼 → 인스타그램풍 영상 화면 (시연용)</li><li>릴스를 나들목 계정에 올리고 프로필 링크로 사이트 연결 <span class="tbd">*</span></li><li>미니앱으로 홈·예약 화면 열기 <span class="tbd">*</span></li></ul></div>
     </div>
-    <figure style="margin:0;width:262px"><video class="shot" src="video/reel_9x16.mp4" poster="video/reel_9x16.jpg" controls playsinline muted preload="metadata" style="width:262px;height:466px;background:#000;display:block;object-fit:contain"></video><figcaption class="cap">9:16 릴스 28초 · P 키로 재생</figcaption></figure>
+    <figure style="margin:0;width:262px"><video class="shot" src="video/nadeulmok_reel_9x16.mp4" poster="video/nadeulmok_reel_9x16.jpg" controls playsinline muted preload="metadata" style="width:262px;height:466px;background:#000;display:block;object-fit:contain"></video><figcaption class="cap">9:16 릴스 28초 · P 키로 재생</figcaption></figure>
   </div>
   <aside class="note">영상은 쓰는 곳에 따라 두 가지 비율로 나눴어요. 가로 영상 두 개는 발표와 사이트에, 세로 릴스는 인스타그램에 올릴 용도예요. 릴스는 기존 영상 장면과 실제 휴대폰 화면을 섞어 28초로 만들었고, 음악은 올릴 때 인스타그램에서 고르려고 비워 뒀어요. 사이트에는 이미 인스타그램풍 영상 화면이 있고, 실제 계정 연결과 미니앱은 다음 단계예요.</aside>
 </div></section>
@@ -1170,13 +1175,33 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
 
 <div id="notes" role="dialog" aria-label="발표자 메모"><b>발표자 메모</b><span id="noteText"></span></div>
 <nav class="chrome" aria-label="발표 넘기기">
-  <button id="prev" aria-label="이전 장">‹</button>
+  <button id="prev" class="arrow" aria-label="이전 장"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
   <span id="pg">1 / 46</span>
-  <button id="next" aria-label="다음 장">›</button>
+  <button id="next" class="arrow" aria-label="다음 장"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
   <button id="noteBtn" aria-label="발표자 메모 보기">메모 N</button>
   <button id="fsBtn" aria-label="전체 화면">전체 화면</button>
 </nav>
 
+<script>
+/* 한글/영어 토글: 다른 코드와 따로 먼저 등록. 켜진 쪽을 다시 눌러도 다른 언어로 바뀜. L 키로도 전환 */
+(function(){
+  function setLang(box,l){box.setAttribute('data-lang',l);box.querySelectorAll('.lt button').forEach(function(x){var on=x.getAttribute('data-l')===l;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')})}
+  function flip(box){setLang(box,box.getAttribute('data-lang')==='en'?'ko':'en')}
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target.closest('.lang .lt'):null;if(!t)return;
+    var box=t.closest('.lang'),b=e.target.closest('button');
+    if(b&&b.getAttribute('data-l')!==box.getAttribute('data-lang'))setLang(box,b.getAttribute('data-l'));else flip(box);
+    if(b)b.blur();e.preventDefault();e.stopPropagation();
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='l'&&e.key!=='L'&&e.key!=='ㅣ')return;
+    var deck=document.getElementById('deck');if(!deck)return;
+    var i=Math.round(deck.scrollLeft/deck.clientWidth),sl=deck.querySelectorAll('.slide')[i];
+    var box=sl&&sl.querySelector('.lang');if(box){e.preventDefault();flip(box)}
+  });
+  document.querySelectorAll('.lang').forEach(function(box){setLang(box,box.getAttribute('data-lang')||'en')});
+})();
+</script>
 <script>
 {
   const deck=document.getElementById('deck');
@@ -1210,7 +1235,6 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
     else if(e.key==='f'||e.key==='F'||e.key==='ㄹ')toggleFs();
   });
   function toggleFs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
-  document.querySelectorAll('.lang .lt button').forEach(b=>b.addEventListener('click',e=>{const box=b.closest('.lang');box.dataset.lang=b.dataset.l;box.querySelectorAll('.lt button').forEach(x=>x.classList.toggle('on',x===b));b.blur();e.stopPropagation()}));
   document.getElementById('prev').onclick=()=>go(idx()-1);
   document.getElementById('next').onclick=()=>go(idx()+1);
   document.getElementById('noteBtn').onclick=()=>notes.classList.toggle('on');
