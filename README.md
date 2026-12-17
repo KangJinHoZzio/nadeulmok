@@ -36,6 +36,14 @@
 - 예약 내역과 MY의 입장 QR은 입장 코드(예: `DEMO-B001`)를 담은 진짜 QR이고, 가운데에 나들목 심벌이 들어갑니다. 시연용이라 실제 입장에는 쓰지 않습니다.
 - 회차 상태가 골고루 보이도록 **시연 기준 시각을 2026-12-28 12:00으로 고정**했습니다. 바꾸려면 `assets/js/app.js` 위쪽의 `NOW` 값을 고치세요.
 
+## 발표하는 방법
+
+- **파일**: [`docs/presentation/nadeulmok_presentation_final.html`](docs/presentation/nadeulmok_presentation_final.html) 하나에 사진·글꼴이 다 들어 있습니다. 영상 3개는 옆 `video/` 폴더에서 불러오므로 `docs/presentation/` 폴더째 옮겨서 엽니다. 고칠 때는 `index.html`을 고치고 `docs/presentation`에서 `python3 tools/build_single.py`로 다시 만듭니다.
+- **두 화면 연결**: 노트북을 프로젝터에 연결하고 Windows에서 `Win+P` → **확장**을 고릅니다. 크롬·엣지로 발표자료를 열어 프로젝터 화면으로 옮긴 뒤 `F`로 전체 화면을 켭니다.
+- **발표자 창**: `S`를 누르면 노트북 화면에 둘 발표자 창이 따로 열립니다. 지금 장의 원고, 다음 장 미리 보기, 지난 시간과 20분 기준 남은 시간이 나옵니다. 팝업이 막히면 주소창 오른쪽 팝업 아이콘에서 허용하고 다시 `S`를 누릅니다.
+- **키**: `→`·스페이스·`Enter`·`PageDown` 다음 장, `←`·`PageUp` 이전 장, `Home`·`End` 처음·끝, `N` 메모 창, `S` 발표자 창, `P` 영상 재생, `F` 전체 화면, `L` 32장 언어 토글.
+- **원고**: 발표자 메모가 20분 발표 원고입니다 (약 19분). 같은 원고를 [`docs/presentation/발표_나레이션_원고.md`](docs/presentation/발표_나레이션_원고.md)에 장별 예상 시간과 함께 두었습니다.
+
 ## 폴더 구조
 
 ```
@@ -97,7 +105,7 @@ nadeulmok/
 │  ├─ design-guide/        디자인 가이드 v1.0 (md 글 + index.html 보기)
 │  ├─ tutorial/            나들목 제작 과정 자습서 (index.html)
 │  ├─ guide/               나들목 서비스 제작 가이드 (역할별 장, html)
-│  ├─ presentation/        발표자료 (index.html 원본, nadeulmok_presentation_final.html 단일 파일 최종본, tools/ 다시 만드는 스크립트)
+│  ├─ presentation/        발표자료 (index.html 원본, nadeulmok_presentation_final.html 단일 파일 최종본, 발표_나레이션_원고.md 20분 원고, tools/ 다시 만드는 스크립트)
 │  ├─ team-guide/          팀 인수인계·스타일·작업 가이드, Claude 시작 프롬프트
 │  └─ fan-subscription-handoff/  팬 구독 방향 자료 (트렌드, 화면 기획, 기사 정리)
 └─ tools/
