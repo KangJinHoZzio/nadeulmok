@@ -140,13 +140,31 @@ table.mid td{vertical-align:middle}
 .sd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}.sd.ok{background:var(--green)}.sd.demo{background:var(--amber)}.sd.srv{background:#fff;border:2px solid #9AA3AF;width:7px;height:7px}.lg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--muted);margin-top:-8px}.lg i{font-style:normal}.lg .lgx{margin-left:auto}
 table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;line-height:1.5}table.ag5 small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}table.ag5 .st.sm{margin:0}.io{display:inline-block;width:34px;font-size:11.5px;font-weight:800;color:var(--muted)}.io.out{color:var(--coral-ink)}
 @media print{.lt{display:none}}
+/* 휴대폰 리모컨 짝 맞추기 창(R 키). 발표자 화면이 열려 있으면 그 창에만 뜬다 */
+#rmPanel{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(10,16,26,.72);font-family:"Nadeulmok Sans","Malgun Gothic",sans-serif}
+#rmPanel .rmc{background:#fff;color:#1A283C;border-radius:20px;padding:24px 28px;width:min(440px,92vw);max-height:94vh;overflow:auto;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.45)}
+#rmPanel h3{margin:0 0 4px;font-size:22px;font-weight:800}
+#rmPanel .rmq{width:min(260px,62vw);margin:10px auto 4px}
+#rmPanel .rmq svg{display:block;width:100%;height:auto}
+#rmPanel .rmk{font-size:15px;color:#5B6676;margin-top:6px}
+#rmPanel .rmk b{display:block;font-size:44px;letter-spacing:.18em;color:#1A283C;font-variant-numeric:tabular-nums;margin-top:2px}
+#rmPanel .rmu{font-size:12px;color:#5B6676;word-break:break-all;margin-top:4px}
+#rmPanel .rms{margin:12px 0 4px;font-size:15px;font-weight:700;color:#246B4B;line-height:1.5}
+#rmPanel .rms.bad{color:#C23A1A}#rmPanel .rms.wait{color:#8A5A00}
+#rmPanel .rmh{font-size:13.5px;color:#5B6676;line-height:1.6;margin:6px 0 12px}
+#rmPanel .rmb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#rmPanel button{height:40px;padding:0 16px;border-radius:999px;border:0;background:#E8ECF1;color:#1A283C;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+#rmPanel button.main{background:#FF5A36;color:#fff}
+#rmPanel button:focus-visible{outline:3px solid #FFB31A;outline-offset:2px}
+#rmBtn.on::before,#pvRm.on::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#3DDC84;margin-right:7px;vertical-align:1px}
+
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}
   .deck{display:block;height:auto;overflow:visible}
   .slide{width:1280px;height:720px;display:block;break-after:page}
   .stage{transform:none!important}
-  .chrome,#notes{display:none!important}
+  .chrome,#notes,#rmPanel{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}}
 </style>
@@ -1182,6 +1200,7 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
   <button id="next" class="arrow" aria-label="다음 장"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
   <button id="noteBtn" aria-label="발표자 메모 보기">메모 N</button>
   <button id="pvBtn" aria-label="발표자 화면 열기">발표자 S</button>
+  <button id="rmBtn" aria-label="휴대폰 리모컨 연결">휴대폰 R</button>
   <button id="fsBtn" aria-label="전체 화면">전체 화면</button>
 </nav>
 
@@ -1205,6 +1224,8 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
   document.querySelectorAll('.lang').forEach(function(box){setLang(box,box.getAttribute('data-lang')||'en')});
 })();
 </script>
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/supabase.js"></script>
 <script>
 {
   const deck=document.getElementById('deck');
@@ -1225,7 +1246,7 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
   function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stages.forEach(st=>st.style.transform=`scale(${s})`)}
   let cur=0;
   function idx(){return Math.round(deck.scrollLeft/deck.clientWidth)}
-  function show(){cur=idx();document.querySelectorAll('video').forEach((v,k)=>{if(!slides[cur].contains(v))v.pause()});pg.textContent=`${cur+1} / ${slides.length}`;const n=slides[cur].querySelector('.note');noteText.textContent=n?n.textContent.trim():'';if(typeof paintPresenter==='function'){if(pw&&!pw.closed&&cur!==0&&!tRun&&tAcc===0)startTimer();paintPresenter()}try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
+  function show(){cur=idx();document.querySelectorAll('video').forEach((v,k)=>{if(!slides[cur].contains(v))v.pause()});pg.textContent=`${cur+1} / ${slides.length}`;const n=slides[cur].querySelector('.note');noteText.textContent=n?n.textContent.trim():'';if(typeof onSlide==='function')onSlide();try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
   function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'start'})}
   deck.addEventListener('scroll',()=>{clearTimeout(deck._t);deck._t=setTimeout(show,60)});
   addEventListener('resize',()=>{fit();slides[cur].scrollIntoView({inline:'start'})});
@@ -1237,6 +1258,8 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
     else if(e.key==='p'||e.key==='P'||e.key==='ㅔ'){const v=slides[idx()].querySelector('video');if(v){v.paused?v.play():v.pause()}}
     else if(e.key==='f'||e.key==='F'||e.key==='ㄹ')toggleFs();
     else if(e.key==='s'||e.key==='S'||e.key==='ㄴ')openPresenter();
+    else if(e.key==='r'||e.key==='R'||e.key==='ㄱ'){e.preventDefault();rmToggle()}
+    else if(e.key==='Escape')rmClose();
   });
   function toggleFs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
   document.getElementById('prev').onclick=()=>go(idx()-1);
@@ -1279,7 +1302,7 @@ html,body{height:100%;margin:0;background:#0f1724;color:#F9F6F1;overflow:hidden}
   const PV_BODY=`<div id="pv">
 <div class="top"><span class="no" id="pvNo">1 / 46</span><span class="ttl" id="pvTtl"></span>
 <span class="clock"><span>지난 시간</span><b id="pvEl">00:00</b><span>남은 시간</span><b id="pvLeft">20:00</b></span>
-<button id="pvStart" class="main">시간 시작</button><button id="pvReset">시간 0으로</button></div>
+<button id="pvStart" class="main">시간 시작</button><button id="pvReset">시간 0으로</button><button id="pvRm" title="휴대폰 리모컨 연결">휴대폰 R</button></div>
 <div class="cols"><div class="left"><div class="lab">지금 화면</div><div class="thumb" id="pvCur"></div><div class="lab">다음 장</div><div class="thumb next" id="pvNext" title="눌러서 다음 장으로"></div></div>
 <div class="noteBox" id="pvNoteBox"><div class="t" id="pvNote"></div><div class="silent" id="pvSilent"></div></div></div>
 <div class="bot"><button id="pvPrev">이전 장</button><button id="pvGo" class="main">다음 장</button><button id="pvPlay">영상 재생 P</button>
@@ -1287,7 +1310,7 @@ html,body{height:100%;margin:0;background:#0f1724;color:#F9F6F1;overflow:hidden}
 <button id="pvSmall">글자 작게</button><button id="pvBig">글자 크게</button></div></div>`;
   function mmss(s){const a=Math.abs(Math.round(s));return (s<0?'-':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0')}
   function elapsed(){return tAcc+(tRun?(Date.now()-t0)/1000:0)}
-  function startTimer(){if(!tRun){t0=Date.now();tRun=true;paintTime()}}
+  function startTimer(){if(!tRun){t0=Date.now();tRun=true;paintTime();rmState()}}
   function paintTime(){
     if(!pw||pw.closed)return;const d=pw.document,e=elapsed(),left=LIMIT-e;
     const el=d.getElementById('pvEl'),lf=d.getElementById('pvLeft'),bt=d.getElementById('pvStart');if(!el)return;
@@ -1305,7 +1328,7 @@ html,body{height:100%;margin:0;background:#0f1724;color:#F9F6F1;overflow:hidden}
   }
   function paintPresenter(){
     if(!pw||pw.closed)return;const d=pw.document;if(!d.getElementById('pv'))return;
-    const i=cur,s=slides[i],h=s.querySelector('h1,h2');let ttl='';if(h){const hc=h.cloneNode(true);hc.querySelectorAll('br').forEach(b=>b.replaceWith(' '));ttl=hc.textContent.replace(/\s+/g,' ').trim()}
+    const i=cur,s=slides[i],ttl=slideTitle(i);
     d.getElementById('pvNo').textContent=(i+1)+' / '+slides.length;
     d.getElementById('pvTtl').textContent=ttl;
     const n=s.querySelector('.note');d.getElementById('pvNote').textContent=n?n.textContent.trim():'(메모 없음)';
@@ -1317,7 +1340,7 @@ html,body{height:100%;margin:0;background:#0f1724;color:#F9F6F1;overflow:hidden}
     c.replaceChildren(d.importNode(cloneStage(i),true));
     if(i+1<slides.length)x.replaceChildren(d.importNode(cloneStage(i+1),true));
     else{x.innerHTML='<div class="end">마지막 장이에요</div>'}
-    fitThumb(c);fitThumb(x);paintTime();
+    fitThumb(c);fitThumb(x);paintTime();rmPaint();
   }
   function togglePlay(){const v=slides[idx()].querySelector('video');if(v){v.paused?v.play():v.pause()}}
   function pvKey(e){
@@ -1326,6 +1349,8 @@ html,body{height:100%;margin:0;background:#0f1724;color:#F9F6F1;overflow:hidden}
     else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){e.preventDefault();go(idx()-1)}
     else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(slides.length-1)}
     else if(k==='p'||k==='P'||k==='ㅔ'){e.preventDefault();togglePlay()}
+    else if(k==='r'||k==='R'||k==='ㄱ'){e.preventDefault();rmToggle()}
+    else if(k==='Escape')rmClose();
   }
   function setFs(d,step){let fs=30;try{fs=+localStorage.getItem('nadeulmokPvFs')||30}catch(_){}fs=Math.max(18,Math.min(56,fs+step));try{localStorage.setItem('nadeulmokPvFs',fs)}catch(_){}d.getElementById('pv').style.setProperty('--fs',fs+'px')}
   function openPresenter(){
@@ -1341,8 +1366,8 @@ html,body{height:100%;margin:0;background:#0f1724;color:#F9F6F1;overflow:hidden}
     const $=id=>d.getElementById(id);
     $('pvPrev').onclick=()=>go(idx()-1);$('pvGo').onclick=()=>go(idx()+1);$('pvNext').onclick=()=>go(idx()+1);
     $('pvPlay').onclick=togglePlay;$('pvSmall').onclick=()=>setFs(d,-2);$('pvBig').onclick=()=>setFs(d,2);
-    $('pvStart').onclick=()=>{if(tRun){tAcc=elapsed();tRun=false;paintTime()}else startTimer()};
-    $('pvReset').onclick=()=>{tAcc=0;tRun=false;paintTime()};
+    $('pvStart').onclick=timerToggle;
+    $('pvReset').onclick=timerReset;$('pvRm').onclick=rmToggle;
     pw.addEventListener('keydown',pvKey);
     const refit=()=>{fitThumb($('pvCur'));fitThumb($('pvNext'))};pw.addEventListener('resize',refit);
     try{const ro=new pw.ResizeObserver(refit);ro.observe($('pvCur'));ro.observe($('pvNext'))}catch(_){}
@@ -1353,6 +1378,119 @@ html,body{height:100%;margin:0;background:#0f1724;color:#F9F6F1;overflow:hidden}
   }
   addEventListener('pagehide',()=>{try{if(pw&&!pw.closed)pw.document.body.innerHTML='<div id="pv"><div class="gone">발표 창이 닫히거나 새로고침됐어요.<br>발표 창에서 S를 다시 누르면 이 창이 새로 그려져요.</div></div>'}catch(_){}});
   document.getElementById('pvBtn').onclick=openPresenter;
+
+  function slideTitle(i){const h=slides[i]&&slides[i].querySelector('h1,h2');if(!h)return '';const hc=h.cloneNode(true);hc.querySelectorAll('br').forEach(b=>b.replaceWith(' '));hc.querySelectorAll('.lt').forEach(b=>b.remove());return hc.textContent.replace(/\s+/g,' ').trim()}
+  function timerToggle(){if(tRun){tAcc=elapsed();tRun=false;paintTime();rmState()}else startTimer()}
+  function timerReset(){tAcc=0;tRun=false;paintTime();rmState()}
+  function onSlide(){
+    if((pw&&!pw.closed||rmPhone())&&cur!==0&&!tRun&&tAcc===0)startTimer();
+    paintPresenter();rmState();
+  }
+  /* 휴대폰 리모컨: R 키(또는 '휴대폰' 버튼)로 방 코드와 QR을 띄운다. 휴대폰은 remote.html 을 연다.
+     Supabase Realtime 의 공개 broadcast 채널만 쓴다(표·로그인 없음). 인터넷이 없어도 키보드 넘기기는 그대로 된다. */
+  const RM_URL='https://tzupulkphrbptsuyoqpj.supabase.co',RM_KEY='sb_publishable_lOagmz1II1AiCy2wC4dJ2w_00l82B1r';
+  const RM_PAGE='https://kangjinhozzio.github.io/nadeulmok/docs/presentation/remote.html';
+  const RM_ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',RM_STORE='nadeulmokRemote';
+  const RM_LOGO=[['M 121.51 57.57 L 114.44 50.50 A 24 24 0 0 0 80.50 84.44 L 121.51 125.46','#FF5A36'],['M 138.49 142.43 L 145.56 149.50 A 24 24 0 0 0 179.50 115.56 L 138.49 74.54','#1A283C'],['M 104.54 91.51 L 145.56 50.50 A 24 24 0 0 1 179.50 84.44 L 172.43 91.51','#246B4B'],['M 155.46 108.49 L 114.44 149.50 A 24 24 0 0 1 80.50 115.56 L 87.57 108.49','#FFB31A']];
+  const rm={on:false,room:'',client:null,ch:null,st:'off',since:0,retry:0,phoneAt:0};
+  try{const o=JSON.parse(localStorage.getItem(RM_STORE)||'{}');if(/^[A-Z2-9]{4}$/.test(o.room||'')){rm.room=o.room;rm.on=!!o.on}}catch(_){}
+  function rmSave(){try{localStorage.setItem(RM_STORE,JSON.stringify({room:rm.room,on:rm.on}))}catch(_){}}
+  function rmNewCode(){const a=new Uint32Array(4);try{crypto.getRandomValues(a)}catch(_){for(let k=0;k<4;k++)a[k]=Math.floor(Math.random()*1e9)}let s='';a.forEach(x=>s+=RM_ABC[x%RM_ABC.length]);return s}
+  function rmPage(){
+    /* 사이트(github.io)나 미리보기(netlify.app)에서 연 덱이면 같은 곳의 remote.html, 내 컴퓨터 파일이면 사이트 주소 */
+    if(location.protocol==='https:'&&/(\.github\.io|\.netlify\.app)$/.test(location.hostname))return new URL('remote.html',location.href.split('#')[0]).href.split('?')[0];
+    return RM_PAGE;
+  }
+  function rmLink(){return rmPage()+'?room='+rm.room}
+  function rmPhone(){return rm.on&&rm.st==='ready'&&Date.now()-rm.phoneAt<40000}
+  function rmSet(s){rm.st=s;rmPaint()}
+  function rmDrop(){const ch=rm.ch;rm.ch=null;if(ch&&rm.client){try{rm.client.removeChannel(ch)}catch(_){}}}
+  function rmConnect(){
+    rmDrop();
+    if(!rm.on||!rm.room){rmSet('off');return}
+    if(!window.supabase||!window.supabase.createClient){rmSet('nolib');return}
+    rm.since=Date.now();
+    if(navigator.onLine===false){rmSet('offline');return}
+    try{
+      if(!rm.client)rm.client=window.supabase.createClient(RM_URL,RM_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'nadeulmok_remote_auth'}});
+      const ch=rm.client.channel('nadeulmok-remote-'+rm.room,{config:{broadcast:{self:false,ack:false}}});
+      rm.ch=ch;rmSet('connecting');
+      ch.on('broadcast',{event:'cmd'},m=>{if(ch===rm.ch)rmCmd(m&&m.payload||{})});
+      ch.subscribe(s=>{if(ch!==rm.ch)return;if(s==='SUBSCRIBED'){rm.retry=0;rmSet('ready');rmState()}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'||s==='CLOSED')rmSet(navigator.onLine===false?'offline':'retry')});
+    }catch(e){rmSet('retry')}
+  }
+  function rmSend(event,payload){const ch=rm.ch;if(!ch||rm.st!=='ready')return;try{const r=ch.send({type:'broadcast',event,payload});if(r&&r.catch)r.catch(()=>{})}catch(_){}}
+  function rmState(){
+    if(!rm.ch||rm.st!=='ready')return;
+    const i=cur,s=slides[i],n=s.querySelector('.note');
+    rmSend('state',{i,n:slides.length,title:slideTitle(i),note:n?n.textContent.trim():'',next:i+1<slides.length?slideTitle(i+1):'',video:!!s.querySelector('video'),el:Math.round(elapsed()*10)/10,run:tRun,limit:LIMIT});
+  }
+  function rmCmd(p){
+    const was=rmPhone();rm.phoneAt=Date.now();
+    const c=p.cmd;
+    if(c==='go'&&Number.isInteger(p.to)){if(Math.max(0,Math.min(slides.length-1,p.to))===idx())rmState();else go(p.to)}
+    else if(c==='next')go(idx()+1);else if(c==='prev')go(idx()-1);
+    else if(c==='play')togglePlay();
+    else if(c==='timer')timerToggle();else if(c==='reset')timerReset();
+    if(c==='hello'||c==='play'||!was)rmState();
+    if(!was)rmPaint();
+  }
+  function rmQr(url){
+    if(typeof qrcode!=='function')return '';
+    const q=qrcode(0,'H');q.addData(url);q.make();const n=q.getModuleCount(),Q=4,span=n+2*Q;
+    const b=Math.round(n*0.30)|1,s=(n-b)>>1,inBox=(x,y)=>x>=s&&x<s+b&&y>=s&&y<s+b;let d='';
+    for(let y=0;y<n;y++){let x=0;while(x<n){if(q.isDark(y,x)&&!inBox(x,y)){const x0=x;while(x<n&&q.isDark(y,x)&&!inBox(x,y))x++;d+=`M${x0} ${y}h${x-x0}v1h-${x-x0}z`}else x++}}
+    const pad=0.9,k=(b-2*pad)/129,tx=s+pad-65.5*k,ty=s+pad-35.5*k;
+    return `<svg viewBox="-${Q} -${Q} ${span} ${span}" role="img" aria-label="휴대폰 리모컨 QR 코드" shape-rendering="crispEdges"><rect x="-${Q}" y="-${Q}" width="${span}" height="${span}" fill="#fff"/><path fill="#1A283C" d="${d}"/><rect x="${s}" y="${s}" width="${b}" height="${b}" rx="1.2" fill="#fff"/><g transform="translate(${tx.toFixed(3)} ${ty.toFixed(3)}) scale(${k.toFixed(5)})" shape-rendering="geometricPrecision">${RM_LOGO.map(([p,c])=>`<path d="${p}" stroke="${c}" stroke-width="16" fill="none"/>`).join('')}</g></svg>`;
+  }
+  function rmMsg(){
+    switch(rm.st){
+      case 'ready':return rmPhone()?['휴대폰이 연결됐어요. 휴대폰으로 넘겨도 되고 키보드로 넘겨도 돼요.','']:['연결됐어요. 휴대폰 카메라로 QR을 찍어 주세요.','wait'];
+      case 'connecting':return ['연결하는 중이에요.','wait'];
+      case 'retry':return ['연결이 끊겨서 다시 붙는 중이에요. 키보드로는 그대로 넘길 수 있어요.','bad'];
+      case 'offline':return ['인터넷이 끊겼어요. 키보드로는 그대로 넘길 수 있고, 인터넷이 돌아오면 다시 붙어요.','bad'];
+      case 'nolib':return ['리모컨 파일(vendor 폴더)을 못 불러왔어요. 키보드로는 그대로 넘길 수 있어요.','bad'];
+      default:return ['리모컨이 꺼져 있어요.','bad'];
+    }
+  }
+  function rmDocs(){const a=[document];if(pw&&!pw.closed&&pw.document.getElementById('pv'))a.push(pw.document);return a}
+  function rmPaint(){
+    const [t,cls]=rmMsg(),on=rmPhone();
+    rmDocs().forEach(d=>{
+      const s=d.getElementById('rmSt');if(s){s.textContent=t;s.className='rms '+cls}
+      const k=d.getElementById('rmCode');if(k)k.textContent=rm.room;
+      const o=d.getElementById('rmOff');if(o)o.textContent=rm.on?'리모컨 끄기':'리모컨 켜기';
+      ['rmBtn','pvRm'].forEach(id=>{const b=d.getElementById(id);if(b){b.classList.toggle('on',on);b.title=t}});
+    });
+  }
+  function rmClose(){rmDocs().forEach(d=>{const p=d.getElementById('rmPanel');if(p)p.remove()})}
+  function rmToggle(){
+    const d=rmDocs().pop();
+    if(d.getElementById('rmPanel')){rmClose();return}
+    rmClose();
+    if(!rm.room)rm.room=rmNewCode();
+    if(!rm.on){rm.on=true;rmSave();rmConnect()}else if(!rm.ch)rmConnect();
+    const p=d.createElement('div');p.id='rmPanel';p.setAttribute('role','dialog');p.setAttribute('aria-label','휴대폰 리모컨 연결');
+    p.innerHTML=`<div class="rmc"><h3>휴대폰 리모컨</h3><div class="rmq" id="rmQr"></div><div class="rmk">방 코드<b id="rmCode"></b></div><div class="rmu" id="rmUrl"></div><div class="rms" id="rmSt"></div><p class="rmh">휴대폰 카메라로 QR을 찍으면 이 장의 원고와 큰 이전·다음 버튼이 나와요. 코드는 이 노트북에 기억돼서 새로고침해도 다시 붙어요. R이나 Esc로 닫아요.</p><div class="rmb"><button id="rmClose" class="main">닫기</button><button id="rmNew">새 코드</button><button id="rmOff">리모컨 끄기</button></div></div>`;
+    d.body.appendChild(p);
+    const $=id=>d.getElementById(id);
+    const draw=()=>{$('rmQr').innerHTML=rmQr(rmLink())||'<p class="rmh">QR 파일을 못 불러왔어요. 아래 주소를 휴대폰에 입력해 주세요.</p>';$('rmUrl').textContent=rmLink().replace(/^https:\/\//,'')};
+    draw();
+    p.addEventListener('click',e=>{if(e.target===p)rmClose()});
+    $('rmClose').onclick=rmClose;
+    $('rmNew').onclick=()=>{rm.room=rmNewCode();rm.on=true;rm.phoneAt=0;rmSave();rmConnect();draw();rmPaint()};
+    $('rmOff').onclick=()=>{if(rm.on){rm.on=false;rm.phoneAt=0;rmSave();rmDrop();rmSet('off')}else{rm.on=true;rmSave();rmConnect()}};
+    rmPaint();$('rmClose').focus();
+  }
+  /* 끊기면 다시 붙기: 5초마다 보고, 끊긴 지 오래면 채널을 새로 만든다(5초→10초→20초→30초) */
+  setInterval(()=>{
+    if(rm.on&&rm.st!=='ready'&&rm.st!=='nolib'&&Date.now()-rm.since>Math.min(30000,5000*2**rm.retry)){rm.retry++;rmConnect()}
+    rmPaint();
+  },5000);
+  addEventListener('online',()=>{if(rm.on){rm.retry=0;rmConnect()}});
+  addEventListener('offline',()=>{if(rm.on&&rm.st!=='ready')rmSet('offline')});
+  document.getElementById('rmBtn').onclick=rmToggle;
+  if(rm.on)rmConnect();
 
   show();
 }

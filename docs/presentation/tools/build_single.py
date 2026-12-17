@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """발표자료 index.html을 사진·폰트가 모두 들어간 파일 하나로 만든다.
-영상(video/*.mp4)은 크기 때문에 넣지 않고, 결과 파일 옆 video 폴더를 그대로 쓴다.
+휴대폰 리모컨 스크립트(vendor)도 넣는다. 영상(video/*.mp4)은 크기 때문에 넣지 않고, 결과 파일 옆 video 폴더를 그대로 쓴다.
 사용: python3 tools/build_single.py [출력경로]  (docs/presentation 에서 실행)
 """
 import base64, mimetypes, re, sys
@@ -41,8 +41,15 @@ def attr(m):
 html, ni = re.subn(r'\b(src|poster)="((?:img|video)/[^"$]+\.(?:jpg|jpeg|png|svg|webp))"', attr, html)
 
 # 남은 상대 경로 점검
-left = re.findall(r'(?:src|poster|href)="(?!data:|https?:|#|\$\{G\[n\]\}|video/[^"]+\.mp4)[^"]*"', html)
+left = re.findall(r'(?:src|poster|href)="(?!data:|https?:|#|\$\{G\[n\]\}|video/[^"]+\.mp4|vendor/[^"]+\.js)[^"]*"', html)
 left += re.findall(r'url\((?!data:|#)[^)]*\)', html)
+# 휴대폰 리모컨용 스크립트(vendor/*.js)도 파일 안에 넣는다(경로 점검 뒤에: 스크립트 속 문자열을 경로로 잘못 세지 않게)
+def script(m):
+    js = (ROOT / m.group(1)).read_text(encoding="utf-8")
+    assert "</script" not in js.lower()
+    return "<script>/* " + m.group(1) + " */\n" + js + "\n</script>"
+html, nj = re.subn(r'<script src="(vendor/[^"]+\.js)"></script>', script, html)
+
 OUT.write_text(html, encoding="utf-8")
-print(f"fonts {nf}, gallery {len(gal)} (template {ng}), attrs {ni}, left {left}")
+print(f"fonts {nf}, gallery {len(gal)} (template {ng}), attrs {ni}, scripts {nj}, left {left}")
 print(f"{OUT} {OUT.stat().st_size:,} bytes")
