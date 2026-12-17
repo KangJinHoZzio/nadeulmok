@@ -44,6 +44,7 @@
   --gutter:20px;
   --topbar-h:60px;
   --tap:44px;
+  --fs-input:16px; /* 아이폰 사파리는 입력창 글자가 16px보다 작으면 누를 때 화면을 확대해서, 모바일 입력창만 16px */
   --btn-h:44px; --btn-h-lg:48px; --btn-h-sm:36px;
   /* 포커스·층 */
   --focus:2px solid var(--navy); /* outline 값 */
