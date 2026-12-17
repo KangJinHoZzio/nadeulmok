@@ -290,7 +290,7 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
   <div class="tl">
     <span class="d">1일차</span><span class="w">첫 Claude 채팅: 아이디어 정리, 유사 서비스 조사, 2일 범위·DB 항목 → 인수인계 파일. 이어서 가상 화가 25명과 첫 데모</span><span class="ts"><span class="tag t-claude">Claude</span></span><hr>
     <span class="d">2일차</span><span class="w">이름 "나들목", 등급 2개 확정, 기획서·시안·DB·BI·나들목체를 드라이브에 공유</span><span class="ts"><span class="tag t-claude">Claude</span></span><hr>
-    <span class="d">3일차</span><span class="w">GitHub 저장소와 PR 규칙, Netlify 배포, 디자인 가이드, 역할 확정</span><span class="ts"><span class="tag t-claude">Claude</span><span class="tag t-team">팀</span></span><hr>
+    <span class="d">3일차</span><span class="w">GitHub 저장소와 PR 규칙, 사이트 자동 배포, 디자인 가이드, 역할 확정</span><span class="ts"><span class="tag t-claude">Claude</span><span class="tag t-team">팀</span></span><hr>
     <span class="d">4일차</span><span class="w">디자인 가이드로 16개 화면 점검, 걸린 곳 전부 고치기</span><span class="ts"><span class="tag t-claude">Claude</span></span><hr>
     <span class="d">5일차</span><span class="w">팀원 저장소 합류, 자습서 공유, 에이전트 후보, 영상 A·B안</span><span class="ts"><span class="tag t-team">팀</span><span class="tag t-claude">Claude</span></span><hr>
     <span class="d">6일차</span><span class="w">공간 사진·프로필 생성, 에이전트 4개 테스트 완료</span><span class="ts"><span class="tag t-gpt">ChatGPT</span><span class="tag t-claude">Claude</span></span><hr>
@@ -451,7 +451,7 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
       <div class="say"><b>Zio가 보낸 말</b>총 4명이 공동으로 클로드 4개 계정에서 나들목 서비스를 코딩하려면 어떤 방식으로 프로젝트 환경을 만들어야 하는지 구체적으로 알려줘</div>
       <div class="grid g2" style="gap:10px">
         <div class="card"><h3>GitHub 저장소 하나</h3><p>PR로만 합치기</p></div>
-        <div class="card"><h3>Netlify</h3><p>합치면 사이트 자동 갱신</p></div>
+        <div class="card"><h3>GitHub Pages</h3><p>합치면 사이트 자동 갱신</p></div>
         <div class="card"><h3>CLAUDE.md</h3><p>모든 Claude가 먼저 읽는 규칙</p></div>
         <div class="card"><h3>디자인 가이드</h3><p>860px, 토큰, 버튼 44px</p></div>
       </div>
@@ -578,7 +578,7 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
     <line x1="1008" y1="428" x2="1008" y2="400" class="ln" marker-end="url(#ah)"/>
   </svg>
   <p style="font-size:14px;color:var(--muted)">실선은 지금 동작하는 연결, 점선은 다음 단계예요. 지금 사이트는 서버 없이 HTML·JS·데이터 파일만으로 움직여요.</p>
-  <aside class="note">전체 구성입니다. 사용자는 브라우저로 정적 사이트에 들어와요. 화면은 app.js가 시연 데이터 파일을 읽어 그리고, 팔로우·구독 같은 내 활동은 그 브라우저에만 저장돼요. 백엔드와 AI 서버 함수는 DB 설계와 SQL 초안까지 만들어 두었고 다음 단계예요. 코드는 GitHub에 PR로만 합치고, 합치면 Netlify가 자동으로 사이트를 다시 배포합니다.</aside>
+  <aside class="note">전체 구성입니다. 사용자는 브라우저로 정적 사이트에 들어와요. 화면은 app.js가 시연 데이터 파일을 읽어 그리고, 팔로우·구독 같은 내 활동은 그 브라우저에만 저장돼요. 백엔드와 AI 서버 함수는 DB 설계와 SQL 초안까지 만들어 두었고 다음 단계예요. 코드는 GitHub에 PR로만 합치고, 합치면 GitHub Pages가 자동으로 사이트를 다시 배포합니다.</aside>
 </div></section>
 
 <!-- 신규 · 시스템 구성도 ② -->
@@ -834,7 +834,7 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
       <tr><td><span class="tag t-claude">Claude + Figma</span></td><td>BI를 피그마로, 전용 폰트 나들목체</td></tr>
       <tr><td><span class="tag t-claude">Claude Code</span></td><td>4명이 CLAUDE.md 규칙으로 화면·데이터 작업, PR 20개</td></tr>
       <tr><td><span class="tag t-claude">에이전트 지침</span></td><td>.claude/agents 안 .md 5개 (취향 추천, 첫 방문, 댓글, 자동완성, 승인)</td></tr>
-      <tr><td><span class="tag t-team">GitHub · Netlify</span></td><td>저장소 하나, main에 합치면 자동 배포</td></tr>
+      <tr><td><span class="tag t-team">GitHub · GitHub Pages</span></td><td>저장소 하나, main에 합치면 자동 배포</td></tr>
       <tr><td><span class="tag t-gpt">ChatGPT</span></td><td>공간 사진 50장, 작가 프로필 22장, BI 로고 개선</td></tr>
       <tr><td><span class="tag t-gem">Gemini</span></td><td>방문 요약 팝업·모바일 하단 탭 시안</td></tr>
       <tr><td><span class="tag t-video">영상 AI</span></td><td>hyper, lemoopuscar로 16:9 영상 1차본 2개</td></tr>
@@ -879,7 +879,7 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
     <span class="arrow" style="font-size:40px">→</span>
     <div style="display:flex;flex-direction:column;gap:12px;width:250px">
       <div class="card" style="background:var(--navy);color:var(--ivory);border:0"><b>GitHub 저장소</b><p>PR로만 합치기</p></div>
-      <div class="card" style="background:var(--navy);color:var(--ivory);border:0"><b>Netlify</b><p>합치면 사이트 자동 갱신</p></div>
+      <div class="card" style="background:var(--navy);color:var(--ivory);border:0"><b>GitHub Pages</b><p>합치면 사이트 자동 갱신</p></div>
     </div>
   </div>
   <aside class="note">도구가 많아지면 결과가 흩어지기 쉬워요. 저희는 모든 결과를 Claude가 가이드에 맞춰 저장소 하나로 옮기게 했습니다. ChatGPT와 Gemini는 PC에 바로 저장을 못 해서, 결과물과 함께 작업 기록을 md 파일로 남겨 달라고 했어요. 이 발표 자료도 그 기록으로 만들었습니다.</aside>
