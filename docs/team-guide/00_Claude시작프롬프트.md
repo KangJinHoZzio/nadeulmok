@@ -16,7 +16,7 @@
 - 글꼴은 나들목체(Nadeulmok Sans): 전용 둥근 고딕, 굵기 300/400/500/700/800, 한글 11,172자+라틴, 한자 없음. 나눔스퀘어라운드+Nunito 기반 OFL 파생 서체(배포 시 OFL.txt 동봉, 폰트 단독 판매 금지). CSS: "Nadeulmok Sans", "Pretendard Variable", Pretendard, sans-serif.
 
 ## 산출물
-- 원본: GitHub 저장소 KangJinHoZzio/nadeulmok (비공개, PR로만 합침, merge는 Zio). 배포 https://nadeulmok-art.netlify.app (main 자동 배포, PR마다 미리보기). 작업 규칙은 저장소 CLAUDE.md, 역할은 docs/team-dev/역할분담.md, 화면 규칙은 docs/design-guide/디자인가이드.md.
+- 원본: GitHub 저장소 KangJinHoZzio/nadeulmok (비공개, PR로만 합침, merge는 Zio). 배포 https://kangjinhozzio.github.io/nadeulmok (GitHub Pages, main 자동 배포, PR 미리보기 없음). 작업 규칙은 저장소 CLAUDE.md, 역할은 docs/team-dev/역할분담.md, 화면 규칙은 docs/design-guide/디자인가이드.md.
   - 구성: index.html 시작 화면, site/ 16개 화면(PC·모바일 겸용, 860px에서 전환), assets/(css 토큰, js, 나들목체, BI 이미지), data/ JSON, demo/(나들목 데모, 최종 시연용 원본), supabase/migrations SQL, docs/.
   - 시연 계정 '그림산책'(어느 로그인 버튼이든 이 계정), 기록은 브라우저 localStorage에만, '시연 초기화' 버튼, 시연 시각 12/28 12:00 고정.
   - 색·글꼴은 개별 화면에 직접 쓰지 말고 assets/css/tokens.css 토큰을 쓴다. 버튼은 알약형(높이 44·48, 작은 36), Coral 주인공 버튼은 한 화면에 하나·글자 15px 800. supabase/는 고치지 않는다. demo/는 최종 시연용 원본이라 Zio에게 알리고 한 번에 한 PR로 고친다.
