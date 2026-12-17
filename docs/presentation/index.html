@@ -121,6 +121,16 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
 .flow .fp{background:var(--navy);color:var(--ivory)}
 .flow .fo{background:var(--green-soft);color:var(--green);font-weight:700}
 .flow .fa{color:var(--coral);font-weight:800;font-size:22px;align-self:center;text-align:center}
+.lang .langbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.lang .langbar b{margin:0}
+.lt{display:inline-flex;border:1.5px solid var(--navy);border-radius:999px;overflow:hidden;flex:none}
+.lt button{font:inherit;font-size:13px;font-weight:700;padding:5px 14px;border:0;background:transparent;color:var(--navy);cursor:pointer}
+.lt button.on{background:var(--navy);color:var(--ivory)}
+.lang[data-lang="en"] .l-ko,.lang[data-lang="ko"] .l-en{display:none}
+table.mid td{vertical-align:middle}
+.qrbox{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;text-decoration:none;color:#AEB8C6;font-size:12px}
+.qrbox svg.qr{width:128px;height:128px;display:block;border-radius:8px}
+@media print{.lt{display:none}}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}
@@ -276,11 +286,11 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
   </div>
   <div class="grid g4 fill" style="align-content:start">
     <div class="card" style="background:var(--coral-soft);border:0"><span class="tag t-claude" style="background:#fff">Claude</span><p style="margin-top:12px"><b>뼈대 전부</b><br>조사, 기획서, BI 피그마, 나들목체, 디자인 가이드, 16개 화면, GitHub, 배포, 에이전트, 자습서</p></div>
-    <div class="card" style="background:var(--green-soft);border:0"><span class="tag t-gpt" style="background:#fff">ChatGPT</span><p style="margin-top:12px"><b>그림</b><br>공간 사진 50장, 작가 프로필 22장, BI 로고 개선 시안</p></div>
-    <div class="card" style="background:var(--amber-soft);border:0"><span class="tag t-gem" style="background:#fff">Gemini</span><p style="margin-top:12px"><b>디자인 개선안</b><br>방문 요약 팝업 3가지 시안, 모바일 하단 탭 아이콘과 색</p></div>
+    <div class="card" style="background:var(--green-soft);border:0"><span class="tag t-gpt" style="background:#fff">ChatGPT</span> <span class="tag t-gem" style="background:#fff">Gemini</span><p style="margin-top:12px"><b>그림</b><br>공간 사진 50장, 작가 프로필 22장, BI 로고 개선 시안</p><p style="margin-top:8px"><b>디자인 개선안</b><br>방문 요약 팝업 3가지 시안, 모바일 하단 탭 아이콘과 색</p></div>
+    <div class="card" style="background:var(--coral-soft);border:0"><span class="tag t-claude" style="background:#fff">Claude</span><p style="margin-top:12px"><b>HTML 페이지</b><br>HTML 페이지 전체 완성 및 검수</p></div>
     <div class="card" style="background:#DFE5EE;border:0"><span class="tag t-video" style="background:#fff">영상 AI</span><p style="margin-top:12px"><b>홍보 영상 1차본 2개</b><br>Claude로 방향과 장면 프롬프트를 짜고 hyper, lemoopuscar로 생성</p></div>
   </div>
-  <aside class="note">사람은 동훈 동영상 제작, 진호 UI와 디자인 퀄리티 개선, 지연 HTML 페이지 제작, 성중 에이전트 기획과 적용으로 나눴고, AI도 잘하는 일로 나눴어요. Claude는 뼈대, ChatGPT는 그림, Gemini는 디자인 개선안, 영상은 영상 AI입니다.</aside>
+  <aside class="note">사람은 동훈 동영상 제작, 진호 UI와 디자인 퀄리티 개선, 지연 HTML 페이지 제작, 성중 에이전트 기획과 적용으로 나눴고, AI도 잘하는 일로 나눴어요. Claude는 뼈대와 HTML 페이지 완성·검수, ChatGPT는 그림, Gemini는 디자인 개선안, 영상은 영상 AI입니다.</aside>
 </div></section>
 
 <!-- 8 일주일 -->
@@ -293,7 +303,7 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
     <span class="d">3일차</span><span class="w">GitHub 저장소와 PR 규칙, 사이트 자동 배포, 디자인 가이드, 역할 확정</span><span class="ts"><span class="tag t-claude">Claude</span><span class="tag t-team">팀</span></span><hr>
     <span class="d">4일차</span><span class="w">디자인 가이드로 16개 화면 점검, 걸린 곳 전부 고치기</span><span class="ts"><span class="tag t-claude">Claude</span></span><hr>
     <span class="d">5일차</span><span class="w">팀원 저장소 합류, 자습서 공유, 에이전트 후보, 영상 A·B안</span><span class="ts"><span class="tag t-team">팀</span><span class="tag t-claude">Claude</span></span><hr>
-    <span class="d">6일차</span><span class="w">공간 사진·프로필 생성, 에이전트 4개 테스트 완료</span><span class="ts"><span class="tag t-gpt">ChatGPT</span><span class="tag t-claude">Claude</span></span><hr>
+    <span class="d">6일차</span><span class="w">공간 사진·프로필 생성, 에이전트 5개 테스트 완료</span><span class="ts"><span class="tag t-gpt">ChatGPT</span><span class="tag t-claude">Claude</span></span><hr>
     <span class="d">7일차</span><span class="w">팝업·하단 탭 개선안, BI 로고 개선, 역할 공지, 홍보 영상 1차본 2개</span><span class="ts"><span class="tag t-gem">Gemini</span><span class="tag t-gpt">ChatGPT</span><span class="tag t-video">영상 AI</span></span>
   </div>
   <aside class="note">슬랙 2조 채널 기록으로 정리한 일주일입니다. 시작은 Claude 채팅 하나에 아이디어를 적어 보낸 것이었어요. 앞의 사흘은 Claude 하나로 뼈대를 세웠고, 팀원이 합류한 뒤부터 ChatGPT, Gemini, 영상 AI가 붙었어요.</aside>
@@ -387,7 +397,7 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
 2. 개발자는 없고 총 4인
 3. 확보된것은 없고 가상의 작가, 도메인 시안 등을 만들어야해
 4. 서비스 컨셉 파일의 방향 유지하고</div>
-      <div class="did"><b>Claude가 한 일</b> 4단계 계획: 가상 작가와 콘텐츠 → 화면·시연 시나리오 → 휴대폰으로 누르는 데모 → 5명 테스트와 발표</div>
+      <div class="did"><b>Claude가 한 일</b> 4단계 계획: 가상 작가와 콘텐츠 → 화면·시연 시나리오 → 휴대폰으로 누르는 데모 → 4명 테스트와 발표</div>
     </div>
     <div style="display:flex;flex-direction:column;gap:16px">
       <div class="say"><b>Zio가 보낸 말</b>서울 화가 25명으로 확대하고 진행해줘</div>
@@ -760,7 +770,7 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
 <section class="slide"><div class="stage">
   <span class="kicker" style="color:var(--navy)">홍보 영상 ② 장면 프롬프트 · A안</span>
   <h2>공통 스타일을 모든 장면 끝에 붙여요</h2>
-  <div class="say" style="font-size:15px"><b>공통 스타일 (장면끼리 분위기를 맞춤)</b>Cinematic, photorealistic, warm late-afternoon natural light, ivory and warm beige tones with subtle coral accents, shallow depth of field, 35mm lens, slow and smooth camera movement, 16:9. No text, no captions, no logos, no watermark.</div>
+  <div class="say lang" data-lang="en" style="font-size:15px"><div class="langbar"><b>공통 스타일 (장면끼리 분위기를 맞춤)</b><span class="lt" role="group" aria-label="프롬프트 언어"><button type="button" data-l="ko">한글</button><button type="button" data-l="en" class="on">영어</button></span></div><span class="l-en">Cinematic, photorealistic, warm late-afternoon natural light, ivory and warm beige tones with subtle coral accents, shallow depth of field, 35mm lens, slow and smooth camera movement, 16:9. No text, no captions, no logos, no watermark.</span><span class="l-ko">시네마틱, 실사 느낌, 늦은 오후의 따뜻한 자연광, 아이보리와 따뜻한 베이지 톤에 은은한 코랄 포인트, 얕은 심도, 35mm 렌즈, 느리고 부드러운 카메라 움직임, 16:9. 글자·자막·로고·워터마크 없음.</span></div>
   <div class="grid g4 fill" style="align-content:start">
     <div class="card"><span class="tag t-video">3초</span><h3 style="margin-top:10px">1. 골목</h3><p>오래된 서울 골목, 끝에 낡은 초록 나무문, 카메라가 천천히 다가감</p></div>
     <div class="card"><span class="tag t-video">2초</span><h3 style="margin-top:10px">2. 문이 열림</h3><p>손이 문을 밀자 작업실의 따뜻한 빛이 새어 나옴</p></div>
@@ -828,7 +838,7 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
   <span class="kicker">사용한 툴과 클로드 스킬</span>
   <h2>무엇을 어디에 썼나</h2>
   <div class="row fill" style="gap:22px;align-items:flex-start">
-    <div class="card" style="padding:0;overflow:hidden;flex:1.35"><table class="ft">
+    <div class="card" style="padding:0;overflow:hidden;flex:1.35"><table class="ft mid">
       <tr><th>도구</th><th>쓴 곳</th></tr>
       <tr><td><span class="tag t-claude">Claude 채팅·프로젝트</span></td><td>유사 서비스 조사, 기획서, 이름, 인수인계 파일, 자습서</td></tr>
       <tr><td><span class="tag t-claude">Claude + Figma</span></td><td>BI를 피그마로, 전용 폰트 나들목체</td></tr>
@@ -893,11 +903,11 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
     <div class="card" style="flex:1"><div class="big" style="font-size:34px;color:var(--amber)">1</div><h3 style="margin-top:10px">로그인</h3><p>간편 로그인</p></div><span class="arrow">→</span><div class="card" style="flex:1"><div class="big" style="font-size:34px;color:var(--amber)">2</div><h3 style="margin-top:10px">팔로우</h3><p>작가 공간 팔로우</p></div><span class="arrow">→</span><div class="card" style="flex:1;border-color:var(--coral)"><div class="big" style="font-size:34px;color:var(--amber)">3</div><h3 style="margin-top:10px">콜렉터 구독</h3><p>공간마다 월 19,000원</p></div><span class="arrow">→</span><div class="card" style="flex:1"><div class="big" style="font-size:34px;color:var(--amber)">4</div><h3 style="margin-top:10px">방문 예약</h3><p>작업실 회차 고르기</p></div><span class="arrow">→</span><div class="card" style="flex:1"><div class="big" style="font-size:34px;color:var(--amber)">5</div><h3 style="margin-top:10px">MY 입장권</h3><p>예약 내역 확인</p></div>
   </div>
   <div class="grid g3" style="margin-top:6px">
-    <div class="card"><p style="font-size:14px;color:#AEB8C6">최종본 · GitHub Pages</p><p style="font-weight:800;font-size:20px">kangjinhozzio.github.io/nadeulmok</p><p style="font-size:14px;color:#AEB8C6;margin-top:10px">GitHub</p><p style="font-weight:800;font-size:17px">github.com/KangJinHoZzio/nadeulmok</p></div>
+    <div class="card" style="display:flex;gap:16px;align-items:center"><a class="qrbox" href="https://kangjinhozzio.github.io/nadeulmok/" target="_blank" rel="noopener"><svg class="qr" viewBox="-4 -4 37 37" role="img" aria-label="나들목 사이트 QR 코드" shape-rendering="crispEdges"><rect x="-4" y="-4" width="37" height="37" fill="#fff"/><path fill="#1A283C" d="M0 0h7v1h-7zM10 0h3v1h-3zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h3v1h-3zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h2v1h-2zM14 1h4v1h-4zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h3v1h-3zM14 2h3v1h-3zM19 2h2v1h-2zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM12 3h4v1h-4zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM16 4h4v1h-4zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM14 5h2v1h-2zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h1v1h-1zM11 7h2v1h-2zM15 7h2v1h-2zM19 7h2v1h-2zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h2v1h-2zM12 8h4v1h-4zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h5v1h-5zM1 9h1v1h-1zM4 9h2v1h-2zM8 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM19 9h6v1h-6zM28 9h1v1h-1zM2 10h2v1h-2zM5 10h4v1h-4zM11 10h1v1h-1zM14 10h3v1h-3zM20 10h4v1h-4zM0 11h1v1h-1zM4 11h2v1h-2zM8 11h4v1h-4zM14 11h2v1h-2zM18 11h1v1h-1zM21 11h5v1h-5zM27 11h1v1h-1zM0 12h2v1h-2zM3 12h1v1h-1zM5 12h2v1h-2zM10 12h1v1h-1zM13 12h3v1h-3zM17 12h1v1h-1zM19 12h1v1h-1zM25 12h2v1h-2zM0 13h1v1h-1zM4 13h2v1h-2zM12 13h2v1h-2zM16 13h9v1h-9zM28 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM5 14h4v1h-4zM10 14h2v1h-2zM13 14h3v1h-3zM18 14h1v1h-1zM21 14h2v1h-2zM25 14h2v1h-2zM0 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h2v1h-2zM23 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM6 16h2v1h-2zM9 16h2v1h-2zM12 16h3v1h-3zM17 16h1v1h-1zM19 16h2v1h-2zM25 16h2v1h-2zM0 17h2v1h-2zM4 17h2v1h-2zM7 17h1v1h-1zM10 17h2v1h-2zM13 17h1v1h-1zM16 17h1v1h-1zM19 17h6v1h-6zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM13 18h1v1h-1zM15 18h2v1h-2zM22 18h3v1h-3zM26 18h1v1h-1zM0 19h1v1h-1zM2 19h2v1h-2zM5 19h1v1h-1zM9 19h4v1h-4zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM21 19h2v1h-2zM24 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h2v1h-2zM6 20h1v1h-1zM9 20h2v1h-2zM12 20h2v1h-2zM17 20h1v1h-1zM19 20h6v1h-6zM26 20h3v1h-3zM8 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM18 21h3v1h-3zM24 21h5v1h-5zM0 22h7v1h-7zM9 22h2v1h-2zM13 22h8v1h-8zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h3v1h-3zM24 23h1v1h-1zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h2v1h-2zM17 24h2v1h-2zM20 24h5v1h-5zM26 24h3v1h-3zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM16 25h5v1h-5zM25 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h5v1h-5zM14 26h4v1h-4zM19 26h9v1h-9zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM12 27h2v1h-2zM15 27h1v1h-1zM18 27h1v1h-1zM20 27h4v1h-4zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h4v1h-4zM13 28h2v1h-2zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM26 28h1v1h-1z"/></svg><span>휴대폰으로 찍어 바로 접속</span></a><div style="min-width:0"><p style="font-size:14px;color:#AEB8C6">최종본 · GitHub Pages</p><p style="font-weight:800;font-size:17px;word-break:break-all">kangjinhozzio.github.io/<wbr>nadeulmok</p><p style="font-size:14px;color:#AEB8C6;margin-top:10px">GitHub</p><p style="font-weight:800;font-size:14.5px;word-break:break-all">github.com/<wbr>KangJinHoZzio/<wbr>nadeulmok</p></div></div>
     <div class="card"><p style="font-size:14px;color:#AEB8C6">로그인 처리 방식 (시연용)</p><p style="font-size:15.5px">카카오·네이버·Apple 중 어느 버튼이든 시연 계정 '그림산책'으로 들어가요. 실제 인증은 없고, 팔로우·댓글·예약·구독을 누를 때만 로그인 창이 떠요.</p></div>
     <div class="card"><p style="font-size:14px;color:#AEB8C6">저장과 결제</p><p style="font-size:15.5px">내 활동은 지금 쓰는 브라우저에만 저장되고, 맨 위 '시연 초기화'로 되돌려요. 결제는 일어나지 않고 작가·가격은 가상의 예시예요.</p></div>
   </div>
-  <aside class="note">이제 실제 사이트를 열어 30초만 눌러 볼게요. 로그인하고, 작가 공간 하나를 팔로우하고, 콜렉터로 구독한 뒤 작업실 방문 회차를 예약하면 MY에 입장권이 생겨요. 3장에서 보여 드린 그 흐름입니다. 로그인은 시연용이라 어느 버튼을 눌러도 같은 시연 계정으로 들어가고, 기록은 이 브라우저에만 남아요. 코드는 화면에 적힌 GitHub 저장소에 모두 있어요. 인터넷이 안 되면 3장 화면으로 대신 설명할게요.</aside>
+  <aside class="note">이제 실제 사이트를 열어 30초만 눌러 볼게요. 로그인하고, 작가 공간 하나를 팔로우하고, 콜렉터로 구독한 뒤 작업실 방문 회차를 예약하면 MY에 입장권이 생겨요. 3장에서 보여 드린 그 흐름입니다. 로그인은 시연용이라 어느 버튼을 눌러도 같은 시연 계정으로 들어가고, 기록은 이 브라우저에만 남아요. 화면의 QR 코드를 휴대폰으로 찍으면 같은 사이트가 바로 열려요. 코드는 화면에 적힌 GitHub 저장소에 모두 있어요. 인터넷이 안 되면 3장 화면으로 대신 설명할게요.</aside>
 </div></section>
 
 <!-- 34 숫자 -->
@@ -920,14 +930,14 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
 <!-- 35 사용자 테스트 -->
 <section class="slide"><div class="stage">
   <span class="kicker">사용자 테스트</span>
-  <h2>계획에 있던 "5명 테스트"</h2>
+  <h2>계획에 있던 "4명 테스트"</h2>
   <div class="grid g2 fill">
     <div class="card" style="display:flex;flex-direction:column;gap:14px">
       <h3>1일차에 세운 4단계 계획</h3>
       <div class="step"><i>1</i><p>가상 작가와 콘텐츠</p></div>
       <div class="step"><i>2</i><p>화면·시연 시나리오</p></div>
       <div class="step"><i>3</i><p>휴대폰으로 누르는 데모</p></div>
-      <div class="step"><i style="background:var(--coral)">4</i><p><b>5명 테스트</b>와 발표</p></div>
+      <div class="step"><i style="background:var(--coral)">4</i><p><b>4명 테스트</b>와 발표</p></div>
       <p style="font-size:14px;color:var(--muted)">근거: 13장 Claude 프로젝트 첫 계획</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:14px">
@@ -936,10 +946,10 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
         <tr><td>해 본 흐름</td><td>로그인 → 팔로우 → 콜렉터 구독 → 방문 예약 → MY 입장권</td></tr>
         <tr><td>막힌 곳</td><td><span class="tbd">*</span></td></tr>
         <tr><td>고친 것</td><td><span class="tbd">*</span></td></tr></table></div>
-      <div class="card" style="background:var(--amber-soft);border:0"><h3>아직이라면 다음 단계로</h3><p>5명에게 휴대폰으로 시연 흐름을 직접 눌러 보게 하고, 막힌 곳을 적어 고치기</p></div>
+      <div class="card" style="background:var(--amber-soft);border:0"><h3>아직이라면 다음 단계로</h3><p>4명에게 휴대폰으로 시연 흐름을 직접 눌러 보게 하고, 막힌 곳을 적어 고치기</p></div>
     </div>
   </div>
-  <aside class="note">처음 계획의 마지막 단계는 5명 테스트였어요. * 테스트를 했다면 누가 해 봤고 어디서 막혔고 무엇을 고쳤는지 말씀드리고, 아직이라면 바로 다음에 할 일로 소개합니다.</aside>
+  <aside class="note">처음 계획의 마지막 단계는 4명 테스트였어요. * 테스트를 했다면 누가 해 봤고 어디서 막혔고 무엇을 고쳤는지 말씀드리고, 아직이라면 바로 다음에 할 일로 소개합니다.</aside>
 </div></section>
 
 <!-- 36 막혔던 순간 -->
@@ -992,7 +1002,7 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
     </table></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:14px">
       <div class="card" style="background:var(--green-soft);border:0"><h3>팀 강점</h3><ul><li>규칙 파일 하나로 4명의 Claude가 같은 모양</li><li>PR로만 합쳐서 기록이 남고 되돌리기 쉬움</li><li>도구마다 잘하는 일만 맡김</li></ul></div>
-      <div class="card" style="background:var(--coral-soft);border:0"><h3>개선 제안</h3><ul><li>실제 로그인과 DB(Supabase) 연결</li><li>AI 호출은 서버 함수로 옮기기</li><li>5명 사용자 테스트로 흐름 확인 <span class="tbd">*</span></li></ul></div>
+      <div class="card" style="background:var(--coral-soft);border:0"><h3>개선 제안</h3><ul><li>실제 로그인과 DB(Supabase) 연결</li><li>AI 호출은 서버 함수로 옮기기</li><li>4명 사용자 테스트로 흐름 확인 <span class="tbd">*</span></li></ul></div>
     </div>
   </div>
   <aside class="note">피드백을 받으면 결정을 한 번에 모든 화면과 문서에 반영했어요. 용어를 공간으로 바꾼 것, 디자인 가이드 점검, 이름 통일, 팝업 세 번 고친 것, 날짜를 일차로 바꾼 것, 그리고 오늘 취향 추천을 더한 것까지요. 저희 강점은 같은 규칙으로 여러 명이 일한 것이고, 개선할 점은 실제 로그인과 서버, 그리고 사용자 테스트예요.</aside>
@@ -1005,7 +1015,7 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
   <div class="card" style="background:var(--navy);color:var(--ivory);border:0;padding:16px 22px"><p style="font-size:15px;color:var(--amber);font-weight:700;margin-bottom:6px">미완성 · 지금은 시연용인 것</p><div class="grid g4" style="gap:14px"><p style="font-size:15px">로그인: 실제 인증 없이 시연 계정 하나</p><p style="font-size:15px">데이터: 서버 DB 없이 브라우저에만 저장 (Supabase 16개 표는 SQL 초안)</p><p style="font-size:15px">AI: 자동완성 완성본과 댓글 2단계 판정은 서버 함수 전</p><p style="font-size:15px">결제·관리자 권한: 화면에서만 흉내, 서버 확인 필요</p></div></div>
   <div class="grid g3 fill" style="align-content:start">
     <div class="card" style="background:#DFE5EE;border:0"><span class="tag t-video" style="background:#fff">홍보 영상</span><ul style="margin-top:10px"><li>두 영상 모두 480p → 1080p로 (릴스도 원본 화질을 따라감)</li><li>hyper: 유럽풍 골목을 서울 골목으로, 15초쯤 어두운 구간 빼기</li><li>lemoopuscar: 자막을 나들목체로, 끝 장면의 작은 배너 빼거나 키우기</li></ul><p style="font-size:14px;color:var(--muted);margin-top:8px">34~35장 "다음에 고칠 것"</p></div>
-    <div class="card" style="background:var(--coral-soft);border:0"><span class="tag t-claude" style="background:#fff">사이트</span><ul style="margin-top:10px"><li>5명 사용자 테스트와 결과 반영 <span class="tbd">*</span></li><li>에이전트 후보 중 남은 것: 문장 검색, 예약 대기 안내, 공간 질문 답하기 <span class="tbd">*</span></li></ul><p style="font-size:14px;color:var(--muted);margin-top:8px">19장 에이전트 후보</p></div>
+    <div class="card" style="background:var(--coral-soft);border:0"><span class="tag t-claude" style="background:#fff">사이트</span><ul style="margin-top:10px"><li>4명 사용자 테스트와 결과 반영 <span class="tbd">*</span></li><li>에이전트 후보 중 남은 것: 문장 검색, 예약 대기 안내, 공간 질문 답하기 <span class="tbd">*</span></li></ul><p style="font-size:14px;color:var(--muted);margin-top:8px">19장 에이전트 후보</p></div>
     <div class="card" style="background:var(--green-soft);border:0"><span class="tag t-gpt" style="background:#fff">넓히기</span><ul style="margin-top:10px"><li>서울 화가 작업실 25곳에서 와이너리·브랜드 같은 다른 분야로 <span class="tbd">*</span></li></ul><p style="font-size:14px;color:var(--muted);margin-top:8px">14장 이름을 고른 이유</p></div>
   </div>
   <aside class="note">먼저 아직 시연용인 부분을 솔직하게 말씀드릴게요. 로그인, 데이터 저장, AI 호출, 결제와 관리자 권한은 화면에서 흐름만 보여 주고, 실제 서버는 다음 단계예요. 앞으로 할 일입니다. 영상은 두 개 모두 1080p로 다시 뽑고, hyper는 서울 골목으로, lemoopuscar는 자막을 나들목체로 바꿀 거예요. 사이트는 사용자 테스트와 남은 에이전트 후보를 이어 갑니다. * 나들목이라는 이름을 고른 이유처럼, 화가 다음 분야로 넓히는 것도 생각하고 있어요. *</aside>
@@ -1074,6 +1084,7 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
     else if(e.key==='f'||e.key==='F'||e.key==='ㄹ')toggleFs();
   });
   function toggleFs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+  document.querySelectorAll('.lang .lt button').forEach(b=>b.addEventListener('click',e=>{const box=b.closest('.lang');box.dataset.lang=b.dataset.l;box.querySelectorAll('.lt button').forEach(x=>x.classList.toggle('on',x===b));b.blur();e.stopPropagation()}));
   document.getElementById('prev').onclick=()=>go(idx()-1);
   document.getElementById('next').onclick=()=>go(idx()+1);
   document.getElementById('noteBtn').onclick=()=>notes.classList.toggle('on');
