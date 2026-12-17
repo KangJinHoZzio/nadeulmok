@@ -1013,13 +1013,13 @@ site/video.html 의 VIDEOS 에서 ig 영상 파일 이름만 이걸로 바꿔줘
   <label class="done-row"><input type="checkbox" data-done="15"> 이 장을 끝냈어요</label>
 </section>
 
-<section class="sec w" id="c16" data-ch="16" data-role="sj" data-title="에이전트 4개">
+<section class="sec w" id="c16" data-ch="16" data-role="sj" data-title="에이전트 5개">
   <div class="kick">16장 <span class="who">성중</span></div>
-  <h2>실제로 붙인 에이전트 4개</h2>
+  <h2>실제로 붙인 에이전트 5개</h2>
   <p class="lead">에이전트마다 <code>.claude/agents/</code> 폴더에 작업 지침(.md)을 만들어 두었어요. 기능을 만들거나 고칠 때 이 지침을 Claude에게 읽히면, 누가 고쳐도 같은 규칙을 지켜요.</p>
   <div class="meta">
-    <div><b>목표</b>4개 에이전트가 어디서 무엇을 하는지 알고, 하나를 직접 테스트하기</div>
-    <div><b>준비물</b><code>.claude/agents/</code> 지침 4개, <code>docs/team-dev/에이전트_적용_학습서.html</code></div>
+    <div><b>목표</b>5개 에이전트가 어디서 무엇을 하는지 알고, 하나를 직접 테스트하기</div>
+    <div><b>준비물</b><code>.claude/agents/</code> 지침 5개, <code>docs/team-dev/에이전트_적용_학습서.html</code></div>
     <div><b>시간</b>1시간</div>
   </div>
   <div class="tw"><table>
@@ -1028,6 +1028,7 @@ site/video.html 의 VIDEOS 에서 ig 영상 파일 이름만 이걸로 바꿔줘
     <tr><td><b>댓글 욕설·비방 차단</b></td><td>게시물</td><td>등록 직전에 검사해 통과·차단·보류. 정상적인 비판은 막지 않음.</td><td><code>comment-moderation.md</code><br><code>assets/js/comment-moderation.js</code></td></tr>
     <tr><td><b>글 자동완성</b></td><td>스튜디오</td><td>작가가 짧게 쓰면 AI가 완성. 원문은 항상 보존하고 "승인 대기"로.</td><td><code>auto-complete-post.md</code><br><code>assets/js/auto-complete-post.js</code></td></tr>
     <tr><td><b>승인·게시</b></td><td>관리자</td><td>슈퍼 어드민이 "승인"을 눌러야만 공개. AI는 공개하지 않음.</td><td><code>approve-and-publish.md</code></td></tr>
+    <tr><td><b>작가 팔로우 취향 추천</b></td><td>홈</td><td>질문 3개(장르·분위기·지역)로 팔로우할 공간 1~3곳 추천. AI 호출 없이 규칙으로 고르고, 팔로우는 방문자가 직접.</td><td><code>follow-taste-recommender.md</code><br><code>assets/js/taste-recommender.js</code></td></tr>
   </table></div>
   <div class="cols">
     <div class="card">
@@ -1037,6 +1038,7 @@ site/video.html 의 VIDEOS 에서 ig 영상 파일 이름만 이걸로 바꿔줘
         <li>Claude에게 지침을 읽히고 지금 코드가 지침대로 되어 있는지 확인하게 해요.</li>
         <li>사이트에서 직접 시험해요. 예: 게시물 댓글에 일부러 거친 말을 써서 막히는지, 정상 비판은 통과하는지.</li>
         <li>스튜디오에서 짧은 글 → 자동완성 → 관리자 화면에서 승인 → 공개 순서를 눌러 봐요.</li>
+        <li>홈에서 "작가 팔로우 취향 추천" → 질문 3개 → 추천 카드에서 팔로우를 눌러, 홈 "내가 팔로우한 공간"에 나오는지 봐요.</li>
         <li>결과를 "되는 것 / 안 되는 것"으로 적어 팀 채널에 공유해요.</li>
       </ol>
     </div>
@@ -1049,7 +1051,7 @@ site/video.html 의 VIDEOS 에서 ig 영상 파일 이름만 이걸로 바꿔줘
     </div>
   </div>
   <div class="ok"><h3>잘 됐는지 확인</h3><ul>
-    <li>4개 모두 "사람이 누르는 단계"가 살아 있어요. AI가 혼자 공개하거나 삭제하지 않아요.</li>
+    <li>5개 모두 "사람이 누르는 단계"가 살아 있어요. AI가 혼자 공개하거나 삭제하지 않아요.</li>
   </ul></div>
   <div class="stuck"><h3>막히면</h3><ul>
     <li>API 키는 브라우저 코드나 저장소에 절대 넣지 않아요. 지금은 <code>YOUR-PROJECT</code> 같은 자리 표시만 있어요.</li>
