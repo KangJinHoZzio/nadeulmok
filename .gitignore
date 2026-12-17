@@ -17,3 +17,6 @@ __pycache__/
 node_modules/
 # 압축본은 저장소에 넣지 않음
 *.zip
+# PC 작업 폴더의 큰 파일(영상 원본·발표 준비물)은 저장소에 넣지 않음
+/Presentations/
+/*.mp4
