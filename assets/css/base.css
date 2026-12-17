@@ -127,6 +127,7 @@ p{margin:0 0 .8em}
 @media (max-width:1180px){.hero .hobby{width:260px;right:var(--sp-6)}}
 /* 모바일 히어로 압축형: 심볼은 오른쪽 위 작게, 설명 숨김, 버튼 두 개 한 줄 */
 @media (max-width:860px){.hero{padding:var(--sp-5) var(--sp-5) var(--sp-5);margin-top:var(--sp-4)}.hero .hobby{position:absolute;transform:none;top:var(--sp-4);right:var(--sp-4);width:88px}.hero h1{font-size:22px;line-height:1.3;margin-top:var(--sp-2)!important;padding-right:96px}.hero p{display:none}.hero .row{flex-wrap:nowrap;gap:var(--sp-2);margin-top:var(--sp-4)!important}.hero .row .btn{flex:1;min-width:0;padding:0 var(--sp-3);font-size:var(--fs-sm)}}
+@media (max-width:860px){.hero .row.hero-actions{flex-wrap:wrap}.hero .row .btn.taste{flex:1 1 100%}} /* 취향 추천 버튼이 있으면 한 줄을 다 쓰고, 나머지 두 버튼은 아래 줄 */
 
 /* 공간 상세 */
 .cover{display:block;width:100%;height:240px;object-fit:cover;background:var(--placeholder);border-radius:0 0 var(--radius-lg) var(--radius-lg)}
@@ -187,6 +188,18 @@ textarea.in{min-height:90px;resize:vertical}
 .sheet .close{position:absolute;right:var(--sp-3);top:var(--sp-3);width:var(--tap);height:var(--tap);border:0;background:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted)}
 .sheet .close:hover{color:var(--ink)}
 @media (min-width:861px){.sheet-bg{align-items:center}.sheet{border-radius:var(--radius-lg)}}
+/* 작가 팔로우 취향 추천 시트 (assets/js/taste-recommender.js) */
+.btn.taste[hidden]{display:none}
+#taste-recommender{max-height:88vh;overflow-y:auto}
+.tr-step{color:var(--muted);font-size:var(--fs-sm);margin:0 0 var(--sp-1)}
+.tr-opts{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-4) 0}
+.tr-opts .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--card)}
+.tr-opts .chip[disabled]{opacity:.45;cursor:not-allowed}
+.tr-nav{display:flex;justify-content:space-between;gap:var(--sp-2);margin-top:var(--sp-5)}
+.tr-card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-4);margin-top:var(--sp-3)}
+.tr-card h3{margin:0}
+.tr-card .row{margin-top:var(--sp-3);gap:var(--sp-2)}
+.tr-why{font-size:var(--fs-sm);color:var(--green);font-weight:700;margin:var(--sp-2) 0 0}
 .sheet .sns{display:block;width:100%;min-height:var(--btn-h-lg);border-radius:var(--radius-pill);border:0;font-weight:700;margin-top:var(--sp-3);cursor:pointer}
 .sns.kakao{background:#FEE500;color:#191919} /* 카카오 공식색: 이 버튼에만 (가이드 3-2) */
 .sns.naver{background:#03C75A;color:#fff}   /* 네이버 공식색 */
