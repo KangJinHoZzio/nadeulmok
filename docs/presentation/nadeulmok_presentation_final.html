@@ -224,7 +224,7 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
       <tr><td><span class="sd ok"></span><b>관리자</b></td><td>admin.html</td><td>자동완성 글 승인·반려</td></tr>
     </table></div>
   </div>
-  <div class="lg"><span><i class="sd ok"></i>시연 가능 (눌러서 끝까지 동작)</span><span><i class="sd demo"></i>시연용 (결제·로그인·주문은 흉내만)</span><span><i class="sd srv"></i>AI 부분은 서버 단계</span><span class="lgx">기록은 모두 이 브라우저에만 저장</span></div>
+  <div class="lg"><span><i class="sd ok"></i>시연 가능 (눌러서 끝까지 동작)</span><span><i class="sd demo"></i>시연용 (결제·로그인·주문은 흉내만)</span><span><i class="sd srv"></i>AI 부분은 서버 단계</span><span class="lgx">기록은 브라우저 + Supabase 사본</span></div>
   <p style="font-size:15px;color:var(--muted)">이 밖에 이용약관, 개인정보, 영상 화면(유튜브풍·인스타그램풍)까지 19개 HTML이 PC와 모바일에서 한 코드로 움직여요. 860px에서 배치가 바뀌어요.</p>
   <aside class="note">화면을 하나씩 보면 이렇습니다. 둘러보는 쪽은 홈, 검색, 공간 상세, 게시물이고, 행동하는 쪽은 구독, 방문 예약, MY 화면들이에요. 작가는 스튜디오, 운영자는 관리자 화면을 써요. 이름 앞 초록 점은 시연에서 끝까지 눌러 볼 수 있는 화면, 노란 점은 결제·로그인·주문을 흉내만 내는 화면, 회색 점은 AI 부분이 서버 단계인 화면이에요. 약관·개인정보·영상 화면까지 합치면 HTML 파일은 19개예요.</aside>
 </div></section>
@@ -627,13 +627,13 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
     <rect x="580" y="20" width="250" height="190" rx="16" fill="#fff" stroke="#246B4B" stroke-width="2.5"/>
     <text x="598" y="54" class="b" fill="#246B4B">데이터 (지금)</text>
     <text x="598" y="90" class="m">시연 데이터</text><text x="598" y="114" class="s">db_seed.json → data.js</text><text x="598" y="136" class="s">공간 27·회차 75·글 50</text>
-    <text x="598" y="170" class="m">내 활동</text><text x="598" y="194" class="s">이 브라우저(localStorage)</text>
+    <text x="598" y="170" class="m">내 활동</text><text x="598" y="194" class="s">이 브라우저 + Supabase에 사본</text>
 
     <rect x="580" y="250" width="250" height="160" rx="16" fill="#F9F6F1" stroke="#5E6877" stroke-width="2" stroke-dasharray="7 6"/>
-    <text x="598" y="284" class="b" fill="#5E6877">백엔드 · AI (다음 단계)</text>
-    <text x="598" y="318" class="s">Supabase DB 16개 표 (SQL 초안)</text>
-    <text x="598" y="346" class="s">서버 함수 + Claude API</text>
-    <text x="598" y="374" class="s">자동완성 · 댓글 AI 판정</text>
+    <text x="598" y="284" class="b" fill="#5E6877">백엔드 · AI</text>
+    <text x="598" y="318" class="s">Supabase DB 표 16개 + 좋아요</text>
+    <text x="598" y="346" class="s">사이트 연결 완료, 처음 설정 남음</text>
+    <text x="598" y="374" class="s">다음: 서버 함수 + Claude API</text>
     <text x="598" y="398" class="s">API 키는 서버에만</text>
 
     <rect x="880" y="20" width="256" height="84" rx="14" fill="#fff" stroke="#1A283C" stroke-width="2"/>
@@ -648,14 +648,14 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
 
     <line x1="152" y1="220" x2="198" y2="220" class="ln" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="175" y="210" class="xs" text-anchor="middle">접속</text>
     <line x1="532" y1="120" x2="578" y2="120" class="ln" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="555" y="110" class="xs" text-anchor="middle">읽기·저장</text>
-    <line x1="532" y1="330" x2="578" y2="330" class="ln" stroke-dasharray="5 5" marker-end="url(#ah)"/><text x="555" y="320" class="xs" text-anchor="middle">다음</text>
+    <line x1="532" y1="330" x2="578" y2="330" class="ln" stroke-dasharray="5 5" marker-end="url(#ah)"/><text x="555" y="320" class="xs" text-anchor="middle">사본</text>
     <line x1="878" y1="230" x2="534" y2="230" class="ln" marker-end="url(#ah)"/><text x="855" y="222" class="xs" text-anchor="end">배포</text>
     <line x1="1008" y1="294" x2="1008" y2="254" class="ln" marker-end="url(#ah)"/>
     <line x1="1008" y1="148" x2="1008" y2="108" class="ln" marker-end="url(#ah)"/>
     <line x1="1008" y1="428" x2="1008" y2="400" class="ln" marker-end="url(#ah)"/>
   </svg>
-  <p style="font-size:14px;color:var(--muted)">실선은 지금 동작하는 연결, 점선은 다음 단계예요. 지금 사이트는 서버 없이 HTML·JS·데이터 파일만으로 움직여요.</p>
-  <aside class="note">전체 구성입니다. 사용자는 브라우저로 정적 사이트에 들어와요. 화면은 app.js가 시연 데이터 파일을 읽어 그리고, 팔로우·구독 같은 내 활동은 그 브라우저에만 저장돼요. 백엔드와 AI 서버 함수는 DB 설계와 SQL 초안까지 만들어 두었고 다음 단계예요. 코드는 GitHub에 PR로만 합치고, 합치면 GitHub Pages가 자동으로 사이트를 다시 배포합니다.</aside>
+  <p style="font-size:14px;color:var(--muted)">실선은 지금 동작하는 연결, 점선은 설정이 남았거나 다음 단계인 연결이에요. 화면은 HTML·JS·데이터 파일만으로 그리고, 내 활동은 Supabase에도 사본으로 저장해요.</p>
+  <aside class="note">전체 구성입니다. 사용자는 브라우저로 정적 사이트에 들어와요. 화면은 app.js가 시연 데이터 파일을 읽어 그리고, 팔로우·구독 같은 내 활동은 그 브라우저에 저장되고, 같은 내용을 Supabase DB에도 사본으로 저장해요. DB는 표 16개와 좋아요 표까지 만들어 사이트와 연결했고, 처음 한 번 설정만 남았어요. AI 서버 함수는 다음 단계예요. 코드는 GitHub에 PR로만 합치고, 합치면 GitHub Pages가 자동으로 사이트를 다시 배포합니다.</aside>
 </div></section>
 
 <!-- 신규 · 시스템 구성도 ② -->
@@ -736,13 +736,13 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
     <line x1="272" y1="289" x2="328" y2="289" class="ln" marker-end="url(#ah2)"/>
 
     <rect x="0" y="372" width="1136" height="64" rx="14" fill="#ECEAE5"/>
-    <text x="568" y="400" class="m" text-anchor="middle">이 브라우저 저장소 (localStorage)</text>
+    <text x="568" y="400" class="m" text-anchor="middle">이 브라우저 저장소 (localStorage) · 팔로우·좋아요·댓글·구독은 Supabase에도 사본</text>
     <text x="568" y="424" class="s" text-anchor="middle">팔로우 · 좋아요 · 댓글 · 구독 · 자동완성 글 상태(승인 대기 → 공개·반려)</text>
     <line x1="95" y1="236" x2="95" y2="370" class="ln dash"/><line x1="420" y1="236" x2="420" y2="370" class="ln dash"/><line x1="715" y1="236" x2="715" y2="370" class="ln dash"/><line x1="1011" y1="236" x2="1011" y2="370" class="ln dash"/>
     <line x1="480" y1="320" x2="480" y2="370" class="ln dash"/>
   </svg>
   <p style="font-size:14px;color:var(--muted)"><span class="st live sm">초록</span> 사이트에서 동작 · <span class="st half sm">노랑</span> 흐름은 동작, AI 부분은 규칙·프롬프트 단계 · 점선은 데이터를 읽고 쓰는 곳</p>
-  <aside class="note">화면 기준으로 보면, 홈에는 첫 방문 대시보드와 취향 추천이 있고, 작가가 스튜디오에서 자동완성을 누르면 글이 승인 대기로 넘어가요. 관리자가 승인해야 게시물로 공개되고, 그 게시물의 댓글은 등록할 때 욕설 차단을 거쳐요. 지금은 모든 기록이 브라우저 저장소 한곳을 같이 써서 화면끼리 이어져요.</aside>
+  <aside class="note">화면 기준으로 보면, 홈에는 첫 방문 대시보드와 취향 추천이 있고, 작가가 스튜디오에서 자동완성을 누르면 글이 승인 대기로 넘어가요. 관리자가 승인해야 게시물로 공개되고, 그 게시물의 댓글은 등록할 때 욕설 차단을 거쳐요. 화면끼리는 브라우저 저장소 한곳을 같이 써서 이어지고, 팔로우·좋아요·댓글·구독은 Supabase DB에도 사본이 남아요. 자동완성 글과 승인 대기는 아직 브라우저에만 있어요.</aside>
 </div></section>
 
 <!-- 20 ChatGPT BI -->
@@ -972,7 +972,7 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
       <tr><th>도구</th><th>쓴 곳</th></tr>
       <tr><td><span class="tag t-claude">Claude 채팅·프로젝트</span></td><td>유사 서비스 조사, 기획서, 이름, 인수인계 파일, 자습서</td></tr>
       <tr><td><span class="tag t-claude">Claude + Figma</span></td><td>BI를 피그마로, 전용 폰트 나들목체</td></tr>
-      <tr><td><span class="tag t-claude">Claude Code</span></td><td>4명이 CLAUDE.md 규칙으로 화면·데이터 작업, PR 28개</td></tr>
+      <tr><td><span class="tag t-claude">Claude Code</span></td><td>4명이 CLAUDE.md 규칙으로 화면·데이터 작업, PR 36개</td></tr>
       <tr><td><span class="tag t-claude">에이전트 지침</span></td><td>.claude/agents 안 .md 5개 (취향 추천, 첫 방문, 댓글, 자동완성, 승인)</td></tr>
       <tr><td><span class="tag t-team">GitHub · GitHub Pages</span></td><td>저장소 하나, main에 합치면 자동 배포</td></tr>
       <tr><td><span class="tag t-gpt">ChatGPT</span></td><td>공간 사진 50장, 작가 프로필 22장, BI 로고 개선</td></tr>
@@ -1035,9 +1035,9 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
   <div class="grid g3" style="margin-top:6px">
     <div class="card" style="display:flex;gap:16px;align-items:center"><a class="qrbox" href="https://kangjinhozzio.github.io/nadeulmok/" target="_blank" rel="noopener"><svg class="qr" viewBox="-4 -4 45 45" role="img" aria-label="나들목 사이트 QR 코드" shape-rendering="crispEdges"><rect x="-4" y="-4" width="45" height="45" fill="#fff"/><path fill="#1A283C" d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h4v1h-4zM19 0h1v1h-1zM23 0h4v1h-4zM28 0h1v1h-1zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM21 1h7v1h-7zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM12 2h2v1h-2zM18 2h1v1h-1zM20 2h2v1h-2zM24 2h1v1h-1zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h3v1h-3zM13 3h2v1h-2zM19 3h1v1h-1zM21 3h2v1h-2zM24 3h3v1h-3zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM12 4h2v1h-2zM16 4h1v1h-1zM19 4h2v1h-2zM23 4h3v1h-3zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h3v1h-3zM15 5h2v1h-2zM22 5h1v1h-1zM25 5h1v1h-1zM27 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h8v1h-8zM26 7h1v1h-1zM28 7h1v1h-1zM2 8h3v1h-3zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h5v1h-5zM17 8h6v1h-6zM25 8h1v1h-1zM29 8h3v1h-3zM34 8h3v1h-3zM0 9h3v1h-3zM4 9h1v1h-1zM8 9h2v1h-2zM12 9h1v1h-1zM14 9h3v1h-3zM25 9h1v1h-1zM28 9h1v1h-1zM31 9h1v1h-1zM33 9h1v1h-1zM0 10h4v1h-4zM5 10h2v1h-2zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h2v1h-2zM16 10h2v1h-2zM20 10h1v1h-1zM22 10h1v1h-1zM25 10h4v1h-4zM30 10h2v1h-2zM35 10h2v1h-2zM0 11h2v1h-2zM3 11h1v1h-1zM8 11h2v1h-2zM11 11h4v1h-4zM18 11h1v1h-1zM20 11h1v1h-1zM23 11h2v1h-2zM26 11h1v1h-1zM28 11h1v1h-1zM30 11h2v1h-2zM1 12h1v1h-1zM3 12h1v1h-1zM6 12h2v1h-2zM9 12h1v1h-1zM12 12h2v1h-2zM16 12h1v1h-1zM19 12h5v1h-5zM25 12h2v1h-2zM29 12h2v1h-2zM32 12h4v1h-4zM2 13h2v1h-2zM9 13h1v1h-1zM11 13h2v1h-2zM24 13h2v1h-2zM29 13h1v1h-1zM31 13h1v1h-1zM33 13h2v1h-2zM4 14h1v1h-1zM6 14h2v1h-2zM9 14h1v1h-1zM11 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM33 14h1v1h-1zM35 14h2v1h-2zM2 15h1v1h-1zM4 15h1v1h-1zM7 15h4v1h-4zM24 15h1v1h-1zM31 15h1v1h-1zM1 16h1v1h-1zM6 16h2v1h-2zM9 16h2v1h-2zM24 16h7v1h-7zM32 16h1v1h-1zM34 16h2v1h-2zM0 17h6v1h-6zM8 17h1v1h-1zM10 17h2v1h-2zM25 17h1v1h-1zM28 17h1v1h-1zM31 17h1v1h-1zM2 18h2v1h-2zM5 18h3v1h-3zM10 18h1v1h-1zM12 18h1v1h-1zM24 18h1v1h-1zM27 18h2v1h-2zM31 18h1v1h-1zM34 18h3v1h-3zM0 19h2v1h-2zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h4v1h-4zM24 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM1 20h1v1h-1zM4 20h1v1h-1zM6 20h2v1h-2zM10 20h2v1h-2zM25 20h2v1h-2zM29 20h6v1h-6zM0 21h1v1h-1zM2 21h2v1h-2zM8 21h4v1h-4zM25 21h1v1h-1zM29 21h1v1h-1zM31 21h1v1h-1zM0 22h2v1h-2zM6 22h4v1h-4zM25 22h3v1h-3zM29 22h1v1h-1zM34 22h3v1h-3zM0 23h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM12 23h1v1h-1zM26 23h1v1h-1zM30 23h2v1h-2zM2 24h1v1h-1zM4 24h1v1h-1zM6 24h2v1h-2zM11 24h1v1h-1zM13 24h1v1h-1zM18 24h2v1h-2zM21 24h2v1h-2zM24 24h1v1h-1zM29 24h7v1h-7zM0 25h2v1h-2zM3 25h2v1h-2zM7 25h3v1h-3zM11 25h1v1h-1zM13 25h3v1h-3zM17 25h1v1h-1zM19 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM31 25h1v1h-1zM0 26h1v1h-1zM5 26h4v1h-4zM12 26h1v1h-1zM14 26h3v1h-3zM18 26h3v1h-3zM22 26h4v1h-4zM27 26h2v1h-2zM30 26h2v1h-2zM33 26h1v1h-1zM36 26h1v1h-1zM0 27h1v1h-1zM2 27h1v1h-1zM4 27h2v1h-2zM7 27h2v1h-2zM13 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h2v1h-2zM26 27h4v1h-4zM31 27h1v1h-1zM35 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h2v1h-2zM11 28h2v1h-2zM15 28h1v1h-1zM17 28h1v1h-1zM21 28h1v1h-1zM23 28h4v1h-4zM28 28h8v1h-8zM8 29h2v1h-2zM11 29h2v1h-2zM14 29h2v1h-2zM17 29h1v1h-1zM19 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM27 29h2v1h-2zM32 29h1v1h-1zM0 30h7v1h-7zM9 30h1v1h-1zM16 30h2v1h-2zM20 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h2v1h-2zM35 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM10 31h1v1h-1zM13 31h3v1h-3zM22 31h2v1h-2zM26 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM35 31h2v1h-2zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM8 32h2v1h-2zM11 32h1v1h-1zM13 32h2v1h-2zM17 32h4v1h-4zM23 32h10v1h-10zM34 32h1v1h-1zM36 32h1v1h-1zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h2v1h-2zM16 33h1v1h-1zM18 33h2v1h-2zM22 33h1v1h-1zM24 33h2v1h-2zM30 33h5v1h-5zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM8 34h1v1h-1zM10 34h2v1h-2zM14 34h2v1h-2zM17 34h5v1h-5zM24 34h3v1h-3zM29 34h1v1h-1zM31 34h1v1h-1zM33 34h2v1h-2zM36 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM9 35h1v1h-1zM12 35h1v1h-1zM16 35h1v1h-1zM20 35h3v1h-3zM24 35h1v1h-1zM26 35h3v1h-3zM31 35h1v1h-1zM36 35h1v1h-1zM0 36h7v1h-7zM12 36h4v1h-4zM18 36h1v1h-1zM20 36h2v1h-2zM24 36h2v1h-2zM30 36h1v1h-1zM32 36h5v1h-5z"/><rect x="13" y="13" width="11" height="11" rx="1.2" fill="#fff"/><g transform="translate(9.229 11.368) scale(0.07132)" shape-rendering="geometricPrecision"><path d="M 121.51 57.57 L 114.44 50.50 A 24 24 0 0 0 80.50 84.44 L 121.51 125.46" stroke="#FF5A36" stroke-width="16" fill="none"/><path d="M 138.49 142.43 L 145.56 149.50 A 24 24 0 0 0 179.50 115.56 L 138.49 74.54" stroke="#1A283C" stroke-width="16" fill="none"/><path d="M 104.54 91.51 L 145.56 50.50 A 24 24 0 0 1 179.50 84.44 L 172.43 91.51" stroke="#246B4B" stroke-width="16" fill="none"/><path d="M 155.46 108.49 L 114.44 149.50 A 24 24 0 0 1 80.50 115.56 L 87.57 108.49" stroke="#FFB31A" stroke-width="16" fill="none"/></g></svg><span>휴대폰으로 찍어 바로 접속</span></a><div style="min-width:0"><p style="font-size:14px;color:#AEB8C6">최종본 · GitHub Pages</p><p style="font-weight:800;font-size:17px;word-break:break-all">kangjinhozzio.github.io/<wbr>nadeulmok</p><p style="font-size:14px;color:#AEB8C6;margin-top:10px">GitHub</p><p style="font-weight:800;font-size:14.5px;word-break:break-all">github.com/<wbr>KangJinHoZzio/<wbr>nadeulmok</p></div></div>
     <div class="card"><p style="font-size:14px;color:#AEB8C6">로그인 처리 방식 (시연용)</p><p style="font-size:15.5px">카카오·네이버·Apple 중 어느 버튼이든 시연 계정 '그림산책'으로 들어가요. 실제 인증은 없고, 팔로우·댓글·예약·구독을 누를 때만 로그인 창이 떠요.</p></div>
-    <div class="card"><p style="font-size:14px;color:#AEB8C6">저장과 결제</p><p style="font-size:15.5px">내 활동은 지금 쓰는 브라우저에만 저장되고, 맨 위 '시연 초기화'로 되돌려요. 결제는 일어나지 않고 작가·가격은 가상의 예시예요.</p></div>
+    <div class="card"><p style="font-size:14px;color:#AEB8C6">저장과 결제</p><p style="font-size:15.5px">내 활동은 지금 쓰는 브라우저에 저장되고 Supabase DB에도 사본이 남아요. 화면은 맨 위 '시연 초기화'로 되돌려요. 결제는 일어나지 않고 작가·가격은 가상의 예시예요.</p></div>
   </div>
-  <aside class="note">이제 실제 사이트를 열어 30초만 눌러 볼게요. 로그인하고, 작가 공간 하나를 팔로우하고, 콜렉터로 구독한 뒤 작업실 방문 회차를 예약하면 MY에 입장권이 생겨요. 3장에서 보여 드린 그 흐름입니다. 로그인은 시연용이라 어느 버튼을 눌러도 같은 시연 계정으로 들어가고, 기록은 이 브라우저에만 남아요. 화면의 QR 코드를 휴대폰으로 찍으면 같은 사이트가 바로 열려요. 코드는 화면에 적힌 GitHub 저장소에 모두 있어요. 인터넷이 안 되면 3장 화면으로 대신 설명할게요.</aside>
+  <aside class="note">이제 실제 사이트를 열어 30초만 눌러 볼게요. 로그인하고, 작가 공간 하나를 팔로우하고, 콜렉터로 구독한 뒤 작업실 방문 회차를 예약하면 MY에 입장권이 생겨요. 3장에서 보여 드린 그 흐름입니다. 로그인은 시연용이라 어느 버튼을 눌러도 같은 시연 계정으로 들어가고, 기록은 이 브라우저에 남고 Supabase DB에도 사본이 저장돼요. 화면의 QR 코드를 휴대폰으로 찍으면 같은 사이트가 바로 열려요. 코드는 화면에 적힌 GitHub 저장소에 모두 있어요. 인터넷이 안 되면 3장 화면으로 대신 설명할게요.</aside>
 </div></section>
 
 <!-- 34 숫자 -->
@@ -1051,10 +1051,10 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
     <div class="num"><span class="big">25곳</span><span>가상 화가 공간</span></div>
     <div class="num"><span class="big">72장</span><span>ChatGPT 사진·프로필</span></div>
     <div class="num"><span class="big">16개</span><span>DB 표 설계</span></div>
-    <div class="num"><span class="big">28개</span><span>합친 PR (8일차 기준)</span></div>
+    <div class="num"><span class="big">36개</span><span>합친 PR (8일차 기준)</span></div>
     <div class="num"><span class="big">5개</span><span>사이트에 붙인 에이전트</span></div>
   </div>
-  <aside class="note">숫자로 보면 이렇습니다. 개발자 없이 8일, 16개 화면, 25개 공간, 사진 72장, 에이전트 5개, 합친 PR 28개예요. 모두 시연용 가상 데이터라는 점은 다시 말씀드릴게요. PR 수는 8일차 오후 기준이라, 발표 전에 더 합쳤으면 그날 기준으로 바꿔 주세요.</aside>
+  <aside class="note">숫자로 보면 이렇습니다. 개발자 없이 8일, 16개 화면, 25개 공간, 사진 72장, 에이전트 5개, 합친 PR 36개예요. 모두 시연용 가상 데이터라는 점은 다시 말씀드릴게요. PR 수는 8일차 오후 기준이라, 발표 전에 더 합쳤으면 그날 기준으로 바꿔 주세요.</aside>
 </div></section>
 
 <!-- 35 사용자 테스트 -->
@@ -1143,13 +1143,13 @@ table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;l
 <section class="slide"><div class="stage">
   <span class="kicker">미완성·보완 사항과 앞으로</span>
   <h2>아직 못 한 것과 발표 뒤에 이어서 할 일</h2>
-  <div class="card" style="background:var(--navy);color:var(--ivory);border:0;padding:16px 22px"><p style="font-size:15px;color:var(--amber);font-weight:700;margin-bottom:6px">미완성 · 지금은 시연용인 것</p><div class="grid g4" style="gap:14px"><p style="font-size:15px">로그인: 실제 인증 없이 시연 계정 하나</p><p style="font-size:15px">데이터: 서버 DB 없이 브라우저에만 저장 (Supabase 16개 표는 SQL 초안)</p><p style="font-size:15px">AI: 자동완성 완성본과 댓글 2단계 판정은 서버 함수 전</p><p style="font-size:15px">결제·관리자 권한: 화면에서만 흉내, 서버 확인 필요</p></div></div>
+  <div class="card" style="background:var(--navy);color:var(--ivory);border:0;padding:16px 22px"><p style="font-size:15px;color:var(--amber);font-weight:700;margin-bottom:6px">미완성 · 지금은 시연용인 것</p><div class="grid g4" style="gap:14px"><p style="font-size:15px">로그인: 실제 인증 없이 시연 계정 하나</p><p style="font-size:15px">데이터: Supabase DB에 사본 저장까지 연결, 화면은 아직 브라우저 기준 (처음 설정 남음)</p><p style="font-size:15px">AI: 자동완성 완성본과 댓글 2단계 판정은 서버 함수 전</p><p style="font-size:15px">결제·관리자 권한: 화면에서만 흉내, 서버 확인 필요</p></div></div>
   <div class="grid g3 fill" style="align-content:start">
     <div class="card" style="background:#DFE5EE;border:0"><span class="tag t-video" style="background:#fff">홍보 영상</span><ul style="margin-top:10px"><li>두 영상 모두 480p → 1080p로 (릴스도 원본 화질을 따라감)</li><li>hyper: 유럽풍 골목을 서울 골목으로, 15초쯤 어두운 구간 빼기</li><li>lemoopuscar: 자막을 나들목체로, 끝 장면의 작은 배너 빼거나 키우기</li></ul><p style="font-size:14px;color:var(--muted);margin-top:8px">34~35장 "다음에 고칠 것"</p></div>
     <div class="card" style="background:var(--coral-soft);border:0"><span class="tag t-claude" style="background:#fff">사이트</span><ul style="margin-top:10px"><li>4명 사용자 테스트와 결과 반영 <span class="tbd">*</span></li><li>에이전트 후보 중 남은 것: 문장 검색, 예약 대기 안내, 공간 질문 답하기 <span class="tbd">*</span></li></ul><p style="font-size:14px;color:var(--muted);margin-top:8px">19장 에이전트 후보</p></div>
     <div class="card" style="background:var(--green-soft);border:0"><span class="tag t-gpt" style="background:#fff">넓히기</span><ul style="margin-top:10px"><li>서울 화가 작업실 25곳에서 와이너리·브랜드 같은 다른 분야로 <span class="tbd">*</span></li></ul><p style="font-size:14px;color:var(--muted);margin-top:8px">14장 이름을 고른 이유</p></div>
   </div>
-  <aside class="note">먼저 아직 시연용인 부분을 솔직하게 말씀드릴게요. 로그인, 데이터 저장, AI 호출, 결제와 관리자 권한은 화면에서 흐름만 보여 주고, 실제 서버는 다음 단계예요. 앞으로 할 일입니다. 영상은 두 개 모두 1080p로 다시 뽑고, hyper는 서울 골목으로, lemoopuscar는 자막을 나들목체로 바꿀 거예요. 사이트는 사용자 테스트와 남은 에이전트 후보를 이어 갑니다. * 나들목이라는 이름을 고른 이유처럼, 화가 다음 분야로 넓히는 것도 생각하고 있어요. *</aside>
+  <aside class="note">먼저 아직 시연용인 부분을 솔직하게 말씀드릴게요. 로그인, AI 호출, 결제와 관리자 권한은 화면에서 흐름만 보여 주고, 실제 서버는 다음 단계예요. 데이터는 Supabase DB에 사본으로 저장하는 연결까지 했고, 화면이 DB를 읽어 오는 건 다음 단계예요. 앞으로 할 일입니다. 영상은 두 개 모두 1080p로 다시 뽑고, hyper는 서울 골목으로, lemoopuscar는 자막을 나들목체로 바꿀 거예요. 사이트는 사용자 테스트와 남은 에이전트 후보를 이어 갑니다. * 나들목이라는 이름을 고른 이유처럼, 화가 다음 분야로 넓히는 것도 생각하고 있어요. *</aside>
 </div></section>
 
 <!-- 39 따라 해 보기 -->
