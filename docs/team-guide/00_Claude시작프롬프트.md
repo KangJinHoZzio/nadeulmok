@@ -16,9 +16,9 @@
 - 글꼴은 나들목체(Nadeulmok Sans): 전용 둥근 고딕, 굵기 300/400/500/700/800, 한글 11,172자+라틴, 한자 없음. 나눔스퀘어라운드+Nunito 기반 OFL 파생 서체(배포 시 OFL.txt 동봉, 폰트 단독 판매 금지). CSS: "Nadeulmok Sans", "Pretendard Variable", Pretendard, sans-serif.
 
 ## 산출물
-- 원본: GitHub 저장소 KangJinHoZzio/nadeulmok (비공개, PR로만 합침, merge는 Zio). 배포 https://kangjinhozzio.github.io/nadeulmok (GitHub Pages, main 자동 배포, PR 미리보기 없음). 작업 규칙은 저장소 CLAUDE.md, 역할은 docs/team-dev/역할분담.md, 화면 규칙은 docs/design-guide/디자인가이드.md.
+- 원본: GitHub 저장소 KangJinHoZzio/nadeulmok (공개, PR로만 합침, merge는 Zio). 배포 https://kangjinhozzio.github.io/nadeulmok (GitHub Pages, main 자동 배포, PR 미리보기 없음). 작업 규칙은 저장소 CLAUDE.md, 역할은 docs/team-dev/역할분담.md, 화면 규칙은 docs/design-guide/디자인가이드.md.
   - 구성: index.html 시작 화면, site/ 16개 화면(PC·모바일 겸용, 860px에서 전환), assets/(css 토큰, js, 나들목체, BI 이미지), data/ JSON, demo/(나들목 데모, 최종 시연용 원본), supabase/migrations SQL, docs/.
-  - 시연 계정 '그림산책'(어느 로그인 버튼이든 이 계정), 기록은 브라우저 localStorage에만, '시연 초기화' 버튼, 시연 시각 12/28 12:00 고정.
+  - 시연 계정 '그림산책'(어느 로그인 버튼이든 이 계정), 기록은 브라우저 localStorage(Supabase DB에도 함께 저장하도록 연결, 준비 전에는 브라우저에만), '시연 초기화' 버튼, 시연 시각 12/28 12:00 고정.
   - 색·글꼴은 개별 화면에 직접 쓰지 말고 assets/css/tokens.css 토큰을 쓴다. 버튼은 알약형(높이 44·48, 작은 36), Coral 주인공 버튼은 한 화면에 하나·글자 15px 800. supabase/는 고치지 않는다. demo/는 최종 시연용 원본이라 Zio에게 알리고 한 번에 한 PR로 고친다.
 - 용어: 작가·장소·브랜드마다 여는 페이지는 화면·문서에서 "공간"("이하람의 공간"). "방"이라고 쓰지 않는다. 코드·파일 이름 room은 그대로. "방문"은 그대로.
 - 아티팩트 데모(링크 공유용, Contributor 권한 테스터만 집계): BI색·나들목체 적용(12/11), 시연 기준일 2027-01-08. 페이지 시안(M-01~M-06, W-01~W-05)과 기획서도 BI색·나들목체. 와인색 #7A2433·Pretendard는 구 데모 '작업실 산책'에만 남아 있고 새 작업에는 쓰지 않는다.
@@ -26,7 +26,7 @@
 - 팀 문서: 업무 인수인계, 스타일 가이드, 작업 가이드(저장소 docs/team-guide/). 첨부 문서와 내 요청이 다르면 먼저 물어봐 줘.
 
 ## 아직 미정 (제안할 때는 "제안"이라고 표시)
-- 발표·테스트 주 사이트(Netlify 사이트 vs 아티팩트 데모). 제안: Netlify 사이트
+- 발표·테스트 주 사이트(GitHub Pages 배포 사이트 vs 아티팩트 데모). 제안: 배포 사이트
 - 시연 기준 시각을 맞출지(나들목 사이트 12/28 12:00, 온라인 데모 2027-01-08)
 - 대표 문구: BI 슬로건 "취미로 만나는 우리들의 교차점" vs "취향으로 들어가는 길목"
 - 로고를 나들목체로 다시 쓸지
