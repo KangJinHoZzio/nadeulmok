@@ -255,6 +255,9 @@
     })));
   }
   function qrHtml(code) {
+    /* 입장 코드(qr_code)를 담은 진짜 QR, 가운데 나들목 심벌 (assets/js/qr-symbol.js). 못 불러오면 아래 예전 그림 */
+    const svg = window.ndmQR && window.ndmQR(code, { cls: "qrs", label: "입장 QR (예시) " + code });
+    if (svg) return svg;
     let h = 0; for (const c of code) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     let cells = "";
     for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {

@@ -216,6 +216,7 @@ textarea.in{min-height:90px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--navy);color:var(--card);padding:var(--sp-3) var(--sp-5);border-radius:var(--radius-pill);font-size:14px;z-index:var(--z-toast);box-shadow:var(--shadow)}
 .qr{display:grid;grid-template-columns:repeat(21,1fr);width:150px;height:150px;background:var(--card);padding:var(--sp-2);border-radius:var(--radius-sm);border:1px solid var(--line)}
 .qr i{background:var(--navy)}.qr i.o{background:transparent}
+.qrs{display:block;flex:none;width:150px;height:150px;background:#fff;border-radius:var(--radius-sm);border:1px solid var(--line)} /* 심벌 들어간 진짜 QR (qr-symbol.js). 흰 여백은 그림 안에 있음 */
 .notice{background:var(--amber-soft);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);font-size:var(--fs-sm)}
 .notice a{text-decoration:underline;font-weight:700}
 .demo-flag{background:var(--navy);color:var(--card);font-size:var(--fs-xs);text-align:center;padding:var(--sp-1) var(--sp-3)}
