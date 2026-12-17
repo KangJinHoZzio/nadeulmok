@@ -297,7 +297,7 @@
         <section class="hero"><img class="hobby" src="../assets/images/hobby-symbol-on-navy.svg" alt="" width="260" height="136">
           <span class="badge">서울 화가 작업실 ${openRooms().length}곳</span><h1 style="margin-top:var(--sp-3)">취향으로 들어가는 길목, 나들목</h1>
           <p>좋아하는 작가의 공간을 팔로우하고, 작업실 문이 열리는 날 직접 찾아가 보세요. 로그인 없이 모든 공간과 글을 둘러볼 수 있어요.</p>
-          <div class="row hero-actions" style="margin-top:var(--sp-4)"><button type="button" class="btn on-dark taste" id="taste-recommender-open" ${window.NDM_TASTE_READY ? "" : "hidden"}>작가 팔로우 취향 추천</button><a class="btn primary" href="search.html">작업실 둘러보기</a><a class="btn on-dark" href="about.html">콜렉터가 뭔가요?</a></div></section>
+          <div class="row hero-actions" style="margin-top:var(--sp-4)"><a class="btn primary" href="search.html">작업실 둘러보기</a><a class="btn on-dark" href="about.html">콜렉터가 뭔가요?</a><button type="button" class="btn on-dark taste" id="taste-recommender-open" ${window.NDM_TASTE_READY ? "" : "hidden"}>작가 팔로우 취향 추천</button></div></section>
         <section class="section"><div class="chips">${cats.map((c) => `<a class="chip" href="search.html?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div></section>
         ${following.length ? `<section class="section"><div class="section-head"><h2>내가 팔로우한 공간</h2><a href="my-rooms.html">모두 보기</a></div><div class="grid rooms">${following.slice(0, 4).map(roomCard).join("")}</div></section>` : ""}
         <section class="section"><div class="section-head"><h2>곧 열리는 작업실</h2><a href="search.html">더 보기</a></div>
