@@ -15,11 +15,11 @@
 5. [`docs/design-guide/디자인가이드.md`](docs/design-guide/디자인가이드.md): 화면을 만들 때 따르는 PC·모바일 디자인 규칙
 6. [`docs/tutorial/index.html`](docs/tutorial/index.html): 나들목을 만든 과정을 따라 해 보는 자습서
 
-**배포 사이트**: https://nadeulmok-art.netlify.app (Netlify, `main`에 합치면 자동 갱신, PR마다 미리보기 링크)
+**배포 사이트**: https://kangjinhozzio.github.io/nadeulmok (GitHub Pages, `main`에 합치면 자동 갱신. PR 미리보기 링크는 없음)
 
 ## 여는 방법
 
-1. 배포 사이트 https://nadeulmok-art.netlify.app 를 열거나, 내려받은 폴더의 **`index.html`** 을 더블클릭합니다. (크롬·엣지 권장)
+1. 배포 사이트 https://kangjinhozzio.github.io/nadeulmok 를 열거나, 내려받은 폴더의 **`index.html`** 을 더블클릭합니다. (크롬·엣지 권장)
 2. 시작 화면에서 **나들목 사이트(PC·Mobile)** 또는 **나들목 데모**를 누릅니다.
 3. 모바일 화면은 창 폭을 좁히거나, 크롬에서 `F12` → 기기 모양 아이콘(`Ctrl+Shift+M`)을 누르면 볼 수 있습니다.
 
