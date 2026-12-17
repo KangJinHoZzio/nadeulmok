@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1724">
+<meta name="robots" content="noindex">
+<title>휴대폰 리모컨 · 나들목 발표</title>
+<link rel="icon" href="img/logo-mark.svg">
+<style>
+@font-face{font-family:"Nadeulmok Sans";src:url(fonts/NadeulmokSans-Regular.woff2) format("woff2"),url(../../assets/fonts/woff2/NadeulmokSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Nadeulmok Sans";src:url(fonts/NadeulmokSans-Bold.woff2) format("woff2"),url(../../assets/fonts/woff2/NadeulmokSans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Nadeulmok Sans";src:url(fonts/NadeulmokSans-ExtraBold.woff2) format("woff2"),url(../../assets/fonts/woff2/NadeulmokSans-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#0f1724;color:#F9F6F1;font-family:"Nadeulmok Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;background:#2A3B52;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{filter:brightness(1.25)}
+button:focus-visible{outline:3px solid #FFB31A;outline-offset:2px}
+[hidden]{display:none!important}
+#app{height:100%;display:grid;grid-template-rows:auto auto 1fr auto auto;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:#C23A1A;flex:none}
+.dot.wait{background:#FFB31A}.dot.ok{background:#3DDC84}
+#no{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;line-height:1.15}
+#el{font-size:22px;font-weight:800;display:block}
+#left{font-size:13px;color:#C9D1DC}
+#left.warn{color:#FFB31A}#left.over{color:#FF7A5C;font-weight:800}
+#tm{height:40px;padding:0 12px;font-size:14px;background:#FF5A36}
+#ttl{margin:0;font-size:15px;font-weight:700;color:#C9D1DC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#noteBox{background:#fff;color:#1A283C;border-radius:16px;padding:16px 18px;overflow:auto;min-height:0;-webkit-overflow-scrolling:touch}
+#note{font-size:var(--fs,24px);line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+#silent{margin-top:10px;font-size:15px;color:#C23A1A;font-weight:700}
+#nextHint{font-size:14px;color:#C9D1DC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nextHint b{color:#FFB31A}
+.tools{display:flex;gap:8px}
+.tools button{height:40px;padding:0 12px;font-size:14px}
+.tools .sp{flex:1}
+footer{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+footer button{height:min(17vh,112px);font-size:24px}
+#next{background:#FF5A36}
+#msg{font-size:13.5px;line-height:1.5;color:#FFB31A;min-height:1.5em}
+#msg.bad{color:#FF7A5C}
+#join{height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px;max-width:420px;margin:auto;text-align:center}
+#join h1{margin:0;font-size:24px}
+#join p{margin:0;color:#C9D1DC;line-height:1.6;font-size:15px}
+#code{height:64px;font:800 34px/1 inherit;font-family:inherit;text-align:center;letter-spacing:.3em;text-transform:uppercase;border-radius:14px;border:0;padding:0 10px}
+#join button{height:56px;font-size:19px;background:#FF5A36}
+#joinMsg{color:#FF7A5C;min-height:1.4em;font-size:14px}
+</style>
+</head>
+<body>
+<form id="join" hidden>
+  <h1>나들목 발표 리모컨</h1>
+  <p>노트북에서 R을 누르면 나오는 네 글자 방 코드를 넣어 주세요.</p>
+  <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="방 코드" inputmode="text">
+  <button type="submit">연결하기</button>
+  <div id="joinMsg" role="status"></div>
+</form>
+
+<div id="app" hidden>
+  <header>
+    <span class="dot" id="dot" aria-hidden="true"></span>
+    <b id="no">– / –</b>
+    <span class="clock"><span id="el">00:00</span><span id="left">남은 시간 20:00</span></span>
+    <button id="tm">시간 시작</button>
+  </header>
+  <h2 id="ttl"></h2>
+  <main id="noteBox"><div id="note">노트북의 발표 화면을 찾는 중이에요.</div><div id="silent"></div></main>
+  <div id="nextHint"></div>
+  <div class="tools">
+    <button id="sm" aria-label="글자 작게">가−</button><button id="bg" aria-label="글자 크게">가+</button>
+    <span class="sp"></span>
+    <button id="play" hidden>영상 재생·멈춤</button><button id="reset">시간 0으로</button>
+  </div>
+  <footer><button id="prev">이전</button><button id="next">다음</button></footer>
+  <div id="msg" role="status"></div>
+</div>
+
+<script src="vendor/supabase.js"></script>
+<script>
+(function(){
+  /* 발표 덱(index.html)과 같은 방 코드의 Supabase Realtime 공개 broadcast 채널로 주고받는다. 표나 로그인은 쓰지 않는다. */
+  var URL_='https://tzupulkphrbptsuyoqpj.supabase.co',KEY='sb_publishable_lOagmz1II1AiCy2wC4dJ2w_00l82B1r';
+  var $=function(id){return document.getElementById(id)};
+  var room=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);
+  var pid=Math.random().toString(36).slice(2,10);
+  var client=null,ch=null,st='off',since=0,retry=0,helloT=0;
+  var S=null,recvAt=0,lastStateAt=0,pendingTo=-1,pendingAt=0,lock=null;
+
+  function mmss(s){var a=Math.abs(Math.round(s));return (s<0?'-':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0')}
+  function msg(t,bad){$('msg').textContent=t||'';$('msg').className=bad?'bad':''}
+  function elapsed(){return S?S.el+(S.run?(Date.now()-recvAt)/1000:0):0}
+
+  function paintStatus(){
+    var deckOk=st==='ready'&&Date.now()-lastStateAt<40000;
+    $('dot').className='dot'+(deckOk?' ok':st==='ready'||st==='connecting'?' wait':'');
+    if(!navigator.onLine)msg('인터넷이 끊겼어요. 노트북 키보드로 넘겨 주세요. 인터넷이 돌아오면 다시 붙어요.',true);
+    else if(st==='nolib')msg('리모컨 파일을 못 불러왔어요. 페이지를 새로고침해 주세요.',true);
+    else if(st==='connecting')msg('연결하는 중이에요.');
+    else if(st==='retry')msg('연결이 끊겨서 다시 붙는 중이에요. 그동안은 노트북 키보드로 넘겨 주세요.',true);
+    else if(st==='ready'&&!deckOk)msg(S?'발표 화면 응답이 없어요. 노트북에서 덱이 열려 있는지 확인해 주세요.':'노트북의 발표 화면을 찾는 중이에요. 노트북에서 R을 눌러 방 코드('+room+')가 같은지 확인해 주세요.',!!S);
+    else msg('');
+  }
+  function paintTime(){
+    if(!S)return;var e=elapsed(),left=(S.limit||1200)-e;
+    $('el').textContent=mmss(e);
+    $('left').textContent=(left<0?'시간 넘음 ':'남은 시간 ')+mmss(Math.abs(left));
+    $('left').className=left<0?'over':left<120?'warn':'';
+    $('tm').textContent=S.run?'시간 멈춤':(e>0?'시간 계속':'시간 시작');
+  }
+  function paint(){
+    if(!S)return;
+    var showing=(pendingTo>=0&&Date.now()-pendingAt<1500)?pendingTo:S.i;
+    if(showing!==S.i){$('no').textContent='→ '+(showing+1)+' / '+S.n;return}
+    $('no').textContent=(S.i+1)+' / '+S.n;
+    $('ttl').textContent=S.title||'';
+    if($('note').dataset.i!==String(S.i)||$('note').textContent!==S.note){$('note').textContent=S.note||'(메모 없음)';$('note').dataset.i=S.i;$('noteBox').scrollTop=0}
+    $('silent').textContent=S.video?'영상이 있는 장이에요. 아래 영상 재생 버튼으로 노트북에서 틀어요.':'';
+    $('play').hidden=!S.video;
+    $('nextHint').innerHTML='';
+    if(S.i+1<S.n){var b=document.createElement('b');b.textContent='다음 '+(S.i+2)+'장 ';$('nextHint').append(b,document.createTextNode(S.next||''))}
+    else $('nextHint').textContent='마지막 장이에요';
+    $('prev').disabled=S.i<=0;$('next').disabled=S.i>=S.n-1;
+    paintTime();
+  }
+
+  function drop(){var c=ch;ch=null;if(c&&client){try{client.removeChannel(c)}catch(e){}}}
+  function setSt(s){st=s;paintStatus()}
+  function connect(){
+    drop();since=Date.now();
+    if(!window.supabase||!window.supabase.createClient){setSt('nolib');return}
+    if(navigator.onLine===false){setSt('retry');return}
+    try{
+      if(!client)client=window.supabase.createClient(URL_,KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'nadeulmok_remote_phone'}});
+      var c=client.channel('nadeulmok-remote-'+room,{config:{broadcast:{self:false,ack:false}}});
+      ch=c;setSt('connecting');
+      c.on('broadcast',{event:'state'},function(m){
+        if(c!==ch||!m||!m.payload)return;var p=m.payload;
+        if(typeof p.i!=='number'||typeof p.n!=='number')return;
+        S=p;recvAt=Date.now();lastStateAt=recvAt;
+        if(pendingTo>=0&&(p.i===pendingTo||Date.now()-pendingAt>=1500))pendingTo=-1;
+        paint();paintStatus();
+      });
+      c.subscribe(function(s){
+        if(c!==ch)return;
+        if(s==='SUBSCRIBED'){retry=0;setSt('ready');send('hello')}
+        else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'||s==='CLOSED')setSt('retry');
+      });
+    }catch(e){setSt('retry')}
+  }
+  function send(cmd,extra){
+    if(!ch||st!=='ready'){if(cmd!=='hello')msg('지금은 연결이 안 돼 있어요. 노트북 키보드로 넘겨 주세요.',true);return false}
+    var p={cmd:cmd,pid:pid};if(extra)for(var k in extra)p[k]=extra[k];
+    try{var r=ch.send({type:'broadcast',event:'cmd',payload:p});if(r&&r.catch)r.catch(function(){})}catch(e){}
+    return true;
+  }
+  function step(d){
+    if(!S){send('hello');return}
+    var base=(pendingTo>=0&&Date.now()-pendingAt<1500)?pendingTo:S.i;
+    var to=Math.max(0,Math.min(S.n-1,base+d));if(to===base)return;
+    if(send('go',{to:to})){pendingTo=to;pendingAt=Date.now();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}paint()}
+  }
+
+  function setFs(stepPx){var fs=24;try{fs=+localStorage.getItem('nadeulmokRmFs')||24}catch(e){}fs=Math.max(16,Math.min(48,fs+stepPx));try{localStorage.setItem('nadeulmokRmFs',fs)}catch(e){}document.documentElement.style.setProperty('--fs',fs+'px')}
+  function wake(){try{if(navigator.wakeLock&&document.visibilityState==='visible'&&!lock)navigator.wakeLock.request('screen').then(function(l){lock=l;l.addEventListener('release',function(){lock=null})}).catch(function(){})}catch(e){}}
+
+  function start(){
+    $('join').hidden=true;$('app').hidden=false;document.title='리모컨 '+room+' · 나들목 발표';
+    setFs(0);
+    $('next').onclick=function(){step(1)};$('prev').onclick=function(){step(-1)};
+    $('play').onclick=function(){send('play')};
+    $('tm').onclick=function(){if(send('timer')&&S){S.el=elapsed();recvAt=Date.now();S.run=!S.run;paintTime()}};
+    $('reset').onclick=function(){if(confirm('발표 시간을 0으로 돌릴까요?')&&send('reset')&&S){S.el=0;S.run=false;recvAt=Date.now();paintTime()}};
+    $('sm').onclick=function(){setFs(-2)};$('bg').onclick=function(){setFs(2)};
+    connect();wake();
+    setInterval(function(){paintTime();if(S&&pendingTo>=0&&Date.now()-pendingAt>=1500){pendingTo=-1;paint()}},500);
+    helloT=setInterval(function(){if(st==='ready'&&document.visibilityState==='visible')send('hello');paintStatus()},15000);
+    setInterval(function(){
+      if(st!=='ready'&&st!=='nolib'&&Date.now()-since>Math.min(30000,5000*Math.pow(2,retry))){retry++;connect()}
+      paintStatus();
+    },5000);
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){wake();if(st==='ready')send('hello');else{retry=0;connect()}}});
+    addEventListener('online',function(){retry=0;connect()});
+    addEventListener('offline',paintStatus);
+  }
+
+  if(/^[A-Z0-9]{4}$/.test(room))start();
+  else{
+    $('join').hidden=false;$('code').focus();
+    $('join').onsubmit=function(e){
+      e.preventDefault();var v=$('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+      if(v.length!==4){$('joinMsg').textContent='네 글자를 모두 넣어 주세요.';return}
+      room=v;try{history.replaceState(null,'','?room='+v)}catch(x){}start();
+    };
+  }
+})();
+</script>
+</body>
+</html>
