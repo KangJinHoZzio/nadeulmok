@@ -18,10 +18,10 @@ color: orange
 |---|---|---|---|
 | 1 | 공간 데이터에 `genre_group`, `area`, `mood` 추가 후 `data.js` 다시 만들기 | `data/db_seed.json`, `assets/js/data.js` | Zio |
 | 2 | `app.js` 공통 부분에 바깥 스크립트용 도우미(`window.NDM`) 열기 | `assets/js/app.js` 맨 위 공통 부분 | Zio |
-| 3 | 홈 첫 화면에 버튼 넣기, 스크립트 연결 | `PAGES.home`, `site/index.html` | 이동훈 |
-| 4 | 질문·추천 창 만들기 | `assets/js/taste-recommender.js` (새 파일) | 이동훈 |
+| 3 | 홈 첫 화면에 버튼 넣기, 스크립트 연결 | `PAGES.home`, `site/index.html` | Zio (이번 구현), 이후 유지보수 이동훈 |
+| 4 | 질문·추천 창 만들기 | `assets/js/taste-recommender.js` (새 파일) | Zio (이번 구현), 이후 유지보수 이동훈 |
 
-처음 만들 때는 1~4를 한 PR(`zio/taste-recommender`)로 올렸다. 이후 고칠 때는 표의 담당자가 자기 파일만 고친다.
+처음 만들 때는 Zio가 1~4를 모두 직접 작업해 한 PR(`zio/taste-recommender`)로 올렸다. 이후 고칠 때는 표의 담당자가 자기 파일만 고친다.
 
 ## 화면 위치
 
