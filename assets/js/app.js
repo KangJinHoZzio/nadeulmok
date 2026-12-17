@@ -77,14 +77,14 @@
     if (loggedIn()) return then();
     openLoginSheet(reason, then);
   }
-  /* 시트 공통: 닫기(X) 버튼·바깥 누르기·Esc 로 닫힘 (디자인 가이드 4-6) */
-  function openSheet(label, html, onClick) {
+  /* 시트 공통: 닫기(X) 버튼·바깥 누르기·Esc 로 닫힘 (디자인 가이드 4-6). 시트가 겹치면 Esc는 맨 위 하나만 닫음 */
+  function openSheet(label, html, onClick, onClose) {
     const bg = document.createElement("div");
     bg.className = "sheet-bg";
     bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(label)}">
       <button class="close" data-close aria-label="닫기">${ICON.close}</button>${html}</div>`;
-    const close = () => { bg.remove(); document.removeEventListener("keydown", onKey); };
-    const onKey = (e) => { if (e.key === "Escape") close(); };
+    const close = () => { bg.remove(); document.removeEventListener("keydown", onKey); onClose && onClose(); };
+    const onKey = (e) => { if (e.key === "Escape" && bg === [...document.querySelectorAll(".sheet-bg")].pop()) close(); };
     document.addEventListener("keydown", onKey);
     bg.addEventListener("click", (e) => {
       if (e.target === bg || e.target.closest("[data-close]")) return close();
@@ -297,7 +297,7 @@
         <section class="hero"><img class="hobby" src="../assets/images/hobby-symbol-on-navy.svg" alt="" width="260" height="136">
           <span class="badge">서울 화가 작업실 ${openRooms().length}곳</span><h1 style="margin-top:var(--sp-3)">취향으로 들어가는 길목, 나들목</h1>
           <p>좋아하는 작가의 공간을 팔로우하고, 작업실 문이 열리는 날 직접 찾아가 보세요. 로그인 없이 모든 공간과 글을 둘러볼 수 있어요.</p>
-          <div class="row" style="margin-top:var(--sp-4)"><a class="btn primary" href="search.html">작업실 둘러보기</a><a class="btn on-dark" href="about.html">콜렉터가 뭔가요?</a></div></section>
+          <div class="row hero-actions" style="margin-top:var(--sp-4)"><button type="button" class="btn on-dark taste" id="taste-recommender-open" ${window.NDM_TASTE_READY ? "" : "hidden"}>작가 팔로우 취향 추천</button><a class="btn primary" href="search.html">작업실 둘러보기</a><a class="btn on-dark" href="about.html">콜렉터가 뭔가요?</a></div></section>
         <section class="section"><div class="chips">${cats.map((c) => `<a class="chip" href="search.html?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div></section>
         ${following.length ? `<section class="section"><div class="section-head"><h2>내가 팔로우한 공간</h2><a href="my-rooms.html">모두 보기</a></div><div class="grid rooms">${following.slice(0, 4).map(roomCard).join("")}</div></section>` : ""}
         <section class="section"><div class="section-head"><h2>곧 열리는 작업실</h2><a href="search.html">더 보기</a></div>
@@ -646,6 +646,20 @@
       }));
       $("#alogout").onclick = () => { S.superAdmin = false; save(); PAGES.admin(); };
     },
+  };
+
+  /* 바깥 스크립트(taste-recommender.js 등)가 쓰는 공통 도우미. 저장 방식은 위 상태(S)·save() 그대로 */
+  window.NDM = {
+    rooms: () => openRooms(),
+    posts: () => D.posts,
+    isFollowing: (rid) => isFollowing(rid),
+    follow: (rid, done) => requireLogin(`${room(rid).name}의 공간을 팔로우하려면 로그인해 주세요`, () => {
+      if (S.follows.includes(rid)) toast("이미 팔로우하고 있는 공간이에요");
+      else { S.follows.push(rid); save(); toast("팔로우했어요. 새 글과 회차 소식을 알려 드릴게요"); }
+      PAGES[document.body.dataset.page]();
+      if (done) done();
+    }),
+    openSheet: (label, html, onClick, onClose) => openSheet(label, html, onClick, onClose),
   };
 
   /* ───────── 시작 ───────── */
