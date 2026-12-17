@@ -130,6 +130,8 @@ svg.dg .ln.dash{stroke:#9AA3AF;stroke-dasharray:5 5;stroke-width:1.5}
 table.mid td{vertical-align:middle}
 .qrbox{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;text-decoration:none;color:#AEB8C6;font-size:12px}
 .qrbox svg.qr{width:128px;height:128px;display:block;border-radius:8px}
+.sd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}.sd.ok{background:var(--green)}.sd.demo{background:var(--amber)}.sd.srv{background:#fff;border:2px solid #9AA3AF;width:7px;height:7px}.lg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--muted);margin-top:-8px}.lg i{font-style:normal}.lg .lgx{margin-left:auto}
+table.ag5{font-size:14.5px}table.ag5 td{vertical-align:middle;padding:9px 12px;line-height:1.5}table.ag5 small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}table.ag5 .st.sm{margin:0}.io{display:inline-block;width:34px;font-size:11.5px;font-weight:800;color:var(--muted)}.io.out{color:var(--coral-ink)}
 @media print{.lt{display:none}}
 @media print{
   @page{size:1280px 720px;margin:0}
@@ -196,29 +198,30 @@ table.mid td{vertical-align:middle}
   <div class="grid g2 fill" style="align-content:start;gap:22px">
     <div class="card" style="padding:0;overflow:hidden"><table class="ft">
       <tr><th>화면</th><th>파일 (site/)</th><th>주요 기능</th></tr>
-      <tr><td><b>홈·탐색</b></td><td>index.html</td><td>배너, 분야 칩, 곧 열리는 작업실, 취향 추천·첫 방문 팝업</td></tr>
-      <tr><td><b>검색</b></td><td>search.html</td><td>작가·동네·분위기로 찾기, 분야 칩</td></tr>
-      <tr><td><b>나들목 소개</b></td><td>about.html</td><td>메이트·콜렉터 설명, 약속</td></tr>
-      <tr><td><b>공간 상세</b></td><td>room.html</td><td>작가 피드, 팔로우, 콜렉터 구독 버튼</td></tr>
-      <tr><td><b>작업실 방문 회차</b></td><td>room-experiences.html</td><td>회차별 예약 가능·오픈 예정 상태</td></tr>
-      <tr><td><b>한정 판매</b></td><td>room-store.html</td><td>작품 미리보기, 주문 접수 (결제 없음)</td></tr>
-      <tr><td><b>게시물</b></td><td>post.html</td><td>글, 좋아요, 댓글 (욕설 차단)</td></tr>
-      <tr><td><b>콜렉터 구독</b></td><td>subscribe.html</td><td>월·연 선택, 시연용 결제 화면</td></tr>
+      <tr><td><span class="sd ok"></span><b>홈·탐색</b></td><td>index.html</td><td>배너, 분야 칩, 곧 열리는 작업실, 취향 추천·첫 방문 팝업</td></tr>
+      <tr><td><span class="sd ok"></span><b>검색</b></td><td>search.html</td><td>작가·동네·분위기로 찾기, 분야 칩</td></tr>
+      <tr><td><span class="sd ok"></span><b>나들목 소개</b></td><td>about.html</td><td>메이트·콜렉터 설명, 약속</td></tr>
+      <tr><td><span class="sd ok"></span><b>공간 상세</b></td><td>room.html</td><td>작가 피드, 팔로우, 콜렉터 구독 버튼</td></tr>
+      <tr><td><span class="sd ok"></span><b>작업실 방문 회차</b></td><td>room-experiences.html</td><td>회차별 예약 가능·오픈 예정 상태</td></tr>
+      <tr><td><span class="sd demo"></span><b>한정 판매</b></td><td>room-store.html</td><td>작품 미리보기, 주문 접수 (결제 없음)</td></tr>
+      <tr><td><span class="sd ok"></span><b>게시물</b></td><td>post.html</td><td>글, 좋아요, 댓글 (욕설 차단)</td></tr>
+      <tr><td><span class="sd demo"></span><b>콜렉터 구독</b></td><td>subscribe.html</td><td>월·연 선택, 시연용 결제 화면</td></tr>
     </table></div>
     <div class="card" style="padding:0;overflow:hidden"><table class="ft">
       <tr><th>화면</th><th>파일 (site/)</th><th>주요 기능</th></tr>
-      <tr><td><b>방문 예약</b></td><td>book.html</td><td>회차·인원 고르고 예약</td></tr>
-      <tr><td><b>MY</b></td><td>my.html</td><td>내 등급, 팔로우·구독·예약 요약</td></tr>
-      <tr><td><b>내 공간</b></td><td>my-rooms.html</td><td>팔로우한 공간 모아 보기</td></tr>
-      <tr><td><b>예약 내역</b></td><td>my-bookings.html</td><td>QR 입장권</td></tr>
-      <tr><td><b>구독 관리</b></td><td>my-subscriptions.html</td><td>구독 확인과 해지</td></tr>
-      <tr><td><b>로그인</b></td><td>login.html</td><td>간편 로그인 안내 (시연 계정)</td></tr>
-      <tr><td><b>스튜디오</b></td><td>studio.html</td><td>작가용 운영 화면, 글 자동완성</td></tr>
-      <tr><td><b>관리자</b></td><td>admin.html</td><td>자동완성 글 승인·반려</td></tr>
+      <tr><td><span class="sd ok"></span><b>방문 예약</b></td><td>book.html</td><td>회차·인원 고르고 예약</td></tr>
+      <tr><td><span class="sd ok"></span><b>MY</b></td><td>my.html</td><td>내 등급, 팔로우·구독·예약 요약</td></tr>
+      <tr><td><span class="sd ok"></span><b>내 공간</b></td><td>my-rooms.html</td><td>팔로우한 공간 모아 보기</td></tr>
+      <tr><td><span class="sd ok"></span><b>예약 내역</b></td><td>my-bookings.html</td><td>QR 입장권</td></tr>
+      <tr><td><span class="sd ok"></span><b>구독 관리</b></td><td>my-subscriptions.html</td><td>구독 확인과 해지</td></tr>
+      <tr><td><span class="sd demo"></span><b>로그인</b></td><td>login.html</td><td>간편 로그인 안내 (시연 계정)</td></tr>
+      <tr><td><span class="sd srv"></span><b>스튜디오</b></td><td>studio.html</td><td>작가용 운영 화면, 글 자동완성</td></tr>
+      <tr><td><span class="sd ok"></span><b>관리자</b></td><td>admin.html</td><td>자동완성 글 승인·반려</td></tr>
     </table></div>
   </div>
+  <div class="lg"><span><i class="sd ok"></i>시연 가능 (눌러서 끝까지 동작)</span><span><i class="sd demo"></i>시연용 (결제·로그인·주문은 흉내만)</span><span><i class="sd srv"></i>AI 부분은 서버 단계</span><span class="lgx">기록은 모두 이 브라우저에만 저장</span></div>
   <p style="font-size:15px;color:var(--muted)">이 밖에 이용약관, 개인정보, 영상 화면(유튜브풍·인스타그램풍)까지 19개 HTML이 PC와 모바일에서 한 코드로 움직여요. 860px에서 배치가 바뀌어요.</p>
-  <aside class="note">화면을 하나씩 보면 이렇습니다. 둘러보는 쪽은 홈, 검색, 공간 상세, 게시물이고, 행동하는 쪽은 구독, 방문 예약, MY 화면들이에요. 작가는 스튜디오, 운영자는 관리자 화면을 써요. 약관·개인정보·영상 화면까지 합치면 HTML 파일은 19개예요.</aside>
+  <aside class="note">화면을 하나씩 보면 이렇습니다. 둘러보는 쪽은 홈, 검색, 공간 상세, 게시물이고, 행동하는 쪽은 구독, 방문 예약, MY 화면들이에요. 작가는 스튜디오, 운영자는 관리자 화면을 써요. 이름 앞 초록 점은 시연에서 끝까지 눌러 볼 수 있는 화면, 노란 점은 결제·로그인·주문을 흉내만 내는 화면, 회색 점은 AI 부분이 서버 단계인 화면이에요. 약관·개인정보·영상 화면까지 합치면 HTML 파일은 19개예요.</aside>
 </div></section>
 
 <!-- 4 왜 필요한가 -->
@@ -298,17 +301,78 @@ table.mid td{vertical-align:middle}
 <section class="slide"><div class="stage">
   <span class="kicker">슬랙과 저장소로 본 8일</span>
   <h2>1일차부터 8일차까지</h2>
-  <div class="tl">
-    <span class="d">1일차</span><span class="w">첫 Claude 채팅: 아이디어 정리, 유사 서비스 조사, 2일 범위·DB 항목 → 인수인계 파일. 이어서 가상 화가 25명과 첫 데모</span><span class="ts"><span class="tag t-claude">Claude</span></span><hr>
-    <span class="d">2일차</span><span class="w">이름 "나들목", 등급 2개 확정, 기획서·시안·DB·BI·나들목체를 드라이브에 공유</span><span class="ts"><span class="tag t-claude">Claude</span></span><hr>
-    <span class="d">3일차</span><span class="w">GitHub 저장소와 PR 규칙, 사이트 자동 배포, 디자인 가이드, 역할 확정</span><span class="ts"><span class="tag t-claude">Claude</span><span class="tag t-team">팀</span></span><hr>
-    <span class="d">4일차</span><span class="w">디자인 가이드로 16개 화면 점검, 걸린 곳 전부 고치기</span><span class="ts"><span class="tag t-claude">Claude</span></span><hr>
-    <span class="d">5일차</span><span class="w">팀원 저장소 합류, 자습서 공유, 에이전트 후보, 영상 A·B안</span><span class="ts"><span class="tag t-team">팀</span><span class="tag t-claude">Claude</span></span><hr>
-    <span class="d">6일차</span><span class="w">공간 사진·프로필 생성, 에이전트 4개 테스트 완료</span><span class="ts"><span class="tag t-gpt">ChatGPT</span><span class="tag t-claude">Claude</span></span><hr>
-    <span class="d">7일차</span><span class="w">팝업·하단 탭 개선안, BI 로고 개선, 역할 공지, 홍보 영상 1차본 2개</span><span class="ts"><span class="tag t-gem">Gemini</span><span class="tag t-gpt">ChatGPT</span><span class="tag t-video">영상 AI</span></span><hr>
-    <span class="d">8일차</span><span class="w">취향 추천 더해 에이전트 5개, GitHub Pages로 이전, 발표자료</span><span class="ts"><span class="tag t-claude">Claude</span></span>
-  </div>
-  <aside class="note">슬랙 2조 채널과 저장소 기록으로 정리한 8일입니다. 시작은 Claude 채팅 하나에 아이디어를 적어 보낸 것이었어요. 앞의 사흘은 Claude 하나로 뼈대를 세웠고, 팀원이 합류한 뒤부터 ChatGPT, Gemini, 영상 AI가 붙었어요. 에이전트는 6일차에 네 개를 테스트했고, 8일차에 취향 추천을 더해 다섯 개가 됐어요.</aside>
+  <svg class="dg fill" viewBox="-2 -2 1140 404" role="img" aria-label="1일차부터 8일차까지 가로 타임라인">
+    <line x1="16" y1="200" x2="486" y2="200" stroke="#FF5A36" stroke-width="6" stroke-linecap="round"/>
+    <line x1="494" y1="200" x2="1120" y2="200" stroke="#1A283C" stroke-width="6" stroke-linecap="round"/>
+    <rect x="0.0" y="14" width="243" height="144" rx="14" fill="#fff" stroke="#E4DED3"/>
+    <line x1="40.0" y1="158" x2="40.0" y2="188" stroke="#C9C2B6" stroke-width="2"/>
+    <circle cx="40.0" cy="200" r="10" fill="#fff" stroke="#FF5A36" stroke-width="4"/>
+    <text x="18.0" y="44" class="b" style="fill:#C23A1A">1일차</text>
+    <rect x="18" y="56" width="58" height="22" rx="11" fill="#FFE7E0"/><text x="47" y="71.5" class="xs" text-anchor="middle" style="fill:#C23A1A;font-weight:700">Claude</text>
+    <text x="18.0" y="104" class="s">첫 Claude 채팅: 조사, 2일 범위</text>
+    <text x="18.0" y="125" class="s">인수인계 파일 → 가상 화가 25명</text>
+    <text x="18.0" y="146" class="s">첫 데모</text>
+    <rect x="127.5" y="242" width="243" height="144" rx="14" fill="#fff" stroke="#E4DED3"/>
+    <line x1="167.5" y1="212" x2="167.5" y2="242" stroke="#C9C2B6" stroke-width="2"/>
+    <circle cx="167.5" cy="200" r="10" fill="#fff" stroke="#FF5A36" stroke-width="4"/>
+    <text x="145.5" y="272" class="b" style="fill:#C23A1A">2일차</text>
+    <rect x="146" y="284" width="58" height="22" rx="11" fill="#FFE7E0"/><text x="175" y="299.5" class="xs" text-anchor="middle" style="fill:#C23A1A;font-weight:700">Claude</text>
+    <text x="145.5" y="332" class="s">이름 "나들목", 등급 2개 확정</text>
+    <text x="145.5" y="353" class="s">기획서·시안·DB·BI·나들목체</text>
+    <text x="145.5" y="374" class="s">드라이브에 공유</text>
+    <rect x="255.0" y="14" width="243" height="144" rx="14" fill="#fff" stroke="#E4DED3"/>
+    <line x1="295.0" y1="158" x2="295.0" y2="188" stroke="#C9C2B6" stroke-width="2"/>
+    <circle cx="295.0" cy="200" r="10" fill="#fff" stroke="#FF5A36" stroke-width="4"/>
+    <text x="273.0" y="44" class="b" style="fill:#C23A1A">3일차</text>
+    <rect x="273" y="56" width="58" height="22" rx="11" fill="#FFE7E0"/><text x="302" y="71.5" class="xs" text-anchor="middle" style="fill:#C23A1A;font-weight:700">Claude</text>
+    <rect x="337" y="56" width="30" height="22" rx="11" fill="#ECEAE5"/><text x="352" y="71.5" class="xs" text-anchor="middle" style="fill:#1A283C;font-weight:700">팀</text>
+    <text x="273.0" y="104" class="s">GitHub 저장소와 PR 규칙</text>
+    <text x="273.0" y="125" class="s">사이트 자동 배포, 디자인 가이드</text>
+    <text x="273.0" y="146" class="s">역할 확정</text>
+    <rect x="382.5" y="242" width="243" height="144" rx="14" fill="#fff" stroke="#E4DED3"/>
+    <line x1="422.5" y1="212" x2="422.5" y2="242" stroke="#C9C2B6" stroke-width="2"/>
+    <circle cx="422.5" cy="200" r="10" fill="#fff" stroke="#FF5A36" stroke-width="4"/>
+    <text x="400.5" y="272" class="b" style="fill:#C23A1A">4일차</text>
+    <rect x="400" y="284" width="58" height="22" rx="11" fill="#FFE7E0"/><text x="430" y="299.5" class="xs" text-anchor="middle" style="fill:#C23A1A;font-weight:700">Claude</text>
+    <text x="400.5" y="332" class="s">디자인 가이드로 16개 화면 점검</text>
+    <text x="400.5" y="353" class="s">걸린 곳 전부 고치기</text>
+    <rect x="510.0" y="14" width="243" height="144" rx="14" fill="#fff" stroke="#E4DED3"/>
+    <line x1="550.0" y1="158" x2="550.0" y2="188" stroke="#C9C2B6" stroke-width="2"/>
+    <circle cx="550.0" cy="200" r="10" fill="#fff" stroke="#1A283C" stroke-width="4"/>
+    <text x="528.0" y="44" class="b" style="fill:#1A283C">5일차</text>
+    <rect x="528" y="56" width="30" height="22" rx="11" fill="#ECEAE5"/><text x="543" y="71.5" class="xs" text-anchor="middle" style="fill:#1A283C;font-weight:700">팀</text>
+    <rect x="564" y="56" width="58" height="22" rx="11" fill="#FFE7E0"/><text x="593" y="71.5" class="xs" text-anchor="middle" style="fill:#C23A1A;font-weight:700">Claude</text>
+    <text x="528.0" y="104" class="s">팀원 저장소 합류, 자습서 공유</text>
+    <text x="528.0" y="125" class="s">에이전트 후보, 영상 A·B안</text>
+    <rect x="637.5" y="242" width="243" height="144" rx="14" fill="#fff" stroke="#E4DED3"/>
+    <line x1="677.5" y1="212" x2="677.5" y2="242" stroke="#C9C2B6" stroke-width="2"/>
+    <circle cx="677.5" cy="200" r="10" fill="#fff" stroke="#1A283C" stroke-width="4"/>
+    <text x="655.5" y="272" class="b" style="fill:#1A283C">6일차</text>
+    <rect x="656" y="284" width="68" height="22" rx="11" fill="#E2F0E8"/><text x="690" y="299.5" class="xs" text-anchor="middle" style="fill:#246B4B;font-weight:700">ChatGPT</text>
+    <rect x="730" y="284" width="58" height="22" rx="11" fill="#FFE7E0"/><text x="759" y="299.5" class="xs" text-anchor="middle" style="fill:#C23A1A;font-weight:700">Claude</text>
+    <text x="655.5" y="332" class="s">공간 사진·프로필 생성</text>
+    <text x="655.5" y="353" class="s">에이전트 4개 테스트 완료</text>
+    <rect x="765.0" y="14" width="243" height="144" rx="14" fill="#fff" stroke="#E4DED3"/>
+    <line x1="805.0" y1="158" x2="805.0" y2="188" stroke="#C9C2B6" stroke-width="2"/>
+    <circle cx="805.0" cy="200" r="10" fill="#fff" stroke="#1A283C" stroke-width="4"/>
+    <text x="783.0" y="44" class="b" style="fill:#1A283C">7일차</text>
+    <rect x="783" y="56" width="58" height="22" rx="11" fill="#FFF1D1"/><text x="812" y="71.5" class="xs" text-anchor="middle" style="fill:#8A5A00;font-weight:700">Gemini</text>
+    <rect x="847" y="56" width="68" height="22" rx="11" fill="#E2F0E8"/><text x="882" y="71.5" class="xs" text-anchor="middle" style="fill:#246B4B;font-weight:700">ChatGPT</text>
+    <rect x="922" y="56" width="60" height="22" rx="11" fill="#DFE5EE"/><text x="952" y="71.5" class="xs" text-anchor="middle" style="fill:#1A283C;font-weight:700">영상 AI</text>
+    <text x="783.0" y="104" class="s">팝업·하단 탭 개선안</text>
+    <text x="783.0" y="125" class="s">BI 로고 개선, 역할 공지</text>
+    <text x="783.0" y="146" class="s">홍보 영상 1차본 2개</text>
+    <rect x="892.5" y="242" width="243" height="144" rx="14" fill="#fff" stroke="#E4DED3"/>
+    <line x1="932.5" y1="212" x2="932.5" y2="242" stroke="#C9C2B6" stroke-width="2"/>
+    <circle cx="932.5" cy="200" r="12" fill="#FF5A36" stroke="#FF5A36" stroke-width="4"/>
+    <text x="910.5" y="272" class="b" style="fill:#1A283C">8일차</text>
+    <rect x="910" y="284" width="58" height="22" rx="11" fill="#FFE7E0"/><text x="940" y="299.5" class="xs" text-anchor="middle" style="fill:#C23A1A;font-weight:700">Claude</text>
+    <text x="910.5" y="332" class="s">취향 추천 더해 에이전트 5개</text>
+    <text x="910.5" y="353" class="s">GitHub Pages로 이전</text>
+    <text x="910.5" y="374" class="s">발표자료</text>
+  </svg>
+  <p style="font-size:14px;color:var(--muted)"><b style="color:var(--coral-ink)">주황 구간</b> 1~4일차, Claude 하나로 뼈대를 세운 시기 · <b style="color:var(--navy)">남색 구간</b> 5~8일차, 팀원과 ChatGPT·Gemini·영상 AI가 붙은 시기</p>
+  <aside class="note">슬랙 2조 채널과 저장소 기록으로 정리한 8일입니다. 시작은 Claude 채팅 하나에 아이디어를 적어 보낸 것이었어요. 선 앞쪽 주황 구간인 1일차부터 4일차까지는 Claude 하나로 뼈대를 세웠고, 남색 구간인 5일차부터 팀원이 합류하면서 ChatGPT, Gemini, 영상 AI가 붙었어요. 에이전트는 6일차에 네 개를 테스트했고, 8일차에 취향 추천을 더해 다섯 개가 됐어요.</aside>
 </div></section>
 
 <!-- 9 첫 채팅 아이디어 -->
@@ -375,9 +439,9 @@ table.mid td{vertical-align:middle}
     </div>
     <div class="card" style="display:flex;flex-direction:column;gap:10px">
       <h3>DB 항목 7개 (JSON)</h3>
-      <div><span class="pill">users</span><span class="pill">artists</span><span class="pill">posts</span><span class="pill">visit_slots</span><span class="pill">follows</span><span class="pill">comments</span><span class="pill">visit_requests</span></div>
+      <svg class="dg" viewBox="-2 -2 326 218" role="img" aria-label="DB 항목 7개 관계도"><rect x="0" y="4" width="74" height="206" rx="12" fill="#1A283C"/><text x="37" y="102" class="tw m" text-anchor="middle">users</text><text x="37" y="124" class="tw xs" text-anchor="middle" style="fill:#C9D1DC">사람</text><rect x="248" y="4" width="74" height="206" rx="12" fill="#FF5A36"/><text x="285" y="102" class="tw m" text-anchor="middle">artists</text><text x="285" y="124" class="tw xs" text-anchor="middle" style="fill:#FFE7E0">작가</text><rect x="96" y="4" width="130" height="34" rx="9" fill="#fff" stroke="#E4DED3"/><text x="161" y="26" class="xs" text-anchor="middle" style="fill:#1A283C;font-weight:700">follows</text><line x1="74" y1="21" x2="96" y2="21" stroke="#1A283C" stroke-width="2"/><line x1="226" y1="21" x2="248" y2="21" stroke="#FF5A36" stroke-width="2"/><rect x="96" y="47" width="130" height="34" rx="9" fill="#fff" stroke="#E4DED3"/><text x="161" y="69" class="xs" text-anchor="middle" style="fill:#1A283C;font-weight:700">posts</text><line x1="226" y1="64" x2="248" y2="64" stroke="#FF5A36" stroke-width="2"/><rect x="96" y="90" width="130" height="34" rx="9" fill="#fff" stroke="#E4DED3"/><text x="161" y="112" class="xs" text-anchor="middle" style="fill:#1A283C;font-weight:700">comments</text><line x1="74" y1="107" x2="96" y2="107" stroke="#1A283C" stroke-width="2"/><rect x="96" y="133" width="130" height="34" rx="9" fill="#fff" stroke="#E4DED3"/><text x="161" y="155" class="xs" text-anchor="middle" style="fill:#1A283C;font-weight:700">visit_slots</text><line x1="226" y1="150" x2="248" y2="150" stroke="#FF5A36" stroke-width="2"/><rect x="96" y="176" width="130" height="34" rx="9" fill="#fff" stroke="#E4DED3"/><text x="161" y="198" class="xs" text-anchor="middle" style="fill:#1A283C;font-weight:700">visit_requests</text><line x1="74" y1="193" x2="96" y2="193" stroke="#1A283C" stroke-width="2"/><line x1="161" y1="81" x2="161" y2="90" stroke="#9AA3AF" stroke-width="2"/><line x1="161" y1="167" x2="161" y2="176" stroke="#9AA3AF" stroke-width="2"/></svg>
       <p style="font-size:15px;color:var(--muted)">정원 넘지 않기, 전화번호는 본인과 운영자만, 작업실 주소는 신청 확정 뒤 안내</p>
-      <p style="font-size:15px;color:var(--muted)">이 7개가 나중에 16개 표로 자랐어요.</p>
+      <p style="font-size:15px;color:var(--muted)">왼쪽은 사람, 오른쪽은 작가와 이어진 표예요. 이 7개가 나중에 16개 표로 자랐어요.</p>
     </div>
     <div class="card" style="display:flex;flex-direction:column;gap:10px">
       <h3>한 채팅에서 나온 순서</h3>
@@ -461,12 +525,7 @@ table.mid td{vertical-align:middle}
   <div class="grid g2 fill">
     <div style="display:flex;flex-direction:column;gap:14px">
       <div class="say"><b>Zio가 보낸 말</b>총 4명이 공동으로 클로드 4개 계정에서 나들목 서비스를 코딩하려면 어떤 방식으로 프로젝트 환경을 만들어야 하는지 구체적으로 알려줘</div>
-      <div class="grid g2" style="gap:10px">
-        <div class="card"><h3>GitHub 저장소 하나</h3><p>PR로만 합치기</p></div>
-        <div class="card"><h3>GitHub Pages</h3><p>합치면 사이트 자동 갱신</p></div>
-        <div class="card"><h3>CLAUDE.md</h3><p>모든 Claude가 먼저 읽는 규칙</p></div>
-        <div class="card"><h3>디자인 가이드</h3><p>860px, 토큰, 버튼 44px</p></div>
-      </div>
+      <svg class="dg" viewBox="-2 -2 563 290" role="img" aria-label="4명의 Claude가 같은 규칙으로 저장소 하나에 합치는 흐름"><defs><marker id="a16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1A283C"/></marker></defs><rect x="0" y="0" width="136" height="58" rx="12" fill="#FFE7E0"/><text x="68" y="26" class="m" text-anchor="middle">동훈</text><text x="68" y="46" class="xs" text-anchor="middle" style="fill:#C23A1A">Claude 계정</text><line x1="68" y1="60" x2="68" y2="84" class="ln" marker-end="url(#a16)"/><rect x="141" y="0" width="136" height="58" rx="12" fill="#FFE7E0"/><text x="209" y="26" class="m" text-anchor="middle">진호</text><text x="209" y="46" class="xs" text-anchor="middle" style="fill:#C23A1A">Claude 계정</text><line x1="209" y1="60" x2="209" y2="84" class="ln" marker-end="url(#a16)"/><rect x="282" y="0" width="136" height="58" rx="12" fill="#FFE7E0"/><text x="350" y="26" class="m" text-anchor="middle">지연</text><text x="350" y="46" class="xs" text-anchor="middle" style="fill:#C23A1A">Claude 계정</text><line x1="350" y1="60" x2="350" y2="84" class="ln" marker-end="url(#a16)"/><rect x="423" y="0" width="136" height="58" rx="12" fill="#FFE7E0"/><text x="491" y="26" class="m" text-anchor="middle">성중</text><text x="491" y="46" class="xs" text-anchor="middle" style="fill:#C23A1A">Claude 계정</text><line x1="491" y1="60" x2="491" y2="84" class="ln" marker-end="url(#a16)"/><rect x="0" y="88" width="559" height="66" rx="14" fill="#1A283C"/><text x="279" y="116" class="tw b" text-anchor="middle">CLAUDE.md · 디자인 가이드</text><text x="279" y="141" class="tw xs" text-anchor="middle" style="fill:#C9D1DC">모든 Claude가 먼저 읽는 규칙 · 860px · 토큰 · 버튼 44px</text><line x1="140" y1="156" x2="140" y2="182" class="ln" marker-end="url(#a16)"/><text x="152" y="174" class="xs">각자 브랜치 → PR</text><rect x="0" y="186" width="266" height="64" rx="14" fill="#fff" stroke="#1A283C" stroke-width="2"/><text x="133" y="213" class="m" text-anchor="middle">GitHub 저장소 하나</text><text x="133" y="236" class="xs" text-anchor="middle">PR로만 합치기</text><line x1="268" y1="218" x2="290" y2="218" class="ln" marker-end="url(#a16)"/><rect x="294" y="186" width="265" height="64" rx="14" fill="#E2F0E8" stroke="#246B4B" stroke-width="2"/><text x="426" y="213" class="m" text-anchor="middle" style="fill:#246B4B">GitHub Pages</text><text x="426" y="236" class="xs" text-anchor="middle">합치면 사이트 자동 갱신</text><text x="279" y="278" class="xs" text-anchor="middle">계정끼리는 대화를 못 봐서, 규칙과 결과를 저장소 한곳에 모았어요</text></svg>
     </div>
     <div><img class="shot" src="img/guide_top.jpg" alt="디자인 가이드 첫 화면" style="width:100%;height:440px"><p class="cap">PC웹·모바일웹 디자인 가이드 v1.0 "네 사람이 만들어도 한 사람이 만든 것처럼"</p></div>
   </div>
@@ -505,7 +564,7 @@ table.mid td{vertical-align:middle}
     <div style="display:flex;flex-direction:column;gap:14px">
       <div class="card"><h3>나들목 제작 과정 자습서</h3><p>8개 장, 실제로 보낸 프롬프트와 "직접 해보기" 과제. 각자 자기 Claude로 같은 과정을 재현해 봐요.</p></div>
       <div class="card"><h3>팀원이 한 일</h3><p>저장소 초대 수락 → 자기 Claude에 GitHub 연결 → 시작 프롬프트 → 첫 연습 PR</p></div>
-      <div class="did"><b>매일 순서</b> main 최신본 받기 → 새 브랜치 → 고치기 → PR → 미리보기 확인 → 합치기</div>
+      <svg class="dg" viewBox="-2 -2 563 200" role="img" aria-label="매일 순서 순환도"><defs><marker id="a18" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1A283C"/></marker></defs><text x="0" y="16" class="m" style="fill:#246B4B">매일 순서</text><text x="80" y="16" class="xs">한 사람이 하루에 도는 한 바퀴</text><rect x="0" y="30" width="150" height="46" rx="12" fill="#1A283C" stroke="#1A283C" stroke-width="2"/><text x="75.0" y="59" class="m tw" text-anchor="middle">main 최신본 받기</text><rect x="204" y="30" width="150" height="46" rx="12" fill="#fff" stroke="#1A283C" stroke-width="2"/><text x="279.0" y="59" class="m" text-anchor="middle">새 브랜치</text><rect x="409" y="30" width="150" height="46" rx="12" fill="#fff" stroke="#1A283C" stroke-width="2"/><text x="484.0" y="59" class="m" text-anchor="middle">고치기</text><rect x="0" y="140" width="150" height="46" rx="12" fill="#E2F0E8" stroke="#246B4B" stroke-width="2"/><text x="75.0" y="169" class="m" text-anchor="middle" style="fill:#246B4B">합치기</text><rect x="204" y="140" width="150" height="46" rx="12" fill="#fff" stroke="#1A283C" stroke-width="2"/><text x="279.0" y="169" class="m" text-anchor="middle">미리보기 확인</text><rect x="409" y="140" width="150" height="46" rx="12" fill="#fff" stroke="#1A283C" stroke-width="2"/><text x="484.0" y="169" class="m" text-anchor="middle">PR 올리기</text><line x1="152" y1="53" x2="200" y2="53" class="ln" marker-end="url(#a18)"/><line x1="356" y1="53" x2="405" y2="53" class="ln" marker-end="url(#a18)"/><path d="M484 78 L484 136" class="ln" marker-end="url(#a18)"/><line x1="407" y1="163" x2="358" y2="163" class="ln" marker-end="url(#a18)"/><line x1="202" y1="163" x2="154" y2="163" class="ln" marker-end="url(#a18)"/><path d="M75 138 L75 80" class="ln" stroke-dasharray="5 4" marker-end="url(#a18)"/><text x="86" y="114" class="xs">다음 날 다시</text></svg>
     </div>
   </div>
   <aside class="note">5일차에 팀원 세 명이 합류했어요. 지금까지의 과정을 자습서로 만들어 공유했고, 각자 자기 Claude에 저장소를 연결해 맡은 일을 PR로 올리는 방식으로 일했습니다. 역할은 앞에서 본 그대로, 동훈 영상, 진호 UI와 디자인, 지연 HTML 페이지, 성중 에이전트예요.</aside>
@@ -527,18 +586,19 @@ table.mid td{vertical-align:middle}
 <section class="slide"><div class="stage">
   <span class="kicker">6일차 · 에이전트 테스트 완료 · 8일차 1개 추가</span>
   <h2>실제로 붙인 에이전트 5개, 어디까지 동작하나</h2>
-  <div class="grid g5 fill" style="align-content:start;gap:14px">
-    <div class="card"><span class="tag t-team">홈</span><h3 style="margin-top:10px;font-size:20px">첫 방문 대시보드</h3><p>지난 방문 이후 새 글·좋아요·구독자 수. AI 호출 없이 집계만.</p><p class="st live">사이트에서 동작</p><p class="stn">숫자는 DB 연결 전이라 이 브라우저 기록으로 대신 세요</p></div>
-    <div class="card"><span class="tag t-team">게시물</span><h3 style="margin-top:10px;font-size:20px">댓글 욕설·비방 차단</h3><p>등록 직전에 검사해 통과·차단. 정상 비판은 막지 않음.</p><p class="st live">1단계 금칙어 동작</p><p class="stn">2단계 AI 판정은 규칙·프롬프트 단계</p></div>
-    <div class="card"><span class="tag t-team">스튜디오</span><h3 style="margin-top:10px;font-size:20px">글 자동완성</h3><p>작가가 짧게 쓰면 완성본을 만들어 승인 대기로. 원문은 보존.</p><p class="st half">흐름 동작, AI는 규칙 단계</p><p class="stn">지금은 데모용 문장을 붙여요. Claude 호출은 서버 함수가 생기면</p></div>
-    <div class="card"><span class="tag t-team">관리자</span><h3 style="margin-top:10px;font-size:20px">승인·게시</h3><p>슈퍼 어드민이 "승인"을 눌러야만 공개. AI는 공개하지 않음.</p><p class="st live">사이트에서 동작</p><p class="stn">데모용 관리자 로그인, 권한 확인은 서버 단계에서</p></div>
-    <div class="card" style="border-color:var(--coral)"><span class="tag t-claude">홈 · 8일차</span><h3 style="margin-top:10px;font-size:20px">작가 팔로우 취향 추천</h3><p>질문 3개(장르·분위기·지역)로 공간 1~3곳 추천. 팔로우는 직접.</p><p class="st live">사이트에서 동작</p><p class="stn">AI 호출 없이 규칙으로 골라요</p></div>
-  </div>
+  <div class="card fill" style="padding:0;overflow:hidden;align-self:stretch"><table class="ag5">
+    <tr><th style="width:22%">에이전트 · 화면</th><th style="width:36%">입력 → 출력</th><th style="width:18%">방식</th><th style="width:24%">지금 동작</th></tr>
+    <tr><td><b>첫 방문 대시보드</b><small>홈</small></td><td><span class="io">입력</span>홈 열기 + 마지막 방문 시각<br><span class="io out">출력</span><b>새 글·좋아요·구독자 요약 팝업</b></td><td>규칙 · AI 호출 없음</td><td><span class="st live sm">사이트에서 동작</span><small>숫자는 이 브라우저 기록으로</small></td></tr>
+    <tr><td><b>댓글 욕설·비방 차단</b><small>게시물</small></td><td><span class="io">입력</span>댓글을 쓰고 "등록"<br><span class="io out">출력</span><b>통과, 또는 차단 이유 안내</b></td><td>1단계 금칙어 + 2단계 AI 지침</td><td><span class="st live sm">1단계 금칙어 동작</span><small>2단계 AI 판정은 서버 단계</small></td></tr>
+    <tr><td><b>글 자동완성</b><small>스튜디오</small></td><td><span class="io">입력</span>작가의 짧은 초안<br><span class="io out">출력</span><b>원문 + 완성본, 승인 대기</b></td><td>지침 .md + 데모 문장</td><td><span class="st half sm">흐름 동작</span><small>Claude 호출은 서버 함수 뒤</small></td></tr>
+    <tr><td><b>승인·게시</b><small>관리자</small></td><td><span class="io">입력</span>"승인" 또는 "반려"<br><span class="io out">출력</span><b>공개, 또는 반려 사유 표시</b></td><td>규칙 · 사람이 누름</td><td><span class="st live sm">사이트에서 동작</span><small>권한 확인은 서버 단계</small></td></tr>
+    <tr><td><b>작가 팔로우 취향 추천</b><small>홈 · 8일차</small></td><td><span class="io">입력</span>질문 3개 (장르·분위기·지역)<br><span class="io out">출력</span><b>공간 1~3곳, 팔로우는 직접</b></td><td>규칙 · AI 호출 없음</td><td><span class="st live sm">사이트에서 동작</span><small>고른 답은 저장하지 않음</small></td></tr>
+  </table></div>
   <div class="grid g2">
     <div class="did"><b>만드는 법</b> 에이전트마다 .claude/agents/ 안에 .md 작업 지침을 두고, Claude에게 붙여 넣어 기능을 만들거나 고쳐요. API 키는 브라우저에 두지 않아요.</div>
     <div class="did"><b>6일차 슬랙 보고</b> "글작성 > 자동완성을 누르면 원문과 완성본을 한번에 보여주며 승인대기로 바뀝니다. 에이전트 테스트 모두 완료."</div>
   </div>
-  <aside class="note">실제로 붙인 건 다섯 개예요. 6일차에 첫 방문 대시보드, 댓글 차단, 글 자동완성, 승인·게시 네 개를 확인했고, 8일차에 홈의 취향 추천을 더했어요. 카드 아래 초록 표시는 지금 사이트에서 눌러 볼 수 있는 것, 노랑은 흐름만 동작하고 AI 부분은 아직 규칙·프롬프트 단계라는 뜻이에요. 자동완성의 진짜 AI 호출과 댓글 2단계 AI 판정은 서버 함수가 생기면 붙입니다.</aside>
+  <aside class="note">실제로 붙인 건 다섯 개예요. 6일차에 첫 방문 대시보드, 댓글 차단, 글 자동완성, 승인·게시 네 개를 확인했고, 8일차에 홈의 취향 추천을 더했어요. 표의 초록 표시는 지금 사이트에서 눌러 볼 수 있는 것, 노랑은 흐름만 동작하고 AI 부분은 아직 규칙·프롬프트 단계라는 뜻이에요. 자동완성의 진짜 AI 호출과 댓글 2단계 AI 판정은 서버 함수가 생기면 붙입니다.</aside>
 </div></section>
 
 <!-- 신규 · 시스템 구성도 ① -->
@@ -576,7 +636,7 @@ table.mid td{vertical-align:middle}
     <rect x="880" y="150" width="256" height="100" rx="14" fill="#FFE7E0"/>
     <text x="1008" y="190" class="b" text-anchor="middle" fill="#C23A1A">GitHub Pages 자동 배포</text><text x="1008" y="220" class="s" text-anchor="middle">main에 합치면 사이트 갱신</text>
     <rect x="880" y="296" width="256" height="100" rx="14" fill="#1A283C"/>
-    <text x="1008" y="336" class="tw b" text-anchor="middle">GitHub 저장소</text><text x="1008" y="366" class="tw s" text-anchor="middle">PR로만 합치기 · 20개</text>
+    <text x="1008" y="336" class="tw b" text-anchor="middle">GitHub 저장소</text><text x="1008" y="366" class="tw s" text-anchor="middle">PR로만 합치기</text>
 
     <rect x="200" y="430" width="936" height="40" rx="12" fill="#ECEAE5"/>
     <text x="668" y="456" class="s" text-anchor="middle">만들 때 쓴 AI · Claude(코드·문서·규칙) · ChatGPT(사진·BI) · Gemini(시안) · 영상 AI → 결과는 모두 GitHub로</text>
@@ -597,16 +657,51 @@ table.mid td{vertical-align:middle}
 <section class="slide"><div class="stage">
   <span class="kicker">시스템 구성도 ② 에이전트 동작 방식</span>
   <h2>입력 → 처리 → 출력, 결정은 사람이</h2>
-  <div class="flow fill">
-    <div class="fh"></div><div class="fh">입력</div><div></div><div class="fh">처리</div><div></div><div class="fh">출력</div>
-    <div class="fn">취향 추천<small>홈</small></div><div class="fi">질문 3개 답<br>장르·분위기·지역</div><span class="fa">→</span><div class="fp">공간 데이터에 규칙으로 점수 매기기 · AI 호출 없음</div><span class="fa">→</span><div class="fo">팔로우할 공간 1~3곳 · 팔로우는 직접</div>
-    <div class="fn">첫 방문 대시보드<small>홈</small></div><div class="fi">홈 열기 + 마지막 방문 시각</div><span class="fa">→</span><div class="fp">새 글·좋아요·구독자 세기 · 지금은 이 브라우저 기록으로</div><span class="fa">→</span><div class="fo">요약 팝업 · 오늘 그만 보기</div>
-    <div class="fn">댓글 차단<small>게시물</small></div><div class="fi">댓글 쓰고 "등록"</div><span class="fa">→</span><div class="fp">1단계 금칙어 대조 <span class="st half sm">2단계 AI 판정은 지침만</span></div><span class="fa">→</span><div class="fo">통과하면 등록 · 걸리면 이유 안내</div>
-    <div class="fn">글 자동완성<small>스튜디오</small></div><div class="fi">작가의 짧은 초안</div><span class="fa">→</span><div class="fp">원문 보존 + 완성본 <span class="st half sm">지금은 데모 문장, Claude는 서버 단계</span></div><span class="fa">→</span><div class="fo">승인 대기로 올라감 · 공개 안 함</div>
-    <div class="fn">승인·게시<small>관리자</small></div><div class="fi">관리자가 "승인" 또는 "반려"</div><span class="fa">→</span><div class="fp">승인 대기 글만 상태 바꾸기</div><span class="fa">→</span><div class="fo">공개 또는 반려 사유 표시</div>
-  </div>
+  <svg class="dg fill" viewBox="-2 -2 1140 322" role="img" aria-label="글 자동완성이 공개되기까지 5단계 흐름">
+    <defs><marker id="a22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1A283C"/></marker></defs>
+    <text x="0" y="18" class="m">예: 글 자동완성 → 승인·게시, 두 에이전트가 이어지는 흐름</text>
+    <rect x="0" y="40" width="196" height="168" rx="16" fill="#fff" stroke="#1A283C" stroke-width="2"/>
+    <circle cx="30" cy="72" r="15" fill="#1A283C"/><text x="30" y="77.5" class="tw m" text-anchor="middle">1</text>
+    <text x="54" y="78" class="b">작가 초안</text>
+    <text x="18" y="112" class="xs" style="font-weight:700;fill:#C23A1A">스튜디오</text>
+    <text x="18" y="140" class="s">작가가 짧게 메모를</text>
+    <text x="18" y="162" class="s">써서 자동완성을 눌러요</text>
+    <line x1="198" y1="124" x2="231" y2="124" class="ln" marker-end="url(#a22)"/>
+    <rect x="235" y="40" width="196" height="168" rx="16" fill="#FFF1D1" stroke="#FFB31A" stroke-width="2"/>
+    <circle cx="265" cy="72" r="15" fill="#1A283C"/><text x="265" y="77.5" class="tw m" text-anchor="middle">2</text>
+    <text x="289" y="78" class="b">자동완성</text>
+    <text x="253" y="112" class="xs" style="font-weight:700;fill:#C23A1A">에이전트</text>
+    <text x="253" y="140" class="s">원문은 그대로 두고</text>
+    <text x="253" y="162" class="s">완성본을 만들어요</text>
+    <rect x="253" y="176" width="107" height="22" rx="11" fill="#fff" stroke="#FFB31A"/><text x="306" y="191.5" class="xs" text-anchor="middle" style="fill:#8A5A00;font-weight:700">지금은 데모 문장</text>
+    <line x1="433" y1="124" x2="466" y2="124" class="ln" marker-end="url(#a22)"/>
+    <rect x="470" y="40" width="196" height="168" rx="16" fill="#fff" stroke="#1A283C" stroke-width="2"/>
+    <circle cx="500" cy="72" r="15" fill="#1A283C"/><text x="500" y="77.5" class="tw m" text-anchor="middle">3</text>
+    <text x="524" y="78" class="b">승인 대기</text>
+    <text x="488" y="112" class="xs" style="font-weight:700;fill:#C23A1A">사이트</text>
+    <text x="488" y="140" class="s">아직 공개 안 해요</text>
+    <text x="488" y="162" class="s">관리자 목록에 올라가요</text>
+    <line x1="668" y1="124" x2="701" y2="124" class="ln" marker-end="url(#a22)"/>
+    <rect x="705" y="40" width="196" height="168" rx="16" fill="#1A283C" stroke="#1A283C" stroke-width="2"/>
+    <circle cx="735" cy="72" r="15" fill="#FF5A36"/><text x="735" y="77.5" class="tw m" text-anchor="middle">4</text>
+    <text x="759" y="78" class="b tw">관리자 결정</text>
+    <text x="723" y="112" class="xs" style="font-weight:700;fill:#FFB31A">사람</text>
+    <text x="723" y="140" class="s tw">"승인" 또는 "반려"를</text>
+    <text x="723" y="162" class="s tw">사람이 직접 눌러요</text>
+    <line x1="903" y1="124" x2="936" y2="124" class="ln" marker-end="url(#a22)"/>
+    <rect x="940" y="40" width="196" height="168" rx="16" fill="#E2F0E8" stroke="#246B4B" stroke-width="2"/>
+    <circle cx="970" cy="72" r="15" fill="#1A283C"/><text x="970" y="77.5" class="tw m" text-anchor="middle">5</text>
+    <text x="994" y="78" class="b">공개</text>
+    <text x="958" y="112" class="xs" style="font-weight:700;fill:#C23A1A">공간 피드</text>
+    <text x="958" y="140" class="s">승인된 글만</text>
+    <text x="958" y="162" class="s">팔로워에게 보여요</text>
+    <text x="920.5" y="114" class="xs" text-anchor="middle" style="fill:#246B4B;font-weight:700">승인</text>
+    <path d="M803.0 210 L803.0 262 L98.0 262 L98.0 214" fill="none" stroke="#C23A1A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a22)"/>
+    <rect x="294" y="249" width="314" height="28" rx="14" fill="#FFE7E0"/><text x="450" y="268" class="s" text-anchor="middle" style="fill:#C23A1A;font-weight:700">반려되면 사유를 보고 작가가 고쳐서 다시 올려요</text>
+    <text x="0" y="306" class="xs">취향 추천 · 첫 방문 대시보드 · 댓글 차단도 같은 틀이에요. 입력 → 규칙이나 AI가 처리 → 결과, 그리고 마지막 결정은 사람이 눌러요. 다섯 개 비교는 20장.</text>
+  </svg>
   <div class="did"><b>공통 원칙</b> AI와 규칙은 추천·초안·검사까지만 해요. 공개, 팔로우, 결제, 예약 확정은 사람이 눌러요.</div>
-  <aside class="note">다섯 에이전트가 움직이는 방식을 입력, 처리, 출력으로 그렸어요. 취향 추천과 첫 방문 대시보드, 승인·게시는 지금 사이트에서 그대로 동작하고, 댓글 차단은 금칙어 1단계까지, 글 자동완성은 흐름까지 동작해요. AI가 직접 판단하는 부분은 서버 함수를 만든 뒤에 붙일 예정이에요. 어느 경우든 마지막 결정은 사람이 눌러요.</aside>
+  <aside class="note">에이전트가 움직이는 방식을 글 자동완성 하나로 따라가 볼게요. 작가가 짧게 쓰면 자동완성이 원문을 그대로 두고 완성본을 만들어 승인 대기로 올려요. 여기서는 아직 공개되지 않아요. 관리자가 승인을 눌러야 공간 피드에 보이고, 반려하면 사유를 보고 작가가 고쳐서 다시 올립니다. 지금 완성본은 데모 문장이고, Claude 호출은 서버 함수를 만든 뒤에 붙여요. 다른 에이전트도 같은 틀로, 마지막 결정은 사람이 눌러요.</aside>
 </div></section>
 
 <!-- 신규 · 시스템 구성도 ③ -->
@@ -787,19 +882,47 @@ table.mid td{vertical-align:middle}
 <section class="slide"><div class="stage">
   <span class="kicker" style="color:var(--navy)">홍보 영상 ③ 만드는 순서와 도구</span>
   <h2>정지 이미지로 먼저 확인하고, 영상은 나중에</h2>
-  <div class="grid g2 fill">
-    <div style="display:flex;flex-direction:column;gap:16px">
-      <div class="step"><i>1</i><p><b>기준 이미지</b> 장면별 정지 이미지로 문, 앞치마, 작업실이 일관된지 확인</p></div>
-      <div class="step"><i>2</i><p><b>이미지를 영상으로</b> 마음에 드는 이미지로 영상 생성, 손가락과 문 여는 동작 확인</p></div>
-      <div class="step"><i>3</i><p><b>편집</b> 3+2+4+3초로 잘라 잇고 소리 빼기, 끝은 장면 1로 겹쳐 자연스럽게 반복</p></div>
-      <div class="step"><i>4</i><p><b>문구</b> 영상과 함께 시간별 웹 문구를 사이트 담당에게 전달</p></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <div class="card" style="padding:0;overflow:hidden"><table><tr><th>도구</th><th>무료 조건 (기획 당시)</th></tr>
-        <tr><td><b>Google Flow</b><br>Veo 3.1 Lite</td><td>하루 50크레딧, 4초 영상 1개 10크레딧 → 4장면 + 재시도 1번</td></tr>
+  <svg class="dg" viewBox="-2 -2 1140 172" role="img" aria-label="홍보 영상 만드는 순서 4단계">
+    <defs><marker id="a33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1A283C"/></marker></defs>
+    <rect x="0" y="4" width="260" height="160" rx="16" fill="#FFE7E0" stroke="#FF5A36" stroke-width="2"/>
+    <circle cx="30" cy="36" r="15" fill="#1A283C"/><text x="30" y="41.5" class="tw m" text-anchor="middle">1</text>
+    <text x="54" y="42" class="b">기준 이미지</text>
+    <text x="18" y="74" class="xs" style="font-weight:700;fill:#C23A1A">먼저</text>
+    <text x="18" y="100" class="s">장면별 정지 이미지로</text>
+    <text x="18" y="122" class="s">문·앞치마·작업실이</text>
+    <text x="18" y="144" class="s">일관된지 확인</text>
+    <line x1="262" y1="84" x2="288" y2="84" class="ln" marker-end="url(#a33)"/>
+    <rect x="292" y="4" width="260" height="160" rx="16" fill="#DFE5EE" stroke="#1A283C" stroke-width="2"/>
+    <circle cx="322" cy="36" r="15" fill="#1A283C"/><text x="322" y="41.5" class="tw m" text-anchor="middle">2</text>
+    <text x="346" y="42" class="b">이미지를 영상으로</text>
+    <text x="310" y="74" class="xs" style="font-weight:700;fill:#C23A1A">영상 AI</text>
+    <text x="310" y="100" class="s">마음에 드는 이미지만</text>
+    <text x="310" y="122" class="s">영상으로 생성</text>
+    <text x="310" y="144" class="s">손가락·문 여는 동작 확인</text>
+    <line x1="554" y1="84" x2="580" y2="84" class="ln" marker-end="url(#a33)"/>
+    <rect x="584" y="4" width="260" height="160" rx="16" fill="#fff" stroke="#1A283C" stroke-width="2"/>
+    <circle cx="614" cy="36" r="15" fill="#1A283C"/><text x="614" y="41.5" class="tw m" text-anchor="middle">3</text>
+    <text x="638" y="42" class="b">편집</text>
+    <text x="602" y="74" class="xs" style="font-weight:700;fill:#C23A1A">자르고 잇기</text>
+    <text x="602" y="100" class="s">3+2+4+3초로 잘라 잇기</text>
+    <text x="602" y="122" class="s">소리 빼고, 끝은 장면 1로</text>
+    <text x="602" y="144" class="s">겹쳐 자연스럽게 반복</text>
+    <line x1="846" y1="84" x2="872" y2="84" class="ln" marker-end="url(#a33)"/>
+    <rect x="876" y="4" width="260" height="160" rx="16" fill="#fff" stroke="#1A283C" stroke-width="2"/>
+    <circle cx="906" cy="36" r="15" fill="#1A283C"/><text x="906" y="41.5" class="tw m" text-anchor="middle">4</text>
+    <text x="930" y="42" class="b">문구</text>
+    <text x="894" y="74" class="xs" style="font-weight:700;fill:#C23A1A">사이트 담당에게</text>
+    <text x="894" y="100" class="s">시간별 웹 문구를</text>
+    <text x="894" y="122" class="s">영상과 함께 전달</text>
+  </svg>
+  <div class="grid g2 fill" style="align-content:start">
+    <div class="card" style="display:flex;flex-direction:column;gap:8px"><h3 style="margin:0">하루 50크레딧을 이렇게 나눴어요</h3><svg class="dg" viewBox="-2 -2 519 96" role="img" aria-label="하루 50크레딧 쓰는 법"><rect x="1" y="6" width="101" height="40" rx="8" fill="#1A283C"/><text x="51.5" y="31" class="xs" text-anchor="middle" style="fill:#F9F6F1;font-weight:700">장면 1</text><text x="51.5" y="66" class="xs" text-anchor="middle">10크레딧</text><rect x="104" y="6" width="101" height="40" rx="8" fill="#1A283C"/><text x="154.5" y="31" class="xs" text-anchor="middle" style="fill:#F9F6F1;font-weight:700">장면 2</text><text x="154.5" y="66" class="xs" text-anchor="middle">10크레딧</text><rect x="207" y="6" width="101" height="40" rx="8" fill="#1A283C"/><text x="257.5" y="31" class="xs" text-anchor="middle" style="fill:#F9F6F1;font-weight:700">장면 3</text><text x="257.5" y="66" class="xs" text-anchor="middle">10크레딧</text><rect x="310" y="6" width="101" height="40" rx="8" fill="#1A283C"/><text x="360.5" y="31" class="xs" text-anchor="middle" style="fill:#F9F6F1;font-weight:700">장면 4</text><text x="360.5" y="66" class="xs" text-anchor="middle">10크레딧</text><rect x="413" y="6" width="101" height="40" rx="8" fill="#FFB31A"/><text x="463.5" y="31" class="xs" text-anchor="middle" style="fill:#1A283C;font-weight:700">재시도 1번</text><text x="463.5" y="66" class="xs" text-anchor="middle">10크레딧</text><text x="463" y="86" class="xs" text-anchor="middle" style="fill:#8A5A00;font-weight:700">손 장면 여유분</text></svg><p style="font-size:14px;color:var(--muted)">Google Flow · Veo 3.1 Lite 기준, 4초 영상 1개에 10크레딧 (기획 당시)</p></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card" style="padding:0;overflow:hidden"><table class="ft"><tr><th>도구</th><th>무료 조건 (기획 당시)</th></tr>
+        <tr><td><b>Google Flow</b> · Veo 3.1 Lite</td><td>하루 50크레딧, 4초 영상 1개 10크레딧</td></tr>
         <tr><td>Runway</td><td>125크레딧 한 번, 시험용</td></tr>
         <tr><td>Hailuo · Kling</td><td>체험 크레딧, 워터마크</td></tr></table></div>
-      <div class="card" style="background:#DFE5EE;border:0;text-align:center;padding:26px"><p style="font-weight:800;font-size:22px">1차본 두 개가 나왔어요</p><p class="sub" style="font-size:16px">다음 두 장에서 바로 재생해요</p></div>
+      <div class="did"><b>1차본 두 개가 나왔어요</b> 다음 두 장에서 바로 재생해요</div>
     </div>
   </div>
   <aside class="note">영상 AI는 크레딧이 빨리 닳아요. 그래서 정지 이미지로 구도를 먼저 정하고, 마음에 드는 것만 영상으로 바꾸는 순서를 지켰습니다. 실패하기 쉬운 손 장면에 여유 크레딧을 남겨 두는 것도 팁이에요. 이렇게 해서 나온 1차본 두 개를 바로 보여 드릴게요.</aside>
