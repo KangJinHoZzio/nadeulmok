@@ -9,7 +9,7 @@
      영상 파일은 assets/videos 폴더. 바꾸려면 아래 VIDEOS 의 file 만 고치면 됩니다.
      배경색은 각 플랫폼 분위기를 내려고 이 화면에서만 쓰는 값이에요(나들목 토큰 밖, 시연용). -->
 <link rel="icon" href="../assets/images/logo-mark.svg">
-<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=20261217s">
 <style>
   *{box-sizing:border-box;margin:0}
   body{font-family:var(--font);min-height:100vh;-webkit-font-smoothing:antialiased;word-break:keep-all}
@@ -76,7 +76,7 @@
   /* 영상 목록: 파일 이름은 assets/videos 폴더 기준 */
   var VIDEOS = {
     yt: { file: '@ lemoopuscar로 만든 영상.mp4', title: '좋아하는 그림을 만났다면, 나들목 | 작업실로 들어가는 길목' },
-    ig: { file: '@ hyper로 만든 영상.mp4', title: '오늘의 골목, 작업실 가는 길' }
+    ig: { file: '나들목_인스타2.mp4', title: '오늘의 골목, 작업실 가는 길' }
   };
   var ch = new URLSearchParams(location.search).get('ch') === 'ig' ? 'ig' : 'yt';
   var v = VIDEOS[ch];

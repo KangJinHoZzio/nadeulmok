@@ -51,7 +51,7 @@
   const blank = () => ({ user: null, follows: [], likes: [], subs: [], bookings: [], comments: [], posts: [], passes: [], orders: [], slotDelta: {} });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
-  const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }; // 저장이 막힌 브라우저(일부 사파리 개인정보 보호 모드)에서도 화면은 계속 동작
   const loggedIn = () => !!S.user;
   const isFollowing = (rid) => S.follows.includes(rid);
   const activeSub = (rid) => S.subs.find((s) => s.room_id === rid && s.status !== "ended");
